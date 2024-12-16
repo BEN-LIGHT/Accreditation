@@ -16,7 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name="demande_autorisation")
-public class DemandeAutorisation {
+public class DemandeAccreditation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -43,5 +43,9 @@ public class DemandeAutorisation {
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_promoteur")
     private Promoteur promoteur;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "id_etablissement")
+    private Etablissement etablissement;
 
 }

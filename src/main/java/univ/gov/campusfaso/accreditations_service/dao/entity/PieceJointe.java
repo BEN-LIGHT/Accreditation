@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.ManyToAny;
 
 @Getter
 @Setter
@@ -31,7 +30,7 @@ public class PieceJointe {
 
     @ManyToOne(optional = true)
     @JoinColumn(name = "id_damande_autorisation")
-    private DemandeAutorisation demandeAutorisation;
+    private DemandeAccreditation demandeAccreditation;
 
     @ManyToOne(optional = true)
     @JoinColumn(name = "id_dossier_suivi")

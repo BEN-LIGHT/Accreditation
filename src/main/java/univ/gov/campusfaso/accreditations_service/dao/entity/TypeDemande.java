@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -17,4 +20,10 @@ public class TypeDemande {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_type_demande")
     private Long idTypeDemande;
+
+    @Column(name = "libelle_type_demande")
+    private String libelleTypeDemande;
+
+    @OneToMany(mappedBy = "TypeDemande", orphanRemoval = true, cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<DemandeAccreditation> demandeAccreditations =  new ArrayList<>();
 }

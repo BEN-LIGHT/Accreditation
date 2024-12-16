@@ -25,8 +25,8 @@ public class DossierSuivi {
     @Column(name = "libelle_dossier_suivi")
     private String libelleDossierSuivi;
 
-    @Column(name = "desciption")
-    private String description;
+    @Column(name = "desciption_dossier_suivi")
+    private String descriptionDossierSuivi;
 
     @OneToMany(mappedBy = "dossier_suivi", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PieceJointe> pieceJointes = new ArrayList<>();
@@ -36,7 +36,7 @@ public class DossierSuivi {
     private Annee annee;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "id_structure")
-    private Struture struture;
+    @JoinColumn(name = "id_etablissement")
+    private Etablissement etablissement;
 
 }

@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.ETypePromoteur;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Getter
@@ -27,8 +28,20 @@ public class Promoteur {
     @Column(name = "prenom_promoteur")
     private String prenomPromoteur;
 
+    @Column(name = "telephone")
+    private String telephone;
+
+    @Column(name="email")
+    private String email;
+
+    @Column(name="adresse")
+    private String adresse;
+
     @OneToMany(mappedBy = "promoteur",cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<DemandeAutorisation> demandeAutorisations;
+    private List<DemandeAccreditation> demandeAccreditations = new ArrayList<>();;
+
+    @OneToMany(mappedBy = "promoteur",cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Etablissement> etablissements = new ArrayList<>();;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "type_promoteur")
