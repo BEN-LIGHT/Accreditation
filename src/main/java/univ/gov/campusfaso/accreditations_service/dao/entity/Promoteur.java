@@ -27,9 +27,11 @@ public class Promoteur {
 
     @Column(name = "prenom_promoteur")
     private String prenomPromoteur;
-
     @Column(name = "telephone")
     private String telephone;
+
+    @Column(name = "description_promoteur")
+    private String descriptionPromoteur;
 
     @Column(name="email")
     private String email;

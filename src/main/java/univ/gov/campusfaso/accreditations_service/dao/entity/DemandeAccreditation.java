@@ -36,9 +36,12 @@ public class DemandeAccreditation {
     @JoinColumn(name = "id_type_demande")
     private TypeDemande typeDemande;
 
+    /*
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_session")
-    private Session session;
+    private SessionAccreditation sessionAccreditation;
+
+     */
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_promoteur")

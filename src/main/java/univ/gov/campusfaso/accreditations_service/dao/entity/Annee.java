@@ -26,7 +26,7 @@ public class Annee {
     private String libelleAnnee;
 
     @OneToMany(mappedBy = "annee", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Session> sessions = new ArrayList<>();
+    private List<SessionAccreditation> sessionAccreditations = new ArrayList<>();
 
     @OneToMany(mappedBy = "annee", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DossierSuivi> dossierSuivis = new ArrayList<>();

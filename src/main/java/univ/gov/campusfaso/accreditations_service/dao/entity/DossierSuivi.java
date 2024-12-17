@@ -31,9 +31,11 @@ public class DossierSuivi {
     @OneToMany(mappedBy = "dossier_suivi", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PieceJointe> pieceJointes = new ArrayList<>();
 
-    @ManyToOne(optional = false)
+   /* @ManyToOne(optional = false)
     @JoinColumn(name = "id_annee")
     private Annee annee;
+
+    */
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_etablissement")

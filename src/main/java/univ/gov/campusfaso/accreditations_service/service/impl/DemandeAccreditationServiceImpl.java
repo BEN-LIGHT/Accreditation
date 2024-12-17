@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 public class DemandeAccreditationServiceImpl implements DemandeAccreditationService {
     private final DemandeAccreditationRepository demandeAccreditationRepository;
     private final TypeDemandeRepository typeDemandeRepository;
-    private final SessionRepository sessionRepository;
+    private final SessionAccreditationRepository sessionAccreditationRepository;
     private final PromoteurRepository promoteurRepository;
     private final EtablissementRepository etablissementRepository;
     @Override
@@ -38,11 +38,11 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
     @Override
     public DemandeAccreditationDTO create(DemandeAccreditationDTO createDemandeAccreditationDTO) {
 
-        // cherche le typeDemande, la session et le promoteur de la demande par leur id
+        // cherche le typeDemande, la sessionAccreditation et le promoteur de la demande par leur id
         TypeDemande typeDemande = typeDemandeRepository.findById(createDemandeAccreditationDTO.getIdTypeDemande())
                 .orElseThrow(() -> new ResourceNotFoundException("TypeDemande not found with id: " + createDemandeAccreditationDTO.getIdTypeDemande()));
-        Session session = sessionRepository.findById(createDemandeAccreditationDTO.getIdSession()).
-                orElseThrow(()-> new ResourceNotFoundException("Session not found with id" + createDemandeAccreditationDTO.getIdSession()));
+        SessionAccreditation sessionAccreditation = sessionAccreditationRepository.findById(createDemandeAccreditationDTO.getIdSession()).
+                orElseThrow(()-> new ResourceNotFoundException("SessionAccreditation not found with id" + createDemandeAccreditationDTO.getIdSession()));
         Promoteur promoteur = promoteurRepository.findById(createDemandeAccreditationDTO.getIdPromoteur())
                 .orElseThrow(() -> new ResourceNotFoundException("Promoteur not found with id" + createDemandeAccreditationDTO.getIdPromoteur()));
 
@@ -52,18 +52,12 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
         DemandeAccreditation demandeAccreditation = new DemandeAccreditation();
 
         // set les champs propres à demandes
-        demandeAccreditation.setIdDemandeAutorisation(createDemandeAccreditationDTO.getIdDemandeAutorisation());
         demandeAccreditation.setLibelleDemande(createDemandeAccreditationDTO.getLibelleDemande());
         demandeAccreditation.setDateDepot(createDemandeAccreditationDTO.getDateDepot());
-
-        // set le typeDemande
-        demandeAccreditation.setTypeDemande(typeDemande);
-
-        // set le typeDemande
-        demandeAccreditation.setSession(session);
-
-        // set le promoteur
         demandeAccreditation.setPromoteur(promoteur);
+        demandeAccreditation.setTypeDemande(typeDemande);
+        demandeAccreditation.setEtablissement(etablissement);
+
         //return l'object saved et map en DTO
         return mapToDTO(demandeAccreditationRepository.save(demandeAccreditation));
     }
@@ -87,7 +81,6 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
         dto.setIdDemandeAutorisation(demandeAccreditation.getIdDemandeAutorisation());
         dto.setLibelleDemande(demandeAccreditation.getLibelleDemande());
         dto.setDateDepot(demandeAccreditation.getDateDepot());
-        dto.setIdSession(demandeAccreditation.getSession().getIdSession());
         dto.setIdPromoteur(demandeAccreditation.getPromoteur().getIdPromoteur());
         dto.setIdEtablissement(demandeAccreditation.getEtablissement().getIdEtablissement());
         dto.setIdTypeDemande(demandeAccreditation.getTypeDemande().getIdTypeDemande());

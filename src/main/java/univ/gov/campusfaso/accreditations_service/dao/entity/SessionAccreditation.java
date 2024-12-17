@@ -17,7 +17,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name="session")
-public class Session {
+public class SessionAccreditation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_session")
@@ -38,11 +38,13 @@ public class Session {
     @Enumerated(EnumType.STRING)
     private EEtatSession etatSession;
 
-    @OneToMany(mappedBy = "session")
-    private List<Session> sessions = new ArrayList<>();;
+    /*@OneToMany(mappedBy = "session")
+    private List<SessionAccreditation> sessionAccreditations = new ArrayList<>();
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_annee")
     private Annee annee;
+
+     */
 
 }

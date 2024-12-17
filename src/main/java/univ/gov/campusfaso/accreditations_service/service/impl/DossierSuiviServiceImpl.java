@@ -2,11 +2,14 @@ package univ.gov.campusfaso.accreditations_service.service.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import univ.gov.campusfaso.accreditations_service.dao.entity.Annee;
 import univ.gov.campusfaso.accreditations_service.dao.entity.DossierSuivi;
+import univ.gov.campusfaso.accreditations_service.dao.entity.Etablissement;
 import univ.gov.campusfaso.accreditations_service.dao.repository.AnneeRepository;
 import univ.gov.campusfaso.accreditations_service.dao.repository.DossierSuiviRepository;
 import univ.gov.campusfaso.accreditations_service.dao.repository.EtablissementRepository;
 import univ.gov.campusfaso.accreditations_service.dto.DossierSuiviDTO;
+import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.DossierSuiviService;
 
 import java.util.List;
@@ -29,17 +32,39 @@ public class DossierSuiviServiceImpl implements DossierSuiviService {
 
     @Override
     public DossierSuiviDTO findById(Long id) {
-        return null;
+
+        DossierSuivi dossierSuivi = dossierSuiviRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Dossier not found with id:" +id));
+        return mapToDTO(dossierSuivi);
     }
 
     @Override
-    public DossierSuiviDTO create(DossierSuiviDTO DossierSuiviDTO) {
-        return null;
+    public DossierSuiviDTO create(DossierSuiviDTO createDossierSuiviDTO) {
+         Long idAnnee = createDossierSuiviDTO.getIdAnnee();
+         Long idEtablissement = createDossierSuiviDTO.getIdEtablissement();
+
+        Annee annee = anneeRepository.findById(idAnnee)
+                .orElseThrow(()-> new ResourceNotFoundException("Annee not found with id" + idAnnee));
+        Etablissement etablissement = etablissementRepository.findById(idEtablissement)
+                .orElseThrow(()-> new ResourceNotFoundException("Etablissement not found with id :" +idEtablissement));
+
+        DossierSuivi dossierSuivi = new DossierSuivi();
+        dossierSuivi.setDescriptionDossierSuivi(createDossierSuiviDTO.getDescription());
+        dossierSuivi.setLibelleDossierSuivi(createDossierSuiviDTO.getLibelleDossierSuivi());
+        dossierSuivi.setAnnee(annee);
+        dossierSuivi.setEtablissement(etablissement);
+
+        return mapToDTO(dossierSuiviRepository.save(dossierSuivi));
     }
 
     @Override
     public DossierSuiviDTO update(Long id, DossierSuiviDTO updateDossierSuiviDTO) {
-        return null;
+        DossierSuivi dossierSuivi = dossierSuiviRepository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("Dossier not found with id:" + id));
+        dossierSuivi.setLibelleDossierSuivi(updateDossierSuiviDTO.getLibelleDossierSuivi());
+        dossierSuivi.setDescriptionDossierSuivi(updateDossierSuiviDTO.getDescription());
+
+        return mapToDTO(dossierSuiviRepository.save(dossierSuivi));
     }
 
     @Override

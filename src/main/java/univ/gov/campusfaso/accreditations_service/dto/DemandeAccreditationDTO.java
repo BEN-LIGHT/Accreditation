@@ -18,7 +18,7 @@ public class DemandeAccreditationDTO {
 
     private Long idTypeDemande;
 
-    private Long idSession;
+    //private Long idSession;
 
     private Long idPromoteur;
 

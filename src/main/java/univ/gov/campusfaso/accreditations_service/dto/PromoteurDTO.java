@@ -12,8 +12,9 @@ public class PromoteurDTO {
     private Long idPromoteur;
     private String nomPromoteur;
     private String prenomPromoteur;
+    private String descriptionPromoteur;
     private String telephone;
     private String email;
     private String adresse;
-
+    private String typePromoteur;
 }
