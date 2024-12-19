@@ -2,7 +2,7 @@ package univ.gov.campusfaso.accreditations_service.dto;
 
 import lombok.*;
 
-import java.sql.Date;
+import java.util.Date;
 
 @Data
 @NoArgsConstructor

@@ -1,5 +1,6 @@
 package univ.gov.campusfaso.accreditations_service.service.impl;
 
+import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import univ.gov.campusfaso.accreditations_service.dao.entity.*;
@@ -16,8 +17,8 @@ import java.util.stream.Collectors;
 public class DemandeAccreditationServiceImpl implements DemandeAccreditationService {
     private final DemandeAccreditationRepository demandeAccreditationRepository;
     private final TypeDemandeRepository typeDemandeRepository;
-    private final SessionAccreditationRepository sessionAccreditationRepository;
     private final PromoteurRepository promoteurRepository;
+    private final Mapper mapper;
     private final EtablissementRepository etablissementRepository;
     @Override
     public List<DemandeAccreditationDTO> findAll() {
@@ -29,7 +30,6 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 
     @Override
     public DemandeAccreditationDTO findById(Long id) {
-
         DemandeAccreditation demandeAccreditation = demandeAccreditationRepository.findById(id).
                 orElseThrow(()-> new ResourceNotFoundException("Demande non trouvée" + id));
         return mapToDTO(demandeAccreditation);
@@ -39,21 +39,18 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
     public DemandeAccreditationDTO create(DemandeAccreditationDTO createDemandeAccreditationDTO) {
 
         // cherche le typeDemande, la sessionAccreditation et le promoteur de la demande par leur id
-        TypeDemande typeDemande = typeDemandeRepository.findById(createDemandeAccreditationDTO.getIdTypeDemande())
-                .orElseThrow(() -> new ResourceNotFoundException("TypeDemande not found with id: " + createDemandeAccreditationDTO.getIdTypeDemande()));
-        SessionAccreditation sessionAccreditation = sessionAccreditationRepository.findById(createDemandeAccreditationDTO.getIdSession()).
-                orElseThrow(()-> new ResourceNotFoundException("SessionAccreditation not found with id" + createDemandeAccreditationDTO.getIdSession()));
-        Promoteur promoteur = promoteurRepository.findById(createDemandeAccreditationDTO.getIdPromoteur())
-                .orElseThrow(() -> new ResourceNotFoundException("Promoteur not found with id" + createDemandeAccreditationDTO.getIdPromoteur()));
+        TypeDemande typeDemande = typeDemandeRepository.findById(createDemandeAccreditationDTO.getTypeDemande().getIdTypeDemande())
+                .orElseThrow(() -> new ResourceNotFoundException("TypeDemande not found with id: " + createDemandeAccreditationDTO.getTypeDemande().getIdTypeDemande()));
+        Promoteur promoteur = promoteurRepository.findById(createDemandeAccreditationDTO.getPromoteur().getIdPromoteur())
+                .orElseThrow(() -> new ResourceNotFoundException("Promoteur not found with id" + createDemandeAccreditationDTO.getPromoteur().getIdPromoteur()));
 
-        Etablissement etablissement = etablissementRepository.findById(createDemandeAccreditationDTO.getIdEtablissement())
-                .orElseThrow(()->new ResourceNotFoundException("Etablissement not found with id" +createDemandeAccreditationDTO.getIdEtablissement()));
+        Etablissement etablissement = etablissementRepository.findById(createDemandeAccreditationDTO.getEtablissement().getIdEtablissement())
+                .orElseThrow(()->new ResourceNotFoundException("Etablissement not found with id" +createDemandeAccreditationDTO.getEtablissement().getIdEtablissement()));
 
-        DemandeAccreditation demandeAccreditation = new DemandeAccreditation();
+        DemandeAccreditation demandeAccreditation = mapper.map(createDemandeAccreditationDTO, DemandeAccreditation.class);
 
         // set les champs propres à demandes
-        demandeAccreditation.setLibelleDemande(createDemandeAccreditationDTO.getLibelleDemande());
-        demandeAccreditation.setDateDepot(createDemandeAccreditationDTO.getDateDepot());
+
         demandeAccreditation.setPromoteur(promoteur);
         demandeAccreditation.setTypeDemande(typeDemande);
         demandeAccreditation.setEtablissement(etablissement);
@@ -72,18 +69,16 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 
     @Override
     public void delete(Long id) {
-
+        DemandeAccreditation d = demandeAccreditationRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Demande accreditation not found with id: " + id));
+        demandeAccreditationRepository.delete(d);
     }
 
     private DemandeAccreditationDTO mapToDTO(DemandeAccreditation demandeAccreditation){
         DemandeAccreditationDTO dto = new DemandeAccreditationDTO();
-
-        dto.setIdDemandeAutorisation(demandeAccreditation.getIdDemandeAutorisation());
-        dto.setLibelleDemande(demandeAccreditation.getLibelleDemande());
-        dto.setDateDepot(demandeAccreditation.getDateDepot());
-        dto.setIdPromoteur(demandeAccreditation.getPromoteur().getIdPromoteur());
-        dto.setIdEtablissement(demandeAccreditation.getEtablissement().getIdEtablissement());
-        dto.setIdTypeDemande(demandeAccreditation.getTypeDemande().getIdTypeDemande());
+        if (demandeAccreditation != null){
+            dto = mapper.map(demandeAccreditation, DemandeAccreditationDTO.class);
+        }
         return dto;
     }
 }
