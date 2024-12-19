@@ -1,0 +1,39 @@
+package univ.gov.campusfaso.accreditations_service.dao.entity;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import javax.persistence.*;
+import java.time.LocalDate;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity
+@Table(name="document")
+public class Document extends AbstractAuditingEntity{
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_document")
+    private Long idDocument;
+
+    @Column(name = "nom_document")
+    private String nomDocument;
+
+    @Column(name = "date_depot")
+    private LocalDate dateDepot;
+
+    @Column(name = "lien_document")
+    private String lienDocument;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "id_type_document")
+    private TypeDocument typeDocument;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "id_etablissement")
+    private Etablissement etablissement;
+}

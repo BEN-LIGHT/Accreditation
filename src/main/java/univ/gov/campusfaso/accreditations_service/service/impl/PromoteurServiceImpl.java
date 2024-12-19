@@ -1,9 +1,9 @@
 package univ.gov.campusfaso.accreditations_service.service.impl;
 
+import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import univ.gov.campusfaso.accreditations_service.dao.entity.Promoteur;
-import univ.gov.campusfaso.accreditations_service.dao.entity.enums.ETypePromoteur;
 import univ.gov.campusfaso.accreditations_service.dao.repository.PromoteurRepository;
 import univ.gov.campusfaso.accreditations_service.dto.PromoteurDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class PromoteurServiceImpl implements PromoteurService {
     private final PromoteurRepository promoteurRepository;
+    private final Mapper mapper;
     @Override
     public List<PromoteurDTO> findAll() {
         return promoteurRepository.findAll()
@@ -35,15 +36,8 @@ public class PromoteurServiceImpl implements PromoteurService {
 
     @Override
     public PromoteurDTO create(PromoteurDTO createPromoteurDTO) {
-        Promoteur promoteur = new Promoteur();
+        Promoteur promoteur = mapper.map(createPromoteurDTO, Promoteur.class);
 
-        promoteur.setNomPromoteur(createPromoteurDTO.getNomPromoteur());
-        promoteur.setPrenomPromoteur(createPromoteurDTO.getPrenomPromoteur());
-        promoteur.setEmail(createPromoteurDTO.getEmail());
-        promoteur.setDescriptionPromoteur(createPromoteurDTO.getDescriptionPromoteur());
-        promoteur.setTypePromoteur(ETypePromoteur.valueOf(createPromoteurDTO.getTypePromoteur()));
-        promoteur.setAdresse(createPromoteurDTO.getAdresse());
-        promoteur.setTelephone(createPromoteurDTO.getTelephone());
         promoteur = promoteurRepository.save(promoteur);
 
         return mapToDTO(promoteur);
@@ -52,36 +46,25 @@ public class PromoteurServiceImpl implements PromoteurService {
 
     @Override
     public PromoteurDTO update(Long id, PromoteurDTO updatePromoteurDTO) {
-        Promoteur promoteur = promoteurRepository.findById(id)
-                .orElseThrow(()->new ResourceNotFoundException("Promoteur not found with id:" +id));
-        promoteur.setNomPromoteur(updatePromoteurDTO.getNomPromoteur());
-        promoteur.setPrenomPromoteur(updatePromoteurDTO.getPrenomPromoteur());
-        promoteur.setEmail(updatePromoteurDTO.getEmail());
-        promoteur.setDescriptionPromoteur(updatePromoteurDTO.getDescriptionPromoteur());
-        promoteur.setTypePromoteur(ETypePromoteur.valueOf(updatePromoteurDTO.getTypePromoteur()));
-        promoteur.setAdresse(updatePromoteurDTO.getAdresse());
-        promoteur.setTelephone(updatePromoteurDTO.getTelephone());
-
+        if (!promoteurRepository.existsById(id)){
+            throw new ResourceNotFoundException("Promoteur not found with id:" +id);
+        }
+        Promoteur promoteur = mapper.map(updatePromoteurDTO, Promoteur.class);
         return mapToDTO(promoteur);
     }
 
     @Override
     public void delete(Long id) {
-
+        Promoteur p = promoteurRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Promoteur not found with id: " + id));
+        promoteurRepository.delete(p);
     }
 
     private PromoteurDTO mapToDTO(Promoteur promoteur){
         PromoteurDTO dto = new PromoteurDTO();
-
-        dto.setIdPromoteur(promoteur.getIdPromoteur());
-        dto.setNomPromoteur(promoteur.getNomPromoteur());
-        dto.setPrenomPromoteur(promoteur.getPrenomPromoteur());
-        dto.setDescriptionPromoteur(promoteur.getDescriptionPromoteur());
-        dto.setEmail(promoteur.getEmail());
-        dto.setTelephone(promoteur.getTelephone());
-        dto.setAdresse(promoteur.getAdresse());
-        dto.setTypePromoteur(String.valueOf(promoteur.getTypePromoteur()));
-
+        if (promoteur != null){
+            dto = mapper.map(promoteur, PromoteurDTO.class);
+        }
         return dto;
     }
 }

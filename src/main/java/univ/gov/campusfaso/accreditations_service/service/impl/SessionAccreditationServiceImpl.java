@@ -1,5 +1,6 @@
 package univ.gov.campusfaso.accreditations_service.service.impl;
 
+import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import univ.gov.campusfaso.accreditations_service.dao.entity.Annee;
@@ -18,6 +19,7 @@ import java.util.stream.Collectors;
 public class SessionAccreditationServiceImpl implements SessionAccreditationService {
     private final SessionAccreditationRepository sessionAccreditationRepository;
     private final AnneeRepository anneeRepository;
+    private final Mapper mapper;
     @Override
     public List<SessionAccreditationDTO> findAll() {
         return sessionAccreditationRepository.findAll()
@@ -39,13 +41,7 @@ public class SessionAccreditationServiceImpl implements SessionAccreditationServ
         Annee annee = anneeRepository.findById(idAnnee)
                 .orElseThrow(()->new ResourceNotFoundException("Année non trouvée with id:"+idAnnee));
 
-        SessionAccreditation sessionAccreditation = new SessionAccreditation();
-
-        sessionAccreditation.setLibelleSession(createSessionDTO.getLibelleSession());
-        sessionAccreditation.setDescriptionSession(createSessionDTO.getDescriptionSession());
-        sessionAccreditation.setDateOuverture(createSessionDTO.getDateOuverture());
-        sessionAccreditation.setDateFermeture(createSessionDTO.getDateFermeture());
-        sessionAccreditation.setAnnee(annee);
+        SessionAccreditation sessionAccreditation = mapper.map(createSessionDTO, SessionAccreditation.class);
         sessionAccreditation = sessionAccreditationRepository.save(sessionAccreditation);
 
         return mapToDTO(sessionAccreditation);
@@ -54,18 +50,16 @@ public class SessionAccreditationServiceImpl implements SessionAccreditationServ
     @Override
     public SessionAccreditationDTO update(Long id, SessionAccreditationDTO updateSession) {
 
+        if (!sessionAccreditationRepository.existsById(id)) {
+            throw new ResourceNotFoundException("session nont found with id:" +id);
+
+        }
         Long idAnnee = updateSession.getIdAnnee();
         Annee annee = anneeRepository.findById(idAnnee)
-                .orElseThrow(()->new ResourceNotFoundException("Année non trouvée with id:"+idAnnee));
+                .orElseThrow(()->new ResourceNotFoundException("Session non trouvée with id:"+idAnnee));
 
-        SessionAccreditation sessionAccreditation = sessionAccreditationRepository.findById(id)
-                .orElseThrow(()->new ResourceNotFoundException("Session non trouvée with id:" +id));
+        SessionAccreditation sessionAccreditation = mapper.map(updateSession, SessionAccreditation.class);
 
-        sessionAccreditation.setLibelleSession(updateSession.getLibelleSession());
-        sessionAccreditation.setDescriptionSession(updateSession.getDescriptionSession());
-        sessionAccreditation.setDateOuverture(updateSession.getDateOuverture());
-        sessionAccreditation.setDateFermeture(updateSession.getDateFermeture());
-        sessionAccreditation.setAnnee(annee);
         sessionAccreditation = sessionAccreditationRepository.save(sessionAccreditation);
 
         return mapToDTO(sessionAccreditation);
@@ -84,8 +78,6 @@ public class SessionAccreditationServiceImpl implements SessionAccreditationServ
         dto.setDescriptionSession(sessionAccreditation.getDescriptionSession());
         dto.setDateOuverture(sessionAccreditation.getDateOuverture());
         dto.setDateFermeture(sessionAccreditation.getDateFermeture());
-        dto.setIdAnnee(sessionAccreditation.getAnnee().getIdAnnee());
-
         return dto;
     }
 }

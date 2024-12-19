@@ -1,6 +1,5 @@
 package univ.gov.campusfaso.accreditations_service.dto;
 
-import jakarta.persistence.Column;
 import lombok.*;
 
 @Data

@@ -1,5 +1,6 @@
 package univ.gov.campusfaso.accreditations_service.service.impl;
 
+import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import univ.gov.campusfaso.accreditations_service.dao.entity.TypeDemande;
@@ -15,6 +16,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class TypeDemandeServiceImpl implements TypeDemandeService {
     private final TypeDemandeRepository typeDemandeRepository;
+    private final Mapper mapper;
     @Override
     public List<TypeDemandeDTO> findAll() {
         return typeDemandeRepository.findAll()
@@ -33,8 +35,7 @@ public class TypeDemandeServiceImpl implements TypeDemandeService {
 
     @Override
     public TypeDemandeDTO create(TypeDemandeDTO createTypeDemandeDTO) {
-        TypeDemande typeDemande = new TypeDemande();
-        typeDemande.setLibelleTypeDemande(createTypeDemandeDTO.getLibelleTypeDemande());
+        TypeDemande typeDemande = mapper.map(createTypeDemandeDTO, TypeDemande.class);
         typeDemande = typeDemandeRepository.save(typeDemande);
 
         return mapToDTO(typeDemande);
@@ -51,12 +52,13 @@ public class TypeDemandeServiceImpl implements TypeDemandeService {
 
     @Override
     public void delete(Long id) {
-
+        TypeDemande d = typeDemandeRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Type demande not found with id: " + id));
+        typeDemandeRepository.delete(d);
     }
 
     private TypeDemandeDTO mapToDTO(TypeDemande typeDemande){
         TypeDemandeDTO dto = new TypeDemandeDTO();
-
         dto.setIdTypeDemande(typeDemande.getIdTypeDemande());
         dto.setLibelleTypeDemande(typeDemande.getLibelleTypeDemande());
 

@@ -1,12 +1,12 @@
 package univ.gov.campusfaso.accreditations_service.dao.entity;
 
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.ETypePromoteur;
 
+import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +16,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name="promoteur")
-public class Promoteur {
+public class Promoteur extends  AbstractAuditingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_promoteur")
@@ -43,7 +43,7 @@ public class Promoteur {
     private List<DemandeAccreditation> demandeAccreditations = new ArrayList<>();;
 
     @OneToMany(mappedBy = "promoteur",cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Etablissement> etablissements = new ArrayList<>();;
+    private List<Etablissement> etablissements = new ArrayList<>();
 
     @Enumerated(EnumType.STRING)
     @Column(name = "type_promoteur")

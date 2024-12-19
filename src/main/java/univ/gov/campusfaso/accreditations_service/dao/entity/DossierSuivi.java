@@ -1,11 +1,11 @@
 package univ.gov.campusfaso.accreditations_service.dao.entity;
 
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name="dossier_suivi")
-public class DossierSuivi {
+public class DossierSuivi extends  AbstractAuditingEntity{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,15 +27,6 @@ public class DossierSuivi {
 
     @Column(name = "desciption_dossier_suivi")
     private String descriptionDossierSuivi;
-
-    @OneToMany(mappedBy = "dossier_suivi", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<PieceJointe> pieceJointes = new ArrayList<>();
-
-   /* @ManyToOne(optional = false)
-    @JoinColumn(name = "id_annee")
-    private Annee annee;
-
-    */
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_etablissement")

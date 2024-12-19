@@ -1,11 +1,10 @@
 package univ.gov.campusfaso.accreditations_service.service.impl;
 
+import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import univ.gov.campusfaso.accreditations_service.dao.entity.Annee;
 import univ.gov.campusfaso.accreditations_service.dao.entity.DossierSuivi;
 import univ.gov.campusfaso.accreditations_service.dao.entity.Etablissement;
-import univ.gov.campusfaso.accreditations_service.dao.repository.AnneeRepository;
 import univ.gov.campusfaso.accreditations_service.dao.repository.DossierSuiviRepository;
 import univ.gov.campusfaso.accreditations_service.dao.repository.EtablissementRepository;
 import univ.gov.campusfaso.accreditations_service.dto.DossierSuiviDTO;
@@ -19,8 +18,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class DossierSuiviServiceImpl implements DossierSuiviService {
     private final DossierSuiviRepository dossierSuiviRepository;
-    private final AnneeRepository anneeRepository;
     private final EtablissementRepository etablissementRepository;
+    private final Mapper mapper;
     @Override
     public List<DossierSuiviDTO> findAll() {
 
@@ -40,18 +39,11 @@ public class DossierSuiviServiceImpl implements DossierSuiviService {
 
     @Override
     public DossierSuiviDTO create(DossierSuiviDTO createDossierSuiviDTO) {
-         Long idAnnee = createDossierSuiviDTO.getIdAnnee();
          Long idEtablissement = createDossierSuiviDTO.getIdEtablissement();
-
-        Annee annee = anneeRepository.findById(idAnnee)
-                .orElseThrow(()-> new ResourceNotFoundException("Annee not found with id" + idAnnee));
         Etablissement etablissement = etablissementRepository.findById(idEtablissement)
                 .orElseThrow(()-> new ResourceNotFoundException("Etablissement not found with id :" +idEtablissement));
 
-        DossierSuivi dossierSuivi = new DossierSuivi();
-        dossierSuivi.setDescriptionDossierSuivi(createDossierSuiviDTO.getDescription());
-        dossierSuivi.setLibelleDossierSuivi(createDossierSuiviDTO.getLibelleDossierSuivi());
-        dossierSuivi.setAnnee(annee);
+        DossierSuivi dossierSuivi = mapper.map(createDossierSuiviDTO, DossierSuivi.class);
         dossierSuivi.setEtablissement(etablissement);
 
         return mapToDTO(dossierSuiviRepository.save(dossierSuivi));
@@ -69,6 +61,9 @@ public class DossierSuiviServiceImpl implements DossierSuiviService {
 
     @Override
     public void delete(Long id) {
+        DossierSuivi d = dossierSuiviRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Dossier suivi not found with id: " + id));
+        dossierSuiviRepository.delete(d);
 
     }
 
@@ -78,7 +73,6 @@ public class DossierSuiviServiceImpl implements DossierSuiviService {
         dto.setIdDossierSuivi(dossierSuivi.getIdDossierSuivi());
         dto.setDescription(dossierSuivi.getDescriptionDossierSuivi());
         dto.setLibelleDossierSuivi(dossierSuivi.getLibelleDossierSuivi());
-        dto.setIdAnnee(dossierSuivi.getAnnee().getIdAnnee());
         dto.setIdEtablissement(dossierSuivi.getEtablissement().getIdEtablissement());
         return dto;
     }
