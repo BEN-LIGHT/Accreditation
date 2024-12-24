@@ -64,7 +64,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
                 .authorizeRequests().antMatchers("/dgri-auth/**").permitAll()
                 //TODO : Revoir pour l'activation de la securite
-                .antMatchers("/dgri/**").permitAll()
+                .antMatchers("/dgri-accreditations/**").permitAll()
                 .anyRequest().authenticated();
 
         http.addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);
