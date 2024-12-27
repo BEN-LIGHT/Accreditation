@@ -1,12 +1,10 @@
 package univ.gov.campusfaso.accreditations_service.dto;
 
 import lombok.*;
-import univ.gov.campusfaso.accreditations_service.dao.entity.*;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatutEtablissement;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatutJuridique;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Data
@@ -42,25 +40,22 @@ public class EtablissementDTO {
 
     private LocalDate dateCreation;
 
-    private String dateCreationString;
-
     private String lienArreteCreation;
 
     private EStatutEtablissement statutEtablissement;
 
-    private List<DemandeAccreditation> demandeAccreditations;
+    private PromoteurDTO promoteur;
 
-    private List<Document> documents;
+    private TypeEtablissementDTO typeEtablissement;
 
-    private List<DossierSuivi> dossierSuivis;
+    private TypeRechercheDTO typeRecherche;
 
-    private Long idPromoteur;
+    private List<DemandeAccreditationDTO> demandeAccreditations;
 
-    private Long idTypeEtablissement;
+    private List<DocumentDTO> documents;
 
-    private Long idTypeRecherche;
+    private List<DossierSuiviDTO> dossierSuivis;
 
-    private Long idResponsableEtablissement;
-
+    private ResponsableEtablissementDTO responsableEtablissement;
 
 }

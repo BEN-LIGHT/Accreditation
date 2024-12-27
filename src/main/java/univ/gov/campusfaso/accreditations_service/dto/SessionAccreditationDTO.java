@@ -19,7 +19,7 @@ public class SessionAccreditationDTO {
     private LocalDate dateFermeture;
     private String dateFermetureString;
     private String dateOuvertureString;
-    private Long idAnnee;
+    private AnneeDTO Annee;
 
 
 }

@@ -24,6 +24,6 @@ public class DocumentDTO {
 
     private String lienDocument;
 
-    private TypeDocument typeDocument;
+    private TypeDocumentDTO typeDocument;
 
 }

@@ -33,11 +33,11 @@ public class DemandeAccreditationDTO {
 
     private EAvis avis;
 
-    private TypeDemande typeDemande;
+    private TypeDemandeDTO typeDemande;
 
-    private Promoteur promoteur;
+    private PromoteurDTO promoteur;
 
-    private Etablissement etablissement;
-    
+    private EtablissementDTO etablissement;
+
 }
 

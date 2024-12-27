@@ -11,6 +11,6 @@ public class DossierSuiviDTO {
     private Long idDossierSuivi;
     private String libelleDossierSuivi;
     private String description;
-    private Long idEtablissement;
+    private EtablissementDTO Etablissement;
 
 }

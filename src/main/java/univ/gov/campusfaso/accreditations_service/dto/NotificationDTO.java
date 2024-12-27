@@ -27,6 +27,6 @@ public class NotificationDTO {
 
     private String dateEnvoiString;
 
-    private TypeNotification typeNotification;
+    private TypeNotificationDTO typeNotification;
 
 }
