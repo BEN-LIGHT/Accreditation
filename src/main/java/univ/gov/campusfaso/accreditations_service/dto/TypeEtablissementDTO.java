@@ -8,6 +8,7 @@ import lombok.*;
 @Getter
 @Setter
 public class TypeEtablissementDTO {
+
     private Long IdTypeEtablissement;
 
     private String libelleTypeEtablissement;

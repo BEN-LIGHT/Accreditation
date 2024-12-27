@@ -16,8 +16,8 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="etablissement")
-public class Etablissement  extends  AbstractAuditingEntity{
+@Table(name = "etablissement")
+public class Etablissement extends AbstractAuditingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_etablissement")
@@ -81,7 +81,7 @@ public class Etablissement  extends  AbstractAuditingEntity{
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_type_recherche")
-    private TypeEtablissement typeRecherche;
+    private TypeRecherche typeRecherche;
 
     @OneToMany(mappedBy = "etablissement", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<DemandeAccreditation> demandeAccreditations;

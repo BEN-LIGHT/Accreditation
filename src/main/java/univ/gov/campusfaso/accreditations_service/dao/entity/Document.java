@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
+import java.time.Instant;
 import java.time.LocalDate;
 
 @Getter
@@ -13,8 +14,8 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="document")
-public class Document extends AbstractAuditingEntity{
+@Table(name = "document")
+public class Document extends AbstractAuditingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_document")
@@ -24,7 +25,7 @@ public class Document extends AbstractAuditingEntity{
     private String nomDocument;
 
     @Column(name = "date_depot")
-    private LocalDate dateDepot;
+    private Instant dateDepot;
 
     @Column(name = "lien_document")
     private String lienDocument;

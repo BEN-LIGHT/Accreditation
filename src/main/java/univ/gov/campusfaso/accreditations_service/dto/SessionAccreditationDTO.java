@@ -2,7 +2,9 @@ package univ.gov.campusfaso.accreditations_service.dto;
 
 import lombok.*;
 
-import java.util.Date;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 @Data
 @NoArgsConstructor
@@ -13,7 +15,11 @@ public class SessionAccreditationDTO {
     private Long idSession;
     private String libelleSession;
     private String descriptionSession;
-    private Date dateOuverture;
-    private Date dateFermeture;
+    private LocalDate dateOuverture;
+    private LocalDate dateFermeture;
+    private String dateFermetureString;
+    private String dateOuvertureString;
     private Long idAnnee;
+
+
 }

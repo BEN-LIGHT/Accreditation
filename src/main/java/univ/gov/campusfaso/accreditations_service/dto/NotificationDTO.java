@@ -9,6 +9,8 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 
 @Data
 @NoArgsConstructor
@@ -23,5 +25,8 @@ public class NotificationDTO {
 
     private Instant dateEnvoi;
 
+    private String dateEnvoiString;
+
     private TypeNotification typeNotification;
+
 }

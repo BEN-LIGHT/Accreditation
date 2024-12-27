@@ -15,8 +15,8 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="promoteur")
-public class Promoteur extends  AbstractAuditingEntity {
+@Table(name = "promoteur")
+public class Promoteur extends AbstractAuditingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_promoteur")
@@ -27,22 +27,24 @@ public class Promoteur extends  AbstractAuditingEntity {
 
     @Column(name = "prenom_promoteur")
     private String prenomPromoteur;
+
     @Column(name = "telephone")
     private String telephone;
 
     @Column(name = "description_promoteur")
     private String descriptionPromoteur;
 
-    @Column(name="email")
+    @Column(name = "email")
     private String email;
 
-    @Column(name="adresse")
+    @Column(name = "adresse")
     private String adresse;
 
-    @OneToMany(mappedBy = "promoteur",cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<DemandeAccreditation> demandeAccreditations = new ArrayList<>();;
+    @OneToMany(mappedBy = "promoteur", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<DemandeAccreditation> demandeAccreditations = new ArrayList<>();
+    ;
 
-    @OneToMany(mappedBy = "promoteur",cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "promoteur", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Etablissement> etablissements = new ArrayList<>();
 
     @Enumerated(EnumType.STRING)

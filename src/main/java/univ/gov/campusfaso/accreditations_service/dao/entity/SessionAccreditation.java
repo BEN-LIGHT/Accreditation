@@ -7,15 +7,15 @@ import lombok.Setter;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EEtatSession;
 
 import javax.persistence.*;
-import java.util.Date;
+import java.time.LocalDate;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="session")
-public class SessionAccreditation extends  AbstractAuditingEntity {
+@Table(name = "session_accreditation")
+public class SessionAccreditation extends AbstractAuditingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_session")
@@ -27,11 +27,11 @@ public class SessionAccreditation extends  AbstractAuditingEntity {
     @Column(name = "description_session")
     private String descriptionSession;
 
-    @Column(name="dateOuverture")
-    private Date dateOuverture;
+    @Column(name = "dateOuverture")
+    private LocalDate dateOuverture;
 
-    @Column(name="dateFermeture")
-    private Date dateFermeture;
+    @Column(name = "dateFermeture")
+    private LocalDate dateFermeture;
 
     @Enumerated(EnumType.STRING)
     private EEtatSession etatSession;

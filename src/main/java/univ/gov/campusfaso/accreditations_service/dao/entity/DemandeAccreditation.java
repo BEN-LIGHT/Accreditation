@@ -17,8 +17,8 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="demande_autorisation")
-public class DemandeAccreditation extends AbstractAuditingEntity{
+@Table(name = "demande_accreditation")
+public class DemandeAccreditation extends AbstractAuditingEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

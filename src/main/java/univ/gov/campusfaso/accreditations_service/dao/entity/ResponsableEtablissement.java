@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,8 +15,8 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="responsable_etablissement")
-public class ResponsableEtablissement extends  AbstractAuditingEntity{
+@Table(name = "responsable_etablissement")
+public class ResponsableEtablissement extends AbstractAuditingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_responsable_etablissement")
@@ -32,6 +33,9 @@ public class ResponsableEtablissement extends  AbstractAuditingEntity{
 
     @Column(name = "grade")
     private String grade;
+
+    @Column(name = "date_nomination")
+    private LocalDate dateNomination;
 
     @Column(name = "telephone")
     private String telephone;

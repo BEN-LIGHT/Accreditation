@@ -8,8 +8,12 @@ import univ.gov.campusfaso.accreditations_service.dao.entity.TypeDemande;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EAvis;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatutDemande;
 
-import javax.persistence.*;
+import java.text.SimpleDateFormat;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -21,7 +25,9 @@ public class DemandeAccreditationDTO {
 
     private String libelleDemande;
 
-    private Date dateSoumission;
+    private Instant dateSoumission;
+
+    private String dateSoumissionString;
 
     private EStatutDemande statutDemande;
 
@@ -32,7 +38,6 @@ public class DemandeAccreditationDTO {
     private Promoteur promoteur;
 
     private Etablissement etablissement;
-
-
+    
 }
 

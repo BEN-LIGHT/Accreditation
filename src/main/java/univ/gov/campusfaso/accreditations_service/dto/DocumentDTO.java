@@ -3,7 +3,10 @@ package univ.gov.campusfaso.accreditations_service.dto;
 import lombok.*;
 import univ.gov.campusfaso.accreditations_service.dao.entity.TypeDocument;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -15,9 +18,12 @@ public class DocumentDTO {
 
     private String nomDocument;
 
-    private LocalDate dateDepot;
+    private Instant dateDepot;
+
+    private String dateDepotString;
 
     private String lienDocument;
 
     private TypeDocument typeDocument;
+
 }

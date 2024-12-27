@@ -6,6 +6,7 @@ import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatutEtabli
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatutJuridique;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Data
@@ -41,15 +42,11 @@ public class EtablissementDTO {
 
     private LocalDate dateCreation;
 
+    private String dateCreationString;
+
     private String lienArreteCreation;
 
     private EStatutEtablissement statutEtablissement;
-
-    private Promoteur promoteur;
-
-    private TypeEtablissement typeEtablissement;
-
-    private TypeEtablissement typeRecherche;
 
     private List<DemandeAccreditation> demandeAccreditations;
 
@@ -57,6 +54,13 @@ public class EtablissementDTO {
 
     private List<DossierSuivi> dossierSuivis;
 
-    private ResponsableEtablissement responsableEtablissement;
+    private Long idPromoteur;
+
+    private Long idTypeEtablissement;
+
+    private Long idTypeRecherche;
+
+    private Long idResponsableEtablissement;
+
 
 }

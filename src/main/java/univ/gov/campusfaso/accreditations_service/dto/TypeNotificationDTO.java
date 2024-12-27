@@ -9,6 +9,5 @@ import lombok.*;
 @Setter
 public class TypeNotificationDTO {
     private Long IdTypeNotification;
-
     private String libelleTypeNotification;
 }
