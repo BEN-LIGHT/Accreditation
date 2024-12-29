@@ -20,6 +20,7 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
     private final PromoteurRepository promoteurRepository;
     private final Mapper mapper;
     private final EtablissementRepository etablissementRepository;
+
     @Override
     public List<DemandeAccreditationDTO> findAll() {
         return demandeAccreditationRepository.findAll().
@@ -31,7 +32,7 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
     @Override
     public DemandeAccreditationDTO findById(Long id) {
         DemandeAccreditation demandeAccreditation = demandeAccreditationRepository.findById(id).
-                orElseThrow(()-> new ResourceNotFoundException("Demande non trouvée" + id));
+                orElseThrow(() -> new ResourceNotFoundException("Demande non trouvée" + id));
         return mapToDTO(demandeAccreditation);
     }
 
@@ -45,7 +46,7 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
                 .orElseThrow(() -> new ResourceNotFoundException("Promoteur not found with id" + createDemandeAccreditationDTO.getPromoteur().getIdPromoteur()));
 
         Etablissement etablissement = etablissementRepository.findById(createDemandeAccreditationDTO.getEtablissement().getIdEtablissement())
-                .orElseThrow(()->new ResourceNotFoundException("Etablissement not found with id" +createDemandeAccreditationDTO.getEtablissement().getIdEtablissement()));
+                .orElseThrow(() -> new ResourceNotFoundException("Etablissement not found with id" + createDemandeAccreditationDTO.getEtablissement().getIdEtablissement()));
 
         DemandeAccreditation demandeAccreditation = mapper.map(createDemandeAccreditationDTO, DemandeAccreditation.class);
 
@@ -61,10 +62,10 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 
     @Override
     public DemandeAccreditationDTO update(Long id, DemandeAccreditationDTO updateDemandeAccreditationDTO) {
-       DemandeAccreditation demandeAccreditation = demandeAccreditationRepository.findById(id)
-               .orElseThrow(()-> new ResourceNotFoundException("Demande not found with" + id));
-       demandeAccreditation.setLibelleDemande(updateDemandeAccreditationDTO.getLibelleDemande());
-       return mapToDTO(demandeAccreditationRepository.save(demandeAccreditation));
+        DemandeAccreditation demandeAccreditation = demandeAccreditationRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Demande not found with" + id));
+        demandeAccreditation.setLibelleDemande(updateDemandeAccreditationDTO.getLibelleDemande());
+        return mapToDTO(demandeAccreditationRepository.save(demandeAccreditation));
     }
 
     @Override
@@ -74,9 +75,9 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
         demandeAccreditationRepository.delete(d);
     }
 
-    private DemandeAccreditationDTO mapToDTO(DemandeAccreditation demandeAccreditation){
+    private DemandeAccreditationDTO mapToDTO(DemandeAccreditation demandeAccreditation) {
         DemandeAccreditationDTO dto = new DemandeAccreditationDTO();
-        if (demandeAccreditation != null){
+        if (demandeAccreditation != null) {
             dto = mapper.map(demandeAccreditation, DemandeAccreditationDTO.class);
         }
         return dto;

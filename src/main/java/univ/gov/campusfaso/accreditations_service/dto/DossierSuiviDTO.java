@@ -2,6 +2,8 @@ package univ.gov.campusfaso.accreditations_service.dto;
 
 import lombok.*;
 
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -12,5 +14,6 @@ public class DossierSuiviDTO {
     private String libelleDossierSuivi;
     private String description;
     private EtablissementDTO Etablissement;
+    //private List<DocumentDTO> documentDTOS;
 
 }

@@ -87,9 +87,6 @@ public class Etablissement extends AbstractAuditingEntity {
     private List<DemandeAccreditation> demandeAccreditations;
 
     @OneToMany(mappedBy = "etablissement", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Document> documents;
-
-    @OneToMany(mappedBy = "etablissement", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<DossierSuivi> dossierSuivis;
 
 

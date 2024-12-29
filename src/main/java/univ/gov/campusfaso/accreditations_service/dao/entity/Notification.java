@@ -6,15 +6,17 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
+import javax.print.Doc;
 import java.time.Instant;
+import java.util.List;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="notification")
-public class Notification extends AbstractAuditingEntity{
+@Table(name = "notification")
+public class Notification extends AbstractAuditingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_notification")
@@ -29,4 +31,7 @@ public class Notification extends AbstractAuditingEntity{
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_type_notification")
     private TypeNotification typeNotification;
+
+    @OneToMany(mappedBy = "notification", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Document> documents;
 }

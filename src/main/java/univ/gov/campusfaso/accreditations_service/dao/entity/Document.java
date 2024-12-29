@@ -34,7 +34,15 @@ public class Document extends AbstractAuditingEntity {
     @JoinColumn(name = "id_type_document")
     private TypeDocument typeDocument;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "id_etablissement")
-    private Etablissement etablissement;
+    @ManyToOne(optional = true)
+    @JoinColumn(name = "id_demande_accreditation")
+    private DemandeAccreditation demandeAccreditation;
+
+    @ManyToOne(optional = true)
+    @JoinColumn(name = "id_notification")
+    private Notification notification;
+
+    @ManyToOne(optional = true)
+    @JoinColumn(name = "id_dossier_suivi")
+    private DossierSuivi dossierSuivi;
 }

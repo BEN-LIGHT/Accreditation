@@ -50,11 +50,11 @@ public class EtablissementDTO {
 
     private TypeRechercheDTO typeRecherche;
 
-    private List<DemandeAccreditationDTO> demandeAccreditations;
+    //private List<DemandeAccreditationDTO> demandeAccreditations;
 
-    private List<DocumentDTO> documents;
+    //private List<DocumentDTO> documents;
 
-    private List<DossierSuiviDTO> dossierSuivis;
+    //private List<DossierSuiviDTO> dossierSuivis;
 
     private ResponsableEtablissementDTO responsableEtablissement;
 

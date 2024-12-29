@@ -3,7 +3,6 @@ package univ.gov.campusfaso.accreditations_service.dto;
 import lombok.*;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 
 @Data
 @NoArgsConstructor

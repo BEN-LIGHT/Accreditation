@@ -1,11 +1,9 @@
 package univ.gov.campusfaso.accreditations_service.dto;
 
 import lombok.*;
-import univ.gov.campusfaso.accreditations_service.dao.entity.TypeDocument;
 
 import java.time.Instant;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+
 
 @Data
 @NoArgsConstructor
@@ -25,5 +23,11 @@ public class DocumentDTO {
     private String lienDocument;
 
     private TypeDocumentDTO typeDocument;
+
+    private NotificationDTO notificationDTO;
+
+    private DossierSuiviDTO dossierSuiviDTO;
+
+    private DemandeAccreditationDTO demandeAccreditationDTO;
 
 }

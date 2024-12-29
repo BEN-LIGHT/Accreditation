@@ -8,9 +8,8 @@ import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EAvis;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatutDemande;
 
 import javax.persistence.*;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.time.Instant;
+
 
 @Getter
 @Setter
@@ -22,14 +21,14 @@ public class DemandeAccreditation extends AbstractAuditingEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_damande_autorisation")
-    private Long idDemandeAutorisation;
+    @Column(name = "id_damande_accréditation")
+    private Long idDemandeAccreditation;
 
     @Column(name = "libelle_demande")
     private String libelleDemande;
 
     @Column(name = "date_soumission")
-    private Date dateSoumission;
+    private Instant dateSoumission;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "statut_demande")
