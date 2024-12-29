@@ -10,10 +10,12 @@ import java.util.List;
 @Getter
 @Setter
 public class DossierSuiviDTO {
-    private Long idDossierSuivi;
-    private String libelleDossierSuivi;
-    private String description;
-    private EtablissementDTO Etablissement;
-    //private List<DocumentDTO> documentDTOS;
-
+	
+	private Long idDossierSuivi;
+	private String libelleDossierSuivi;
+	private String description;
+	private EtablissementDTO Etablissement;
+	private AnneeDTO anneeDTO;
+	private List<DocumentDTO> documentDTOS;
+	
 }

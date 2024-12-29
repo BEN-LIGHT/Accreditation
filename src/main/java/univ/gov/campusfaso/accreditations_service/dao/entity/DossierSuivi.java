@@ -16,23 +16,27 @@ import java.util.List;
 @Entity
 @Table(name = "dossier_suivi")
 public class DossierSuivi extends AbstractAuditingEntity {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_dossier_suivi")
-    private Long idDossierSuivi;
-
-    @Column(name = "libelle_dossier_suivi")
-    private String libelleDossierSuivi;
-
-    @Column(name = "desciption_dossier_suivi")
-    private String descriptionDossierSuivi;
-
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "id_etablissement")
-    private Etablissement etablissement;
-
-    @OneToMany(mappedBy = "dossierSuivi", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Document> documents;
-
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "id_dossier_suivi")
+	private Long idDossierSuivi;
+	
+	@Column(name = "libelle_dossier_suivi")
+	private String libelleDossierSuivi;
+	
+	@Column(name = "desciption_dossier_suivi")
+	private String descriptionDossierSuivi;
+	
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "id_annéé")
+	private Annee annee;
+	
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "id_etablissement")
+	private Etablissement etablissement;
+	
+	@OneToMany(mappedBy = "dossierSuivi", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	private List<Document> documents;
+	
 }

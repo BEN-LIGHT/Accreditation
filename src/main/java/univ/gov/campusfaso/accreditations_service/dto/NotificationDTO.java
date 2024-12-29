@@ -3,6 +3,7 @@ package univ.gov.campusfaso.accreditations_service.dto;
 import lombok.*;
 
 import java.time.Instant;
+import java.util.List;
 
 
 @Data
@@ -12,14 +13,12 @@ import java.time.Instant;
 @Setter
 
 public class NotificationDTO {
-    private Long idNotification;
-
-    private String message;
-
-    private Instant dateEnvoi;
-
-    private String dateEnvoiString;
-
-    private TypeNotificationDTO typeNotification;
-
+	
+	private Long idNotification;
+	private String message;
+	private Instant dateEnvoi;
+	private String dateEnvoiString;
+	private TypeNotificationDTO typeNotification;
+	private List<DocumentDTO> documentDTOS;
+	
 }

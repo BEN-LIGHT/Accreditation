@@ -12,22 +12,15 @@ import java.time.Instant;
 @Setter
 
 public class DocumentDTO {
-    private Long idDocument;
-
-    private String nomDocument;
-
-    private Instant dateDepot;
-
-    private String dateDepotString;
-
-    private String lienDocument;
-
-    private TypeDocumentDTO typeDocument;
-
-    private NotificationDTO notificationDTO;
-
-    private DossierSuiviDTO dossierSuiviDTO;
-
-    private DemandeAccreditationDTO demandeAccreditationDTO;
-
+	
+	private Long idDocument;
+	private String nomDocument;
+	private Instant dateDepot;
+	private String dateDepotString;
+	private String lienDocument;
+	private TypeDocumentDTO typeDocument;
+	private NotificationDTO notificationDTO;
+	private DossierSuiviDTO dossierSuiviDTO;
+	private DemandeAccreditationDTO demandeAccreditationDTO;
+	
 }

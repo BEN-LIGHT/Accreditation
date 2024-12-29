@@ -14,16 +14,18 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="annee")
+@Table(name = "annee")
 public class Annee {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_annee")
-    private Long idAnnee;
-
-    @Column(name = "libelle_annee")
-    private String libelleAnnee;
-
-
+	
+	@OneToMany(mappedBy = "annee", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	List<SessionAccreditation> sessionAccreditations;
+	@OneToMany(mappedBy = "annee", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	List<DossierSuivi> dossierSuivis;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "id_annee")
+	private Long idAnnee;
+	@Column(name = "libelle_annee")
+	private String libelleAnnee;
+	
 }
