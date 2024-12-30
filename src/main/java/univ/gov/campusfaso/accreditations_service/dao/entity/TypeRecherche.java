@@ -14,8 +14,8 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="type_etablissement")
-public class TypeRecherche extends AbstractAuditingEntity{
+@Table(name = "type_recherche")
+public class TypeRecherche extends AbstractAuditingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_type_recherche")
@@ -25,5 +25,5 @@ public class TypeRecherche extends AbstractAuditingEntity{
     private String libelleTypeRecherche;
 
     @OneToMany(mappedBy = "typeRecherche", orphanRemoval = true, cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Etablissement> etablissements =  new ArrayList<>();
+    private List<Etablissement> etablissements = new ArrayList<>();
 }

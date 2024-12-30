@@ -31,9 +31,9 @@ server:
 spring:
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/dgri_accreditation
-    username: campusfaso
-    password: C@mPusF2020
+    url: jdbc:postgresql://localhost:5434/dgri_accreditation
+    username: postgres
+    password: Rahimnana874@
   jpa:
     show-sql: false
     hibernate:

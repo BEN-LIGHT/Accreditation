@@ -1,14 +1,10 @@
 package univ.gov.campusfaso.accreditations_service.dto;
 
 import lombok.*;
-import univ.gov.campusfaso.accreditations_service.dao.entity.TypeDocument;
-import univ.gov.campusfaso.accreditations_service.dao.entity.TypeNotification;
 
-import javax.persistence.Column;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import java.time.Instant;
-import java.time.LocalDate;
+import java.util.List;
+
 
 @Data
 @NoArgsConstructor
@@ -17,11 +13,12 @@ import java.time.LocalDate;
 @Setter
 
 public class NotificationDTO {
-    private Long idNotification;
-
-    private String message;
-
-    private Instant dateEnvoi;
-
-    private TypeNotification typeNotification;
+	
+	private Long idNotification;
+	private String message;
+	private Instant dateEnvoi;
+	private String dateEnvoiString;
+	private TypeNotificationDTO typeNotification;
+	private List<DocumentDTO> documentDTOS;
+	
 }

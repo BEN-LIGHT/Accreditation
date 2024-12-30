@@ -8,7 +8,6 @@ import lombok.*;
 @Getter
 @Setter
 public class TypeNotificationDTO {
-    private Long IdTypeNotification;
-
+    private Long idTypeNotification;
     private String libelleTypeNotification;
 }

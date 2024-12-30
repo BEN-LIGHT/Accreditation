@@ -15,53 +15,52 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class DocumentServiceImpl implements DocumentService {
-
-    private final DocumentRepository documentRepository;
-    private final Mapper mapper;
-
-    @Override
-    public List<DocumentDTO> findAll() {
-        return documentRepository.findAll()
-                .stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
-    }
-    @Override
-    public DocumentDTO findById(Long id) {
-        Document doc = documentRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("document not found with id: " + id));
-        return mapToDTO(doc);
-    }
-
-    @Override
-    public DocumentDTO create(DocumentDTO dto) {
-        Document document = mapper.map(dto, Document.class);
-        return mapToDTO(documentRepository.save(document));
-    }
-
-    @Override
-    public DocumentDTO update(Long id, DocumentDTO dto) {
-        if (!documentRepository.existsById(id)) {
-            throw new ResourceNotFoundException("document not found with id: " + id);
-        }
-        Document document = mapper.map(dto, Document.class);
-       return mapToDTO(documentRepository.save(document));
-    }
-
-    @Override
-    public void delete(Long id) {
-        Document ty = documentRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Document not found with id: " + id));
-        documentRepository.delete(ty);
-    }
-
-    private DocumentDTO mapToDTO(Document document) {
-        DocumentDTO dto = new DocumentDTO();
-        dto.setIdDocument(document.getIdDocument());
-        dto.setLienDocument(document.getLienDocument());
-        dto.setNomDocument(document.getNomDocument());
-        dto.setDateDepot(document.getDateDepot());
-        dto.setTypeDocument(document.getTypeDocument());
-        return dto;
-    }
+	
+	private final DocumentRepository documentRepository;
+	private final Mapper mapper;
+	
+	@Override
+	public List<DocumentDTO> findAll() {
+		return documentRepository.findAll()
+					   .stream()
+					   .map(this::mapToDTO)
+					   .collect(Collectors.toList());
+	}
+	
+	@Override
+	public DocumentDTO findById(Long id) {
+		Document doc = documentRepository.findById(id)
+							   .orElseThrow(() -> new ResourceNotFoundException("document not found with id: " + id));
+		return mapToDTO(doc);
+	}
+	
+	@Override
+	public DocumentDTO create(DocumentDTO dto) {
+		Document document = mapper.map(dto, Document.class);
+		return mapToDTO(documentRepository.save(document));
+	}
+	
+	@Override
+	public DocumentDTO update(Long id, DocumentDTO dto) {
+		if (!documentRepository.existsById(id)) {
+			throw new ResourceNotFoundException("document not found with id: " + id);
+		}
+		Document document = mapper.map(dto, Document.class);
+		return mapToDTO(documentRepository.save(document));
+	}
+	
+	@Override
+	public void delete(Long id) {
+		Document ty = documentRepository.findById(id)
+							  .orElseThrow(() -> new ResourceNotFoundException("Document not found with id: " + id));
+		documentRepository.delete(ty);
+	}
+	
+	private DocumentDTO mapToDTO(Document document) {
+		DocumentDTO dto = new DocumentDTO();
+		if (document != null) {
+			dto = mapper.map(document, DocumentDTO.class);
+		}
+		return dto;
+	}
 }

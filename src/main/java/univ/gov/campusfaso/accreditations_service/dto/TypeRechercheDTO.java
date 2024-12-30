@@ -8,7 +8,8 @@ import lombok.*;
 @Getter
 @Setter
 public class TypeRechercheDTO {
-    private Long IdTypeRecherche;
+
+    private Long idTypeRecherche;
 
     private String libelleTypeRecherche;
 }

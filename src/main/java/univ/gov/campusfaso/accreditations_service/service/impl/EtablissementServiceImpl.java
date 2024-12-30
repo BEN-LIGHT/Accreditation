@@ -21,6 +21,7 @@ public class EtablissementServiceImpl implements EtablissementService {
     private final EtablissementRepository etablissementRepository;
     private final PromoteurRepository promoteurRepository;
     private final Mapper mapper;
+
     @Override
     public List<EtablissementDTO> findAll() {
         return etablissementRepository.findAll()
@@ -33,7 +34,7 @@ public class EtablissementServiceImpl implements EtablissementService {
     @Override
     public EtablissementDTO findById(Long id) {
         Etablissement etablissement = etablissementRepository.findById(id)
-                .orElseThrow(()->new ResourceNotFoundException("Etablissement nont found with id:" +id));
+                .orElseThrow(() -> new ResourceNotFoundException("Etablissement nont found with id:" + id));
         return mapToDTO(etablissement);
 
     }
@@ -41,7 +42,7 @@ public class EtablissementServiceImpl implements EtablissementService {
     @Override
     public EtablissementDTO create(EtablissementDTO createEtablissementDTO) {
         Promoteur promoteur = promoteurRepository.findById(createEtablissementDTO.getPromoteur().getIdPromoteur())
-                .orElseThrow(()-> new ResourceNotFoundException("Promoteur not found with id:" +createEtablissementDTO.getPromoteur().getIdPromoteur()));
+                .orElseThrow(() -> new ResourceNotFoundException("Promoteur not found with id:" + createEtablissementDTO.getPromoteur().getIdPromoteur()));
 
         Etablissement etablissement = mapper.map(createEtablissementDTO, Etablissement.class);
         etablissement.setPromoteur(promoteur);
@@ -51,8 +52,8 @@ public class EtablissementServiceImpl implements EtablissementService {
 
     @Override
     public EtablissementDTO update(Long id, EtablissementDTO updateEtablissementDTO) {
-        if(!etablissementRepository.existsById(id)){
-           throw new ResourceNotFoundException("Etablissement nont found with id:" +id);
+        if (!etablissementRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Etablissement nont found with id:" + id);
         }
         Etablissement etablissement = mapper.map(updateEtablissementDTO, Etablissement.class);
         return mapToDTO(etablissement);
@@ -65,10 +66,11 @@ public class EtablissementServiceImpl implements EtablissementService {
                 .orElseThrow(() -> new ResourceNotFoundException("Etablissement not found with id: " + id));
         etablissementRepository.delete(et);
     }
+
     private EtablissementDTO mapToDTO(Etablissement etablissement) {
         EtablissementDTO dto = new EtablissementDTO();
         if (etablissement != null) {
-         dto = mapper.map(etablissement, EtablissementDTO.class);
+            dto = mapper.map(etablissement, EtablissementDTO.class);
         }
         return dto;
     }
