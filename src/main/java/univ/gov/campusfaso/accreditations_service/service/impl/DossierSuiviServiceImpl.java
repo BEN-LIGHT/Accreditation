@@ -47,7 +47,7 @@ public class DossierSuiviServiceImpl implements DossierSuiviService {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
 		Long idEtablissement = createDossierSuiviDTO.getEtablissement().getIdEtablissement();
-		Long idAnnee = createDossierSuiviDTO.getAnneeDTO().getIdAnnee();
+		Long idAnnee = createDossierSuiviDTO.getAnnee().getIdAnnee();
 		etablissementRepository.findById(idEtablissement)
 				.orElseThrow(() -> new ResourceNotFoundException("Etablissement not found with id :" + idEtablissement));
 		anneeRepository.findById(idAnnee)

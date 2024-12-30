@@ -15,6 +15,6 @@ public class DossierSuiviDTO {
 	private String libelleDossierSuivi;
 	private String description;
 	private EtablissementDTO etablissement;
-	private AnneeDTO anneeDTO;
+	private AnneeDTO annee;
 	
 }
