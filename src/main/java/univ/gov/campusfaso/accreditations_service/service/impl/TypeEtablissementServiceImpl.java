@@ -45,11 +45,12 @@ public class TypeEtablissementServiceImpl implements TypeEtablissementService {
 	
 	@Override
 	public TypeEtablissementDTO update(Long id, TypeEtablissementDTO typeEtablissementDTO) {
-		if (!typeEtablissementRepository.existsById(id)) {
+		if (!typeEtablissementRepository.existsById(id) || typeEtablissementDTO.getIdTypeEtablissement() != id) {
 			throw new ResourceNotFoundException("type etablissement not found with id: " + id);
 		}
 		TypeEtablissement typeEtablissement = mapper.map(typeEtablissementDTO, TypeEtablissement.class);
 		typeEtablissement = typeEtablissementRepository.save(typeEtablissement);
+		
 		return mapToDTO(typeEtablissement);
 	}
 	

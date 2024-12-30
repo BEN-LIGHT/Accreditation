@@ -46,7 +46,7 @@ public class TypeDocumentServiceImpl implements TypeDocumentService {
 	
 	@Override
 	public TypeDocumentDTO update(Long id, TypeDocumentDTO updateTypeDocumentDTO) {
-		if (!typeDocumentRepository.existsById(id)) {
+		if (!typeDocumentRepository.existsById(id) || updateTypeDocumentDTO.getIdTypeDocument() != id) {
 			throw new ResourceNotFoundException("type document not found with id: " + id);
 		}
 		TypeDocument typeDocument = mapper.map(updateTypeDocumentDTO, TypeDocument.class);
