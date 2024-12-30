@@ -11,7 +11,7 @@ public class EndpointConfig {
 	public static final String TYPE_ETABLISSEMENT = "/type-etablissements";
 	public static final String ETABLISSEMENT = "/etablissements";
 	public static final String RESPONSABLE_ETABLISSEMENT = "/responsable-etablissement";
-	public static final String DEMANDE_ACCREDITATION = "/demande-acreditations";
+	public static final String DEMANDE_ACCREDITATION = "/demande-accreditations";
 	public static final String PROMOTEUR = "/promoteurs";
 	public static final String TYPE_DEMANDE = "/type-demandes";
 	public static final String DOSSIER_SUIVI = "/dossier-suivis";

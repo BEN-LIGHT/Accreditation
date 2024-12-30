@@ -14,7 +14,7 @@ public class DossierSuiviDTO {
 	private Long idDossierSuivi;
 	private String libelleDossierSuivi;
 	private String description;
-	private EtablissementDTO Etablissement;
+	private EtablissementDTO etablissement;
 	private AnneeDTO anneeDTO;
 	private List<DocumentDTO> documentDTOS;
 	

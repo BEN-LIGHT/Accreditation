@@ -2,6 +2,7 @@ package univ.gov.campusfaso.accreditations_service.service.impl;
 
 import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import univ.gov.campusfaso.accreditations_service.dao.entity.SessionAccreditation;
 import univ.gov.campusfaso.accreditations_service.dao.entity.Statut;
@@ -19,6 +20,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class SessionAccreditationServiceImpl implements SessionAccreditationService {
 	private final SessionAccreditationRepository sessionAccreditationRepository;
 	private final AnneeRepository anneeRepository;
@@ -46,9 +48,9 @@ public class SessionAccreditationServiceImpl implements SessionAccreditationServ
 			throw new IllegalArgumentException("Pas de id requis");
 		}
 		Long idAnnee = createSessionDTO.getAnnee().getIdAnnee();
+		
 		anneeRepository.findById(idAnnee)
 				.orElseThrow(() -> new ResourceNotFoundException("Année non trouvée with id:" + idAnnee));
-		
 		SessionAccreditation sessionAccreditation = mapper.map(createSessionDTO, SessionAccreditation.class);
 		sessionAccreditation = sessionAccreditationRepository.save(sessionAccreditation);
 		
@@ -59,17 +61,14 @@ public class SessionAccreditationServiceImpl implements SessionAccreditationServ
 	public SessionAccreditationDTO update(Long id, SessionAccreditationDTO updateSessionDTO) {
 		
 		if (!sessionAccreditationRepository.existsById(id) || updateSessionDTO.getIdSession() != id) {
-			throw new ResourceNotFoundException("session nont found with id:" + id);
-			
+			throw new ResourceNotFoundException("session not found with id:" + id);
 		}
 		Long idAnnee = updateSessionDTO.getAnnee().getIdAnnee();
 		anneeRepository.findById(idAnnee)
-				.orElseThrow(() -> new ResourceNotFoundException("Session non trouvée with id:" + idAnnee));
+				.orElseThrow(() -> new ResourceNotFoundException("Annee non trouvée with id:" + idAnnee));
 		
 		SessionAccreditation sessionAccreditation = mapper.map(updateSessionDTO, SessionAccreditation.class);
-		
 		sessionAccreditation = sessionAccreditationRepository.save(sessionAccreditation);
-		
 		return mapToDTO(sessionAccreditation);
 	}
 	

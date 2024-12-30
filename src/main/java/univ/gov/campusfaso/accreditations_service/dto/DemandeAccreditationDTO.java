@@ -15,13 +15,13 @@ import java.time.Instant;
 @Setter
 public class DemandeAccreditationDTO {
 	
-	private Long idDemandeAutorisation;
+	private Long idDemandeAccreditation;
 	private String libelleDemande;
 	private Instant dateSoumission;
 	private String dateSoumissionString;
 	private EStatutDemande statutDemande;
 	private EAvis avis;
-	private SessionAccreditationDTO sessionAccreditationDTO;
+	private SessionAccreditationDTO sessionAccreditation;
 	private TypeDemandeDTO typeDemande;
 	private PromoteurDTO promoteur;
 	private EtablissementDTO etablissement;

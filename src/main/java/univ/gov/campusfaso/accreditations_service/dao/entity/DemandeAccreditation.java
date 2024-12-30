@@ -29,7 +29,7 @@ public class DemandeAccreditation extends AbstractAuditingEntity {
 	private String libelleDemande;
 	
 	@Column(name = "date_soumission")
-	private Instant dateSoumission;
+	private Instant dateSoumission = Instant.now();
 	
 	@Enumerated(EnumType.STRING)
 	@Column(name = "statut_demande")

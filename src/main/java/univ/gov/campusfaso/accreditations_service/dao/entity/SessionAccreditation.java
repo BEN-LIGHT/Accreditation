@@ -17,7 +17,6 @@ import java.util.List;
 @Entity
 @Table(name = "session_accreditation")
 public class SessionAccreditation extends AbstractAuditingEntity {
-	
 	@OneToMany(mappedBy = "sessionAccreditation", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	List<DemandeAccreditation> demandeAccreditations;
 	@Id
@@ -29,15 +28,14 @@ public class SessionAccreditation extends AbstractAuditingEntity {
 	@Column(name = "description_session")
 	private String descriptionSession;
 	@Column(name = "dateOuverture")
-	
 	private LocalDate dateOuverture;
 	@Column(name = "dateFermeture")
 	private LocalDate dateFermeture;
 	@ManyToOne(optional = false)
-	
 	@JoinColumn(name = "id_annéé")
 	private Annee annee;
 	@Enumerated(EnumType.STRING)
 	private EEtatSession etatSession;
+	
 	
 }

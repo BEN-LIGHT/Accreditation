@@ -21,31 +21,31 @@ public class SessionController {
 	private final SessionAccreditationService sessionAccreditationService;
 	
 	@GetMapping()
-	public ResponseEntity<List<SessionAccreditationDTO>> getAllTypeDemande() {
+	public ResponseEntity<List<SessionAccreditationDTO>> getAllSessions() {
 		List<SessionAccreditationDTO> sessionAccreditationDTOS = sessionAccreditationService.findAll();
 		return ResponseEntity.ok(sessionAccreditationDTOS);
 	}
 	
 	@GetMapping("/{id}")
-	public ResponseEntity<SessionAccreditationDTO> getTypeDemandeById(@PathVariable Long id) {
+	public ResponseEntity<SessionAccreditationDTO> getSessionById(@PathVariable Long id) {
 		SessionAccreditationDTO sessionAccreditationDTO = sessionAccreditationService.findById(id);
 		return ResponseEntity.ok(sessionAccreditationDTO);
 	}
 	
 	@PostMapping()
-	public ResponseEntity<SessionAccreditationDTO> createTypeDemande(@RequestBody SessionAccreditationDTO createSessionAccreditationDTO) {
+	public ResponseEntity<SessionAccreditationDTO> createSessionAccreditation(@RequestBody SessionAccreditationDTO createSessionAccreditationDTO) {
 		SessionAccreditationDTO sessionAccreditationDTO = sessionAccreditationService.create(createSessionAccreditationDTO);
 		return new ResponseEntity<>(sessionAccreditationDTO, HttpStatus.CREATED);
 	}
 	
 	@PutMapping("/{id}")
-	public ResponseEntity<SessionAccreditationDTO> updateTypeDemande(@PathVariable Long id, @RequestBody SessionAccreditationDTO updateSessionAccreditationDTO) {
+	public ResponseEntity<SessionAccreditationDTO> updateSessionAccreditation(@PathVariable Long id, @RequestBody SessionAccreditationDTO updateSessionAccreditationDTO) {
 		SessionAccreditationDTO sessionAccreditationDTO = sessionAccreditationService.update(id, updateSessionAccreditationDTO);
 		return ResponseEntity.ok(sessionAccreditationDTO);
 	}
 	
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deleteTypeDemande(@PathVariable Long id) {
+	public ResponseEntity<Void> deleteSessionAccreditation(@PathVariable Long id) {
 		sessionAccreditationService.delete(id);
 		return ResponseEntity.noContent().build();
 	}

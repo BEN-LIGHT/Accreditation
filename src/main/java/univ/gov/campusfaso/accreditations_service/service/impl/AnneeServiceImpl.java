@@ -42,16 +42,21 @@ public class AnneeServiceImpl implements AnneeService {
 	
 	@Override
 	public AnneeDTO create(AnneeDTO createAnneeDTO) {
+		if (createAnneeDTO.getIdAnnee() != null) {
+			throw new IllegalArgumentException("Pas de id requis");
+		}
 		Annee annee = mapper.map(createAnneeDTO, Annee.class);
 		return mapToDTO(anneeRepository.save(annee));
 	}
 	
 	@Override
 	public AnneeDTO update(Long id, AnneeDTO updateAnneeDTO) {
-		Optional<Annee> annee = anneeRepository.findById(id);
-		annee.orElseThrow(() -> new ResourceNotFoundException("Annee not found with id: " + id));
-		Annee updated = mapper.map(updateAnneeDTO, Annee.class);
-		return mapToDTO(anneeRepository.save(updated));
+		if (!anneeRepository.existsById(id) || updateAnneeDTO.getIdAnnee() != id) {
+			throw new ResourceNotFoundException("session not found with id:" + id);
+		}
+		Annee annee = mapper.map(updateAnneeDTO, Annee.class);
+		annee = anneeRepository.save(annee);
+		return mapToDTO(annee);
 	}
 	
 	@Override
