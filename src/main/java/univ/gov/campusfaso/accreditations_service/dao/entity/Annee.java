@@ -15,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "annee")
-public class Annee {
+public class Annee extends AbstractAuditingEntity {
 	
 	@OneToMany(mappedBy = "annee", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	List<SessionAccreditation> sessionAccreditations;
