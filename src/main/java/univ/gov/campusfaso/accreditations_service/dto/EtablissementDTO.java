@@ -33,9 +33,5 @@ public class EtablissementDTO {
 	private PromoteurDTO promoteur;
 	private TypeEtablissementDTO typeEtablissement;
 	private TypeRechercheDTO typeRecherche;
-	private List<DocumentDTO> documents;
-	private List<DossierSuiviDTO> dossierSuivis;
-	private List<DemandeAccreditationDTO> demandeAccreditations;
-	private List<ResponsableEtablissementDTO> responsableEtablissements;
 	
 }

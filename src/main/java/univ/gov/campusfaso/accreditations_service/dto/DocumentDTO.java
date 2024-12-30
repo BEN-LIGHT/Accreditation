@@ -19,8 +19,8 @@ public class DocumentDTO {
 	private String dateDepotString;
 	private String lienDocument;
 	private TypeDocumentDTO typeDocument;
-	private NotificationDTO notificationDTO;
-	private DossierSuiviDTO dossierSuiviDTO;
-	private DemandeAccreditationDTO demandeAccreditationDTO;
+	private NotificationDTO notification;
+	private DossierSuiviDTO dossierSuivi;
+	private DemandeAccreditationDTO demandeAccreditation;
 	
 }

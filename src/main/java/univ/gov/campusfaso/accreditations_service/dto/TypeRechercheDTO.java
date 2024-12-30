@@ -14,6 +14,4 @@ public class TypeRechercheDTO {
 	private Long idTypeRecherche;
 	
 	private String libelleTypeRecherche;
-	
-	private List<EtablissementDTO> etablissementDTOS;
 }

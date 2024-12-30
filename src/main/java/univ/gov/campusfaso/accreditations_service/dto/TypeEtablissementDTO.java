@@ -15,5 +15,4 @@ public class TypeEtablissementDTO {
 	
 	private String libelleTypeEtablissement;
 	
-	private List<EtablissementDTO> etablissementDTOS;
 }

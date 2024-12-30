@@ -20,6 +20,6 @@ public class ResponsableEtablissementDTO {
 	private String dateNominationString;
 	private String telephone;
 	private String email;
-	private EtablissementDTO etablissementDTO;
+	private EtablissementDTO etablissement;
 	
 }
