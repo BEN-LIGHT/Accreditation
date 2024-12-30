@@ -39,6 +39,9 @@ public class PromoteurServiceImpl implements PromoteurService {
 	
 	@Override
 	public PromoteurDTO create(PromoteurDTO createPromoteurDTO) {
+		if (createPromoteurDTO.getIdPromoteur() != null) {
+			throw new IllegalArgumentException("Pas de id requis");
+		}
 		Promoteur promoteur = mapper.map(createPromoteurDTO, Promoteur.class);
 		promoteur = promoteurRepository.save(promoteur);
 		return mapToDTO(promoteur);
@@ -47,7 +50,7 @@ public class PromoteurServiceImpl implements PromoteurService {
 	
 	@Override
 	public PromoteurDTO update(Long id, PromoteurDTO updatePromoteurDTO) {
-		if (!promoteurRepository.existsById(id)) {
+		if (!promoteurRepository.existsById(id) || updatePromoteurDTO.getIdPromoteur() != id) {
 			throw new ResourceNotFoundException("Promoteur not found with id:" + id);
 		}
 		Promoteur promoteur = mapper.map(updatePromoteurDTO, Promoteur.class);

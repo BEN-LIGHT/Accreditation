@@ -27,6 +27,7 @@ public class EtablissementDTO {
 	private String siteWeb;
 	private String email;
 	private LocalDate dateCreation;
+	private String dateCreationString;
 	private String lienArreteCreation;
 	private EStatutEtablissement statutEtablissement;
 	private PromoteurDTO promoteur;

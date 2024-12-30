@@ -39,6 +39,9 @@ public class TypeEtablissementServiceImpl implements TypeEtablissementService {
 	
 	@Override
 	public TypeEtablissementDTO create(TypeEtablissementDTO typeEtablissementDTO) {
+		if (typeEtablissementDTO.getIdTypeEtablissement() != null) {
+			throw new IllegalArgumentException("Pas de id requis");
+		}
 		TypeEtablissement typeEtablissement = mapper.map(typeEtablissementDTO, TypeEtablissement.class);
 		return mapToDTO(typeEtablissementRepository.save(typeEtablissement));
 	}

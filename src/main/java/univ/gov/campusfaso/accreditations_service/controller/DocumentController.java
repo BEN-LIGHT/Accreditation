@@ -13,39 +13,39 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(EndpointConfig.URI_PREFIX)
+@RequestMapping(EndpointConfig.URI_PREFIX + EndpointConfig.DOCUMENT)
 @Slf4j
 public class DocumentController {
-
-    private final DocumentService documentService;
-
-    @GetMapping(EndpointConfig.DOCUMENT)
-    public ResponseEntity<List<DocumentDTO>> getAllDocument() {
-        List<DocumentDTO> ty = documentService.findAll();
-        return ResponseEntity.ok(ty);
-    }
-
-    @GetMapping(EndpointConfig.DOCUMENT+"/{id}")
-    public ResponseEntity<DocumentDTO> getDocumentById(@PathVariable Long id) {
-        DocumentDTO document = documentService.findById(id);
-        return ResponseEntity.ok(document);
-    }
-
-    @PostMapping(EndpointConfig.DOCUMENT)
-    public ResponseEntity<DocumentDTO> createDocument(@RequestBody DocumentDTO documentDTO) {
-        DocumentDTO ty = documentService.create(documentDTO);
-        return new ResponseEntity<>(ty, HttpStatus.CREATED);
-    }
-
-    @PutMapping(EndpointConfig.DOCUMENT+"/{id}")
-    public ResponseEntity<DocumentDTO> updateDocument(@PathVariable Long id, @RequestBody DocumentDTO documentDTO) {
-        DocumentDTO ty = documentService.update(id, documentDTO);
-        return ResponseEntity.ok(ty);
-    }
-
-    @DeleteMapping(EndpointConfig.DOCUMENT+"/{id}")
-    public ResponseEntity<Void> deleteDocument(@PathVariable Long id) {
-        documentService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
+	
+	private final DocumentService documentService;
+	
+	@GetMapping()
+	public ResponseEntity<List<DocumentDTO>> getAllDocument() {
+		List<DocumentDTO> documentDTOS = documentService.findAll();
+		return ResponseEntity.ok(documentDTOS);
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<DocumentDTO> getDocumentById(@PathVariable Long id) {
+		DocumentDTO documentDTO = documentService.findById(id);
+		return ResponseEntity.ok(documentDTO);
+	}
+	
+	@PostMapping()
+	public ResponseEntity<DocumentDTO> createDocument(@RequestBody DocumentDTO createDocumentDTO) {
+		DocumentDTO documentDTO = documentService.create(createDocumentDTO);
+		return new ResponseEntity<>(documentDTO, HttpStatus.CREATED);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<DocumentDTO> updateDocument(@PathVariable Long id, @RequestBody DocumentDTO updateDocumentDTO) {
+		DocumentDTO documentDTO = documentService.update(id, updateDocumentDTO);
+		return ResponseEntity.ok(documentDTO);
+	}
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteDocument(@PathVariable Long id) {
+		documentService.delete(id);
+		return ResponseEntity.noContent().build();
+	}
 }

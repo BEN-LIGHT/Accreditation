@@ -13,39 +13,39 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(EndpointConfig.URI_PREFIX)
+@RequestMapping(EndpointConfig.URI_PREFIX + EndpointConfig.TYPE_DEMANDE)
 @Slf4j
 public class TypeDemandeController {
-
-    private final TypeDemandeService typeDemandeService;
-
-    @GetMapping(EndpointConfig.TYPE_DEMANDE)
-    public ResponseEntity<List<TypeDemandeDTO>> getAllTypeDemande() {
-        List<TypeDemandeDTO> ty = typeDemandeService.findAll();
-        return ResponseEntity.ok(ty);
-    }
-
-    @GetMapping(EndpointConfig.TYPE_DEMANDE+"/{id}")
-    public ResponseEntity<TypeDemandeDTO> getTypeDemandeById(@PathVariable Long id) {
-        TypeDemandeDTO ty = typeDemandeService.findById(id);
-        return ResponseEntity.ok(ty);
-    }
-
-    @PostMapping(EndpointConfig.TYPE_DEMANDE)
-    public ResponseEntity<TypeDemandeDTO> createTypeDemande(@RequestBody TypeDemandeDTO typeDemandeDTO) {
-        TypeDemandeDTO ty = typeDemandeService.create(typeDemandeDTO);
-        return new ResponseEntity<>(ty, HttpStatus.CREATED);
-    }
-
-    @PutMapping(EndpointConfig.TYPE_DEMANDE+"/{id}")
-    public ResponseEntity<TypeDemandeDTO> updateTypeDemande(@PathVariable Long id, @RequestBody TypeDemandeDTO typeDemandeDTO) {
-        TypeDemandeDTO ty = typeDemandeService.update(id, typeDemandeDTO);
-        return ResponseEntity.ok(ty);
-    }
-
-    @DeleteMapping(EndpointConfig.TYPE_DEMANDE+"/{id}")
-    public ResponseEntity<Void> deleteTypeDemande(@PathVariable Long id) {
-        typeDemandeService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
+	
+	private final TypeDemandeService typeDemandeService;
+	
+	@GetMapping()
+	public ResponseEntity<List<TypeDemandeDTO>> getAllTypeDemande() {
+		List<TypeDemandeDTO> typeDemandeDTOS = typeDemandeService.findAll();
+		return ResponseEntity.ok(typeDemandeDTOS);
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<TypeDemandeDTO> getTypeDemandeById(@PathVariable Long id) {
+		TypeDemandeDTO typeDemandeDTO = typeDemandeService.findById(id);
+		return ResponseEntity.ok(typeDemandeDTO);
+	}
+	
+	@PostMapping()
+	public ResponseEntity<TypeDemandeDTO> createTypeDemande(@RequestBody TypeDemandeDTO createTypeDemandeDTO) {
+		TypeDemandeDTO typeDemandeDTO = typeDemandeService.create(createTypeDemandeDTO);
+		return new ResponseEntity<>(typeDemandeDTO, HttpStatus.CREATED);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<TypeDemandeDTO> updateTypeDemande(@PathVariable Long id, @RequestBody TypeDemandeDTO updateTypeDemandeDTO) {
+		TypeDemandeDTO typeDemandeDTO = typeDemandeService.update(id, updateTypeDemandeDTO);
+		return ResponseEntity.ok(typeDemandeDTO);
+	}
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteTypeDemande(@PathVariable Long id) {
+		typeDemandeService.delete(id);
+		return ResponseEntity.noContent().build();
+	}
 }

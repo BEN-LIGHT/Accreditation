@@ -15,40 +15,40 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(EndpointConfig.URI_PREFIX)
+@RequestMapping(EndpointConfig.URI_PREFIX + EndpointConfig.TYPE_RECHERCHE)
 @Slf4j
 public class TypeRechercheController {
-
-    private final TypeRechercheService typeRechercheService;
-
-
-    @GetMapping(EndpointConfig.TYPE_RECHERCHE)
-    public ResponseEntity<List<TypeRechercheDTO>> getAllTypeRecherche() {
-        List<TypeRechercheDTO> ty = typeRechercheService.findAll();
-        return ResponseEntity.ok(ty);
-    }
-
-    @GetMapping(EndpointConfig.TYPE_RECHERCHE+"/{id}")
-    public ResponseEntity<TypeRechercheDTO> getTypeRechercheById(@PathVariable Long id) {
-        TypeRechercheDTO typeRecherche = typeRechercheService.findById(id);
-        return ResponseEntity.ok(typeRecherche);
-    }
-
-    @PostMapping(EndpointConfig.TYPE_RECHERCHE)
-    public ResponseEntity<TypeRechercheDTO> createTypeRecherche(@RequestBody TypeRechercheDTO typeRecherche) {
-        TypeRechercheDTO ty = typeRechercheService.create(typeRecherche);
-        return new ResponseEntity<>(ty, HttpStatus.CREATED);
-    }
-
-    @PutMapping(EndpointConfig.TYPE_RECHERCHE+"/{id}")
-    public ResponseEntity<TypeRechercheDTO> updateTypeRecherche(@PathVariable Long id, @RequestBody TypeRechercheDTO typeRechercheDTO) {
-        TypeRechercheDTO ty = typeRechercheService.update(id, typeRechercheDTO);
-        return ResponseEntity.ok(ty);
-    }
-
-    @DeleteMapping(EndpointConfig.TYPE_RECHERCHE+"/{id}")
-    public ResponseEntity<Void> deleteTypeRecherche(@PathVariable Long id) {
-        typeRechercheService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
+	
+	private final TypeRechercheService typeRechercheService;
+	
+	
+	@GetMapping()
+	public ResponseEntity<List<TypeRechercheDTO>> getAllTypeRecherche() {
+		List<TypeRechercheDTO> typeRechercheDTOS = typeRechercheService.findAll();
+		return ResponseEntity.ok(typeRechercheDTOS);
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<TypeRechercheDTO> getTypeRechercheById(@PathVariable Long id) {
+		TypeRechercheDTO typeRecherche = typeRechercheService.findById(id);
+		return ResponseEntity.ok(typeRecherche);
+	}
+	
+	@PostMapping()
+	public ResponseEntity<TypeRechercheDTO> createTypeRecherche(@RequestBody TypeRechercheDTO createTypeRecherche) {
+		TypeRechercheDTO typeRechercheDTO = typeRechercheService.create(createTypeRecherche);
+		return new ResponseEntity<>(typeRechercheDTO, HttpStatus.CREATED);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<TypeRechercheDTO> updateTypeRecherche(@PathVariable Long id, @RequestBody TypeRechercheDTO updateTypeRechercheDTO) {
+		TypeRechercheDTO typeRechercheDTO = typeRechercheService.update(id, updateTypeRechercheDTO);
+		return ResponseEntity.ok(typeRechercheDTO);
+	}
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteTypeRecherche(@PathVariable Long id) {
+		typeRechercheService.delete(id);
+		return ResponseEntity.noContent().build();
+	}
 }

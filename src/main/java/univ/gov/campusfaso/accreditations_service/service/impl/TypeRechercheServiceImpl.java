@@ -38,8 +38,11 @@ public class TypeRechercheServiceImpl implements TypeRechercheService {
 	}
 	
 	@Override
-	public TypeRechercheDTO create(TypeRechercheDTO typeNotificationDTO) {
-		TypeRecherche typeRecherche = mapper.map(typeNotificationDTO, TypeRecherche.class);
+	public TypeRechercheDTO create(TypeRechercheDTO typeRechercheDTO) {
+		if (typeRechercheDTO.getIdTypeRecherche() != null) {
+			throw new IllegalArgumentException("Pas de id requis");
+		}
+		TypeRecherche typeRecherche = mapper.map(typeRechercheDTO, TypeRecherche.class);
 		return mapToDTO(typeRechercheRepository.save(typeRecherche));
 	}
 	

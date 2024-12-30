@@ -17,21 +17,22 @@ import java.util.List;
 @Entity
 @Table(name = "notification")
 public class Notification extends AbstractAuditingEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_notification")
-    private Long idNotification;
-
-    @Column(name = "message")
-    private String message;
-
-    @Column(name = "date_envoi")
-    private Instant dateEnvoi;
-
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "id_type_notification")
-    private TypeNotification typeNotification;
-
-    @OneToMany(mappedBy = "notification", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Document> documents;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "id_notification")
+	private Long idNotification;
+	
+	@Column(name = "message")
+	private String message;
+	
+	@Column(name = "date_envoi")
+	private Instant dateEnvoi = Instant.now();
+	;
+	
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "id_type_notification")
+	private TypeNotification typeNotification;
+	
+	@OneToMany(mappedBy = "notification", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	private List<Document> documents;
 }
