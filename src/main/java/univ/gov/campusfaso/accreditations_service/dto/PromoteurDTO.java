@@ -19,7 +19,5 @@ public class PromoteurDTO {
 	private String email;
 	private String adresse;
 	private String typePromoteur;
-	private List<EtablissementDTO> etablissementDTOS;
-	private List<DemandeAccreditationDTO> demandeAccreditationDTOS;
 	
 }

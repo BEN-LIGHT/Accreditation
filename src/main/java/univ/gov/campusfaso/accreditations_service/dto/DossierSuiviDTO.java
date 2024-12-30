@@ -16,6 +16,5 @@ public class DossierSuiviDTO {
 	private String description;
 	private EtablissementDTO etablissement;
 	private AnneeDTO anneeDTO;
-	private List<DocumentDTO> documentDTOS;
 	
 }

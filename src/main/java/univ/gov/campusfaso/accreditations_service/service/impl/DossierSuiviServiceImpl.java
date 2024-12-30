@@ -4,13 +4,16 @@ import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import univ.gov.campusfaso.accreditations_service.dao.entity.DossierSuivi;
-import univ.gov.campusfaso.accreditations_service.dao.entity.Etablissement;
+import univ.gov.campusfaso.accreditations_service.dao.entity.Statut;
+import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatut;
+import univ.gov.campusfaso.accreditations_service.dao.repository.AnneeRepository;
 import univ.gov.campusfaso.accreditations_service.dao.repository.DossierSuiviRepository;
 import univ.gov.campusfaso.accreditations_service.dao.repository.EtablissementRepository;
 import univ.gov.campusfaso.accreditations_service.dto.DossierSuiviDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.DossierSuiviService;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -19,6 +22,7 @@ import java.util.stream.Collectors;
 public class DossierSuiviServiceImpl implements DossierSuiviService {
 	private final DossierSuiviRepository dossierSuiviRepository;
 	private final EtablissementRepository etablissementRepository;
+	private final AnneeRepository anneeRepository;
 	private final Mapper mapper;
 	
 	@Override
@@ -32,7 +36,6 @@ public class DossierSuiviServiceImpl implements DossierSuiviService {
 	
 	@Override
 	public DossierSuiviDTO findById(Long id) {
-		
 		DossierSuivi dossierSuivi = dossierSuiviRepository.findById(id)
 											.orElseThrow(() -> new ResourceNotFoundException("Dossier not found with id:" + id));
 		return mapToDTO(dossierSuivi);
@@ -40,31 +43,37 @@ public class DossierSuiviServiceImpl implements DossierSuiviService {
 	
 	@Override
 	public DossierSuiviDTO create(DossierSuiviDTO createDossierSuiviDTO) {
+		if (createDossierSuiviDTO.getIdDossierSuivi() != null) {
+			throw new IllegalArgumentException("Pas de id requis");
+		}
 		Long idEtablissement = createDossierSuiviDTO.getEtablissement().getIdEtablissement();
-		Etablissement etablissement = etablissementRepository.findById(idEtablissement)
-											  .orElseThrow(() -> new ResourceNotFoundException("Etablissement not found with id :" + idEtablissement));
+		Long idAnnee = createDossierSuiviDTO.getAnneeDTO().getIdAnnee();
+		etablissementRepository.findById(idEtablissement)
+				.orElseThrow(() -> new ResourceNotFoundException("Etablissement not found with id :" + idEtablissement));
+		anneeRepository.findById(idAnnee)
+				.orElseThrow(() -> new ResourceNotFoundException("Etablissement not found with id :" + idAnnee));
 		
 		DossierSuivi dossierSuivi = mapper.map(createDossierSuiviDTO, DossierSuivi.class);
-		dossierSuivi.setEtablissement(etablissement);
-		
 		return mapToDTO(dossierSuiviRepository.save(dossierSuivi));
 	}
 	
 	@Override
 	public DossierSuiviDTO update(Long id, DossierSuiviDTO updateDossierSuiviDTO) {
-		DossierSuivi dossierSuivi = dossierSuiviRepository.findById(id)
-											.orElseThrow(() -> new ResourceNotFoundException("Dossier not found with id:" + id));
-		dossierSuivi.setLibelleDossierSuivi(updateDossierSuiviDTO.getLibelleDossierSuivi());
-		dossierSuivi.setDescriptionDossierSuivi(updateDossierSuiviDTO.getDescription());
-		
-		return mapToDTO(dossierSuiviRepository.save(dossierSuivi));
+		if (!dossierSuiviRepository.existsById(id) || updateDossierSuiviDTO.getIdDossierSuivi() != id) {
+			throw new ResourceNotFoundException("Dossier not found with id:" + id);
+		}
+		DossierSuivi dossierSuivi = mapper.map(updateDossierSuiviDTO, DossierSuivi.class);
+		dossierSuivi = dossierSuiviRepository.save(dossierSuivi);
+		return mapToDTO(dossierSuivi);
 	}
 	
 	@Override
 	public void delete(Long id) {
-		DossierSuivi d = dossierSuiviRepository.findById(id)
-								 .orElseThrow(() -> new ResourceNotFoundException("Dossier suivi not found with id: " + id));
-		dossierSuiviRepository.delete(d);
+		DossierSuivi dossierSuivi = dossierSuiviRepository.findById(id)
+											.orElseThrow(() -> new ResourceNotFoundException("Dossier suivi not found with id: " + id));
+		dossierSuivi.setStatut(new Statut(EStatut.INACTIF));
+		dossierSuivi.setLastModifiedDate(Instant.now());
+		dossierSuiviRepository.save(dossierSuivi);
 		
 	}
 	

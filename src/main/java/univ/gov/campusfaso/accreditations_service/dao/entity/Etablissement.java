@@ -1,5 +1,6 @@
 package univ.gov.campusfaso.accreditations_service.dao.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -80,6 +81,7 @@ public class Etablissement extends AbstractAuditingEntity {
 	private TypeRecherche typeRecherche;
 	
 	@OneToMany(mappedBy = "etablissement", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	@JsonIgnore
 	private List<DemandeAccreditation> demandeAccreditations;
 	
 	@OneToMany(mappedBy = "etablissement", cascade = CascadeType.ALL, fetch = FetchType.LAZY)

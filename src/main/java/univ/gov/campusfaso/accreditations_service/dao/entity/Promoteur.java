@@ -1,5 +1,6 @@
 package univ.gov.campusfaso.accreditations_service.dao.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -40,11 +41,12 @@ public class Promoteur extends AbstractAuditingEntity {
 	@Column(name = "adresse")
 	private String adresse;
 	
-	@OneToMany(mappedBy = "promoteur", cascade = CascadeType.ALL, orphanRemoval = true)
-	private List<DemandeAccreditation> demandeAccreditations = new ArrayList<>();
+	@OneToMany(mappedBy = "promoteur", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	@JsonIgnore
+	private List<DemandeAccreditation> demandeAccreditations;
 	
-	@OneToMany(mappedBy = "promoteur", cascade = CascadeType.ALL, orphanRemoval = true)
-	private List<Etablissement> etablissements = new ArrayList<>();
+	@OneToMany(mappedBy = "promoteur", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	private List<Etablissement> etablissements;
 	
 	@Enumerated(EnumType.STRING)
 	@Column(name = "type_promoteur")

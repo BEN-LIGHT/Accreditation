@@ -19,7 +19,6 @@ public class SessionAccreditationDTO {
 	private String dateOuvertureString;
 	private String dateFermetureString;
 	private AnneeDTO annee;
-	private List<DemandeAccreditationDTO> demandeAccreditationDTOS;
 	
 	
 }
