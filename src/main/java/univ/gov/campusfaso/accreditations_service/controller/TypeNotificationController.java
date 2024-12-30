@@ -16,40 +16,40 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(EndpointConfig.URI_PREFIX)
+@RequestMapping(EndpointConfig.URI_PREFIX + EndpointConfig.TYPE_NOTIFICATION)
 @Slf4j
 public class TypeNotificationController {
-
-    private final TypeNotificationService typeNotificationService;
-
-
-    @GetMapping(EndpointConfig.TYPE_NOTIFICATION)
-    public ResponseEntity<List<TypeNotificationDTO>> getAllTypeNotifications() {
-        List<TypeNotificationDTO> ty = typeNotificationService.findAll();
-        return ResponseEntity.ok(ty);
-    }
-
-    @GetMapping(EndpointConfig.TYPE_NOTIFICATION+"/{id}")
-    public ResponseEntity<TypeNotificationDTO> getTypeNotificationById(@PathVariable Long id) {
-        TypeNotificationDTO typeNotification = typeNotificationService.findById(id);
-        return ResponseEntity.ok(typeNotification);
-    }
-
-    @PostMapping(EndpointConfig.TYPE_NOTIFICATION)
-    public ResponseEntity<TypeNotificationDTO> createNotification(@RequestBody TypeNotificationDTO typeNotificationDTO) {
-        TypeNotificationDTO ty = typeNotificationService.create(typeNotificationDTO);
-        return new ResponseEntity<>(ty, HttpStatus.CREATED);
-    }
-
-    @PutMapping(EndpointConfig.TYPE_NOTIFICATION+"/{id}")
-    public ResponseEntity<TypeNotificationDTO> updateTypeNotification(@PathVariable Long id, @RequestBody TypeNotificationDTO typeNotificationDTO) {
-        TypeNotificationDTO ty = typeNotificationService.update(id, typeNotificationDTO);
-        return ResponseEntity.ok(ty);
-    }
-
-    @DeleteMapping(EndpointConfig.TYPE_NOTIFICATION+"/{id}")
-    public ResponseEntity<Void> deleteTypeNotification(@PathVariable Long id) {
-        typeNotificationService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
+	
+	private final TypeNotificationService typeNotificationService;
+	
+	
+	@GetMapping()
+	public ResponseEntity<List<TypeNotificationDTO>> getAllTypeNotifications() {
+		List<TypeNotificationDTO> typeNotificationDTOS = typeNotificationService.findAll();
+		return ResponseEntity.ok(typeNotificationDTOS);
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<TypeNotificationDTO> getTypeNotificationById(@PathVariable Long id) {
+		TypeNotificationDTO typeNotification = typeNotificationService.findById(id);
+		return ResponseEntity.ok(typeNotification);
+	}
+	
+	@PostMapping()
+	public ResponseEntity<TypeNotificationDTO> createNotification(@RequestBody TypeNotificationDTO createTypeNotificationDTO) {
+		TypeNotificationDTO typeNotificationDTO = typeNotificationService.create(createTypeNotificationDTO);
+		return new ResponseEntity<>(typeNotificationDTO, HttpStatus.CREATED);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<TypeNotificationDTO> updateTypeNotification(@PathVariable Long id, @RequestBody TypeNotificationDTO updateTypeNotificationDTO) {
+		TypeNotificationDTO typeNotificationDTO = typeNotificationService.update(id, updateTypeNotificationDTO);
+		return ResponseEntity.ok(typeNotificationDTO);
+	}
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteTypeNotification(@PathVariable Long id) {
+		typeNotificationService.delete(id);
+		return ResponseEntity.noContent().build();
+	}
 }

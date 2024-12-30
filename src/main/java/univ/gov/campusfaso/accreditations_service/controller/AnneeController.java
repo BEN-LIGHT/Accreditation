@@ -13,40 +13,40 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(EndpointConfig.URI_PREFIX)
+@RequestMapping(EndpointConfig.URI_PREFIX + EndpointConfig.ANNEE)
 @Slf4j
 public class AnneeController {
-
-    private final AnneeService anneeService;
-
-
-    @GetMapping(EndpointConfig.ANNEE)
-    public ResponseEntity<List<AnneeDTO>> getAllAnnees() {
-        List<AnneeDTO> annees = anneeService.findAll();
-        return ResponseEntity.ok(annees);
-    }
-
-    @GetMapping(EndpointConfig.ANNEE+"/{id}")
-    public ResponseEntity<AnneeDTO> getAnneeById(@PathVariable Long id) {
-        AnneeDTO annee = anneeService.findById(id);
-        return ResponseEntity.ok(annee);
-    }
-
-    @PostMapping(EndpointConfig.ANNEE)
-    public ResponseEntity<AnneeDTO> createAnnee(@RequestBody AnneeDTO createAnneeDTO) {
-        AnneeDTO createdAnnee = anneeService.create(createAnneeDTO);
-        return new ResponseEntity<>(createdAnnee, HttpStatus.CREATED);
-    }
-
-    @PutMapping(EndpointConfig.ANNEE+"/{id}")
-    public ResponseEntity<AnneeDTO> updateAnnee(@PathVariable Long id, @RequestBody AnneeDTO updateAnneeDTO) {
-        AnneeDTO updatedAnnee = anneeService.update(id, updateAnneeDTO);
-        return ResponseEntity.ok(updatedAnnee);
-    }
-
-    @DeleteMapping(EndpointConfig.ANNEE+"/{id}")
-    public ResponseEntity<Void> deleteAnnee(@PathVariable Long id) {
-        anneeService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
+	
+	private final AnneeService anneeService;
+	
+	
+	@GetMapping()
+	public ResponseEntity<List<AnneeDTO>> getAllAnnees() {
+		List<AnneeDTO> annees = anneeService.findAll();
+		return ResponseEntity.ok(annees);
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<AnneeDTO> getAnneeById(@PathVariable Long id) {
+		AnneeDTO annee = anneeService.findById(id);
+		return ResponseEntity.ok(annee);
+	}
+	
+	@PostMapping()
+	public ResponseEntity<AnneeDTO> createAnnee(@RequestBody AnneeDTO createAnneeDTO) {
+		AnneeDTO createdAnnee = anneeService.create(createAnneeDTO);
+		return new ResponseEntity<>(createdAnnee, HttpStatus.CREATED);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<AnneeDTO> updateAnnee(@PathVariable Long id, @RequestBody AnneeDTO updateAnneeDTO) {
+		AnneeDTO updatedAnnee = anneeService.update(id, updateAnneeDTO);
+		return ResponseEntity.ok(updatedAnnee);
+	}
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteAnnee(@PathVariable Long id) {
+		anneeService.delete(id);
+		return ResponseEntity.noContent().build();
+	}
 }

@@ -38,6 +38,9 @@ public class TypeDemandeServiceImpl implements TypeDemandeService {
 	
 	@Override
 	public TypeDemandeDTO create(TypeDemandeDTO createTypeDemandeDTO) {
+		if (createTypeDemandeDTO != null) {
+			throw new IllegalArgumentException("Pas de id requis");
+		}
 		TypeDemande typeDemande = mapper.map(createTypeDemandeDTO, TypeDemande.class);
 		typeDemande = typeDemandeRepository.save(typeDemande);
 		return mapToDTO(typeDemande);

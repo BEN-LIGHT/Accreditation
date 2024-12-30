@@ -1,4 +1,52 @@
 package univ.gov.campusfaso.accreditations_service.controller;
 
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import univ.gov.campusfaso.accreditations_service.config.EndpointConfig;
+import univ.gov.campusfaso.accreditations_service.dao.entity.SessionAccreditation;
+import univ.gov.campusfaso.accreditations_service.dto.SessionAccreditationDTO;
+import univ.gov.campusfaso.accreditations_service.service.SessionAccreditationService;
+
+
+import java.util.List;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping(EndpointConfig.URI_PREFIX + EndpointConfig.SESSION_ACCREDIDATION)
+@Slf4j
 public class SessionController {
+	private final SessionAccreditationService sessionAccreditationService;
+	
+	@GetMapping()
+	public ResponseEntity<List<SessionAccreditationDTO>> getAllTypeDemande() {
+		List<SessionAccreditationDTO> sessionAccreditationDTOS = sessionAccreditationService.findAll();
+		return ResponseEntity.ok(sessionAccreditationDTOS);
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<SessionAccreditationDTO> getTypeDemandeById(@PathVariable Long id) {
+		SessionAccreditationDTO sessionAccreditationDTO = sessionAccreditationService.findById(id);
+		return ResponseEntity.ok(sessionAccreditationDTO);
+	}
+	
+	@PostMapping()
+	public ResponseEntity<SessionAccreditationDTO> createTypeDemande(@RequestBody SessionAccreditationDTO createSessionAccreditationDTO) {
+		SessionAccreditationDTO sessionAccreditationDTO = sessionAccreditationService.create(createSessionAccreditationDTO);
+		return new ResponseEntity<>(sessionAccreditationDTO, HttpStatus.CREATED);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<SessionAccreditationDTO> updateTypeDemande(@PathVariable Long id, @RequestBody SessionAccreditationDTO updateSessionAccreditationDTO) {
+		SessionAccreditationDTO sessionAccreditationDTO = sessionAccreditationService.update(id, updateSessionAccreditationDTO);
+		return ResponseEntity.ok(sessionAccreditationDTO);
+	}
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteTypeDemande(@PathVariable Long id) {
+		sessionAccreditationService.delete(id);
+		return ResponseEntity.noContent().build();
+	}
 }

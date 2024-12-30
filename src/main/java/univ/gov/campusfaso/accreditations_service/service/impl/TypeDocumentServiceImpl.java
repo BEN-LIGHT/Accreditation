@@ -39,6 +39,9 @@ public class TypeDocumentServiceImpl implements TypeDocumentService {
 	
 	@Override
 	public TypeDocumentDTO create(TypeDocumentDTO typeDocumentDTO) {
+		if (typeDocumentDTO.getIdTypeDocument() != null) {
+			throw new IllegalArgumentException("Pas de id requis");
+		}
 		TypeDocument typeDocument = mapper.map(typeDocumentDTO, TypeDocument.class);
 		typeDocument = typeDocumentRepository.save(typeDocument);
 		return mapToDTO(typeDocument);

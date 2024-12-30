@@ -13,40 +13,40 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(EndpointConfig.URI_PREFIX)
+@RequestMapping(EndpointConfig.URI_PREFIX + EndpointConfig.RESPONSABLE_ETABLISSEMENT)
 @Slf4j
 public class ResponsableEtablissementController {
-
-    private final ResponsableEtablissementService responsableEtablissementService;
-
-
-    @GetMapping(EndpointConfig.RESPONSABLE_ETABLISSEMENT)
-    public ResponseEntity<List<ResponsableEtablissementDTO>> getAllResponsableEtablissement() {
-        List<ResponsableEtablissementDTO> ty = responsableEtablissementService.findAll();
-        return ResponseEntity.ok(ty);
-    }
-
-    @GetMapping(EndpointConfig.RESPONSABLE_ETABLISSEMENT+"/{id}")
-    public ResponseEntity<ResponsableEtablissementDTO> getResponsableEtablissementById(@PathVariable Long id) {
-        ResponsableEtablissementDTO responsableEtablissementDTO = responsableEtablissementService.findById(id);
-        return ResponseEntity.ok(responsableEtablissementDTO);
-    }
-
-    @PostMapping(EndpointConfig.RESPONSABLE_ETABLISSEMENT)
-    public ResponseEntity<ResponsableEtablissementDTO> createResponsableEtablissement(@RequestBody ResponsableEtablissementDTO responsableEtablissementDTO) {
-        ResponsableEtablissementDTO res = responsableEtablissementService.create(responsableEtablissementDTO);
-        return new ResponseEntity<>(res, HttpStatus.CREATED);
-    }
-
-    @PutMapping(EndpointConfig.RESPONSABLE_ETABLISSEMENT+"/{id}")
-    public ResponseEntity<ResponsableEtablissementDTO> updateResponsableEtablissement(@PathVariable Long id, @RequestBody ResponsableEtablissementDTO responsableEtablissementDTO) {
-        ResponsableEtablissementDTO res = responsableEtablissementService.update(id, responsableEtablissementDTO);
-        return ResponseEntity.ok(res);
-    }
-
-    @DeleteMapping(EndpointConfig.RESPONSABLE_ETABLISSEMENT+"/{id}")
-    public ResponseEntity<Void> deleteResponsableEtablissement(@PathVariable Long id) {
-        responsableEtablissementService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
+	
+	private final ResponsableEtablissementService responsableEtablissementService;
+	
+	
+	@GetMapping()
+	public ResponseEntity<List<ResponsableEtablissementDTO>> getAllResponsableEtablissement() {
+		List<ResponsableEtablissementDTO> responsableEtablissementDTOS = responsableEtablissementService.findAll();
+		return ResponseEntity.ok(responsableEtablissementDTOS);
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<ResponsableEtablissementDTO> getResponsableEtablissementById(@PathVariable Long id) {
+		ResponsableEtablissementDTO responsableEtablissementDTO = responsableEtablissementService.findById(id);
+		return ResponseEntity.ok(responsableEtablissementDTO);
+	}
+	
+	@PostMapping()
+	public ResponseEntity<ResponsableEtablissementDTO> createResponsableEtablissement(@RequestBody ResponsableEtablissementDTO createTesponsableEtablissementDTO) {
+		ResponsableEtablissementDTO responsableEtablissementDTO = responsableEtablissementService.create(createTesponsableEtablissementDTO);
+		return new ResponseEntity<>(responsableEtablissementDTO, HttpStatus.CREATED);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<ResponsableEtablissementDTO> updateResponsableEtablissement(@PathVariable Long id, @RequestBody ResponsableEtablissementDTO updateResponsableEtablissementDTO) {
+		ResponsableEtablissementDTO responsableEtablissementDTO = responsableEtablissementService.update(id, updateResponsableEtablissementDTO);
+		return ResponseEntity.ok(responsableEtablissementDTO);
+	}
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteResponsableEtablissement(@PathVariable Long id) {
+		responsableEtablissementService.delete(id);
+		return ResponseEntity.noContent().build();
+	}
 }

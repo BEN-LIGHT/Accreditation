@@ -13,38 +13,38 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(EndpointConfig.URI_PREFIX)
+@RequestMapping(EndpointConfig.URI_PREFIX + EndpointConfig.DOSSIER_SUIVI)
 @Slf4j
 public class DossierSuiviController {
-    private final DossierSuiviService dossierSuiviService;
-
-    @GetMapping(EndpointConfig.DOSSIER_SUIVI)
-    public ResponseEntity<List<DossierSuiviDTO>> getAllDossierSuivis() {
-        List<DossierSuiviDTO> dem = dossierSuiviService.findAll();
-        return ResponseEntity.ok(dem);
-    }
-
-    @GetMapping(EndpointConfig.DOSSIER_SUIVI+"/{id}")
-    public ResponseEntity<DossierSuiviDTO> getDossierSuiviById(@PathVariable Long id) {
-        DossierSuiviDTO dem = dossierSuiviService.findById(id);
-        return ResponseEntity.ok(dem);
-    }
-
-    @PostMapping(EndpointConfig.DOSSIER_SUIVI)
-    public ResponseEntity<DossierSuiviDTO> createDossierSuivi(@RequestBody DossierSuiviDTO dossierSuiviDTO) {
-        DossierSuiviDTO dem = dossierSuiviService.create(dossierSuiviDTO);
-        return new ResponseEntity<>(dem, HttpStatus.CREATED);
-    }
-
-    @PutMapping(EndpointConfig.DOSSIER_SUIVI+"/{id}")
-    public ResponseEntity<DossierSuiviDTO> updateDossierSuivi(@PathVariable Long id, @RequestBody DossierSuiviDTO dossierSuiviDTO) {
-        DossierSuiviDTO dem = dossierSuiviService.update(id, dossierSuiviDTO);
-        return ResponseEntity.ok(dem);
-    }
-
-    @DeleteMapping(EndpointConfig.DOSSIER_SUIVI+"/{id}")
-    public ResponseEntity<Void> deleteDossierSuivi(@PathVariable Long id) {
-        dossierSuiviService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
+	private final DossierSuiviService dossierSuiviService;
+	
+	@GetMapping()
+	public ResponseEntity<List<DossierSuiviDTO>> getAllDossierSuivis() {
+		List<DossierSuiviDTO> dossierSuiviDTOS = dossierSuiviService.findAll();
+		return ResponseEntity.ok(dossierSuiviDTOS);
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<DossierSuiviDTO> getDossierSuiviById(@PathVariable Long id) {
+		DossierSuiviDTO dossierSuiviDTO = dossierSuiviService.findById(id);
+		return ResponseEntity.ok(dossierSuiviDTO);
+	}
+	
+	@PostMapping()
+	public ResponseEntity<DossierSuiviDTO> createDossierSuivi(@RequestBody DossierSuiviDTO createDossierSuiviDTO) {
+		DossierSuiviDTO dossierSuiviDTO = dossierSuiviService.create(createDossierSuiviDTO);
+		return new ResponseEntity<>(dossierSuiviDTO, HttpStatus.CREATED);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<DossierSuiviDTO> updateDossierSuivi(@PathVariable Long id, @RequestBody DossierSuiviDTO updateDossierSuiviDTO) {
+		DossierSuiviDTO dossierSuiviDTO = dossierSuiviService.update(id, updateDossierSuiviDTO);
+		return ResponseEntity.ok(dossierSuiviDTO);
+	}
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteDossierSuivi(@PathVariable Long id) {
+		dossierSuiviService.delete(id);
+		return ResponseEntity.noContent().build();
+	}
 }

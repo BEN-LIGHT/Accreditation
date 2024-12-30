@@ -13,40 +13,40 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(EndpointConfig.URI_PREFIX)
+@RequestMapping(EndpointConfig.URI_PREFIX + EndpointConfig.NOTIFICATION)
 @Slf4j
 public class NotificationController {
-
-    private final NotificationService notificationService;
-
-
-    @GetMapping(EndpointConfig.NOTIFICATION)
-    public ResponseEntity<List<NotificationDTO>> getAllNotifications() {
-        List<NotificationDTO> ty = notificationService.findAll();
-        return ResponseEntity.ok(ty);
-    }
-
-    @GetMapping(EndpointConfig.NOTIFICATION+"/{id}")
-    public ResponseEntity<NotificationDTO> getNotificationById(@PathVariable Long id) {
-        NotificationDTO notification = notificationService.findById(id);
-        return ResponseEntity.ok(notification);
-    }
-
-    @PostMapping(EndpointConfig.NOTIFICATION)
-    public ResponseEntity<NotificationDTO> createNotification(@RequestBody NotificationDTO notificationDTO) {
-        NotificationDTO ty = notificationService.create(notificationDTO);
-        return new ResponseEntity<>(ty, HttpStatus.CREATED);
-    }
-
-    @PutMapping(EndpointConfig.NOTIFICATION+"/{id}")
-    public ResponseEntity<NotificationDTO> updateNotification(@PathVariable Long id, @RequestBody NotificationDTO notificationDTO) {
-        NotificationDTO ty = notificationService.update(id, notificationDTO);
-        return ResponseEntity.ok(ty);
-    }
-
-    @DeleteMapping(EndpointConfig.NOTIFICATION+"/{id}")
-    public ResponseEntity<Void> deleteNotification(@PathVariable Long id) {
-        notificationService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
+	
+	private final NotificationService notificationService;
+	
+	
+	@GetMapping()
+	public ResponseEntity<List<NotificationDTO>> getAllNotifications() {
+		List<NotificationDTO> notificationDTOS = notificationService.findAll();
+		return ResponseEntity.ok(notificationDTOS);
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<NotificationDTO> getNotificationById(@PathVariable Long id) {
+		NotificationDTO notificationDTO = notificationService.findById(id);
+		return ResponseEntity.ok(notificationDTO);
+	}
+	
+	@PostMapping()
+	public ResponseEntity<NotificationDTO> createNotification(@RequestBody NotificationDTO createNotificationDTO) {
+		NotificationDTO notificationDTO = notificationService.create(createNotificationDTO);
+		return new ResponseEntity<>(notificationDTO, HttpStatus.CREATED);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<NotificationDTO> updateNotification(@PathVariable Long id, @RequestBody NotificationDTO updateNotificationDTO) {
+		NotificationDTO notificationDTO = notificationService.update(id, updateNotificationDTO);
+		return ResponseEntity.ok(notificationDTO);
+	}
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteNotification(@PathVariable Long id) {
+		notificationService.delete(id);
+		return ResponseEntity.noContent().build();
+	}
 }

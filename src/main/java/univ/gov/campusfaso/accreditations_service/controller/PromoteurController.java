@@ -13,40 +13,40 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(EndpointConfig.URI_PREFIX)
+@RequestMapping(EndpointConfig.URI_PREFIX + EndpointConfig.PROMOTEUR)
 @Slf4j
 public class PromoteurController {
-
-    private final PromoteurService promoteurService;
-
-
-    @GetMapping(EndpointConfig.PROMOTEUR)
-    public ResponseEntity<List<PromoteurDTO>> getAllPromoteurs() {
-        List<PromoteurDTO> ty = promoteurService.findAll();
-        return ResponseEntity.ok(ty);
-    }
-
-    @GetMapping(EndpointConfig.PROMOTEUR+"/{id}")
-    public ResponseEntity<PromoteurDTO> getPromoteurById(@PathVariable Long id) {
-        PromoteurDTO pro = promoteurService.findById(id);
-        return ResponseEntity.ok(pro);
-    }
-
-    @PostMapping(EndpointConfig.PROMOTEUR)
-    public ResponseEntity<PromoteurDTO> createPromateur(@RequestBody PromoteurDTO promoteurDTO) {
-        PromoteurDTO ty = promoteurService.create(promoteurDTO);
-        return new ResponseEntity<>(ty, HttpStatus.CREATED);
-    }
-
-    @PutMapping(EndpointConfig.PROMOTEUR+"/{id}")
-    public ResponseEntity<PromoteurDTO> updatePromoteur(@PathVariable Long id, @RequestBody PromoteurDTO promoteurDTO) {
-        PromoteurDTO ty = promoteurService.update(id, promoteurDTO);
-        return ResponseEntity.ok(ty);
-    }
-
-    @DeleteMapping(EndpointConfig.PROMOTEUR+"/{id}")
-    public ResponseEntity<Void> deletePromoteur(@PathVariable Long id) {
-        promoteurService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
+	
+	private final PromoteurService promoteurService;
+	
+	
+	@GetMapping()
+	public ResponseEntity<List<PromoteurDTO>> getAllPromoteurs() {
+		List<PromoteurDTO> promoteurDTOS = promoteurService.findAll();
+		return ResponseEntity.ok(promoteurDTOS);
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<PromoteurDTO> getPromoteurById(@PathVariable Long id) {
+		PromoteurDTO promoteurDTO = promoteurService.findById(id);
+		return ResponseEntity.ok(promoteurDTO);
+	}
+	
+	@PostMapping()
+	public ResponseEntity<PromoteurDTO> createPromateur(@RequestBody PromoteurDTO createPromoteurDTO) {
+		PromoteurDTO promoteurDTO = promoteurService.create(createPromoteurDTO);
+		return new ResponseEntity<>(promoteurDTO, HttpStatus.CREATED);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<PromoteurDTO> updatePromoteur(@PathVariable Long id, @RequestBody PromoteurDTO updatePromoteurDTO) {
+		PromoteurDTO promoteurDTO = promoteurService.update(id, updatePromoteurDTO);
+		return ResponseEntity.ok(promoteurDTO);
+	}
+	
+	@DeleteMapping(EndpointConfig.PROMOTEUR + "/{id}")
+	public ResponseEntity<Void> deletePromoteur(@PathVariable Long id) {
+		promoteurService.delete(id);
+		return ResponseEntity.noContent().build();
+	}
 }

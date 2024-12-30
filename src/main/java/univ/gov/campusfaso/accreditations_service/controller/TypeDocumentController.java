@@ -15,40 +15,40 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(EndpointConfig.URI_PREFIX)
+@RequestMapping(EndpointConfig.URI_PREFIX + EndpointConfig.TYPE_DOCUMENT)
 @Slf4j
 public class TypeDocumentController {
-
-    private final TypeDocumentService typeDocumentService;
-
-
-    @GetMapping(EndpointConfig.TYPE_DOCUMENT)
-    public ResponseEntity<List<TypeDocumentDTO>> getAllTypeDocument() {
-        List<TypeDocumentDTO> ty = typeDocumentService.findAll();
-        return ResponseEntity.ok(ty);
-    }
-
-    @GetMapping(EndpointConfig.TYPE_DOCUMENT+"/{id}")
-    public ResponseEntity<TypeDocumentDTO> getTypeDocumentById(@PathVariable Long id) {
-        TypeDocumentDTO typeDocument = typeDocumentService.findById(id);
-        return ResponseEntity.ok(typeDocument);
-    }
-
-    @PostMapping(EndpointConfig.TYPE_DOCUMENT)
-    public ResponseEntity<TypeDocumentDTO> createAnnee(@RequestBody TypeDocumentDTO typeDocumentDTO) {
-        TypeDocumentDTO ty = typeDocumentService.create(typeDocumentDTO);
-        return new ResponseEntity<>(ty, HttpStatus.CREATED);
-    }
-
-    @PutMapping(EndpointConfig.TYPE_DOCUMENT+"/{id}")
-    public ResponseEntity<TypeDocumentDTO> updateTypeDocument(@PathVariable Long id, @RequestBody TypeDocumentDTO typeDocumentDTO) {
-        TypeDocumentDTO ty = typeDocumentService.update(id, typeDocumentDTO);
-        return ResponseEntity.ok(ty);
-    }
-
-    @DeleteMapping(EndpointConfig.TYPE_DOCUMENT+"/{id}")
-    public ResponseEntity<Void> deleteTypeDocument(@PathVariable Long id) {
-        typeDocumentService.delete(id);
-        return ResponseEntity.noContent().build();
-    }
+	
+	private final TypeDocumentService typeDocumentService;
+	
+	
+	@GetMapping()
+	public ResponseEntity<List<TypeDocumentDTO>> getAllTypeDocument() {
+		List<TypeDocumentDTO> typeDocumentDTOS = typeDocumentService.findAll();
+		return ResponseEntity.ok(typeDocumentDTOS);
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<TypeDocumentDTO> getTypeDocumentById(@PathVariable Long id) {
+		TypeDocumentDTO typeDocument = typeDocumentService.findById(id);
+		return ResponseEntity.ok(typeDocument);
+	}
+	
+	@PostMapping()
+	public ResponseEntity<TypeDocumentDTO> createAnnee(@RequestBody TypeDocumentDTO createTypeDocumentDTO) {
+		TypeDocumentDTO typeDocumentDTO = typeDocumentService.create(createTypeDocumentDTO);
+		return new ResponseEntity<>(typeDocumentDTO, HttpStatus.CREATED);
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<TypeDocumentDTO> updateTypeDocument(@PathVariable Long id, @RequestBody TypeDocumentDTO updateTypeDocumentDTO) {
+		TypeDocumentDTO typeDocumentDTO = typeDocumentService.update(id, updateTypeDocumentDTO);
+		return ResponseEntity.ok(typeDocumentDTO);
+	}
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> deleteTypeDocument(@PathVariable Long id) {
+		typeDocumentService.delete(id);
+		return ResponseEntity.noContent().build();
+	}
 }

@@ -39,6 +39,9 @@ public class TypeNotificationServiceImpl implements TypeNotificationService {
 	
 	@Override
 	public TypeNotificationDTO create(TypeNotificationDTO typeNotificationDTO) {
+		if (typeNotificationDTO.getIdTypeNotification() != null) {
+			throw new IllegalArgumentException("Pas de id requis");
+		}
 		TypeNotification typeNotification = mapper.map(typeNotificationDTO, TypeNotification.class);
 		return mapToDTO(typeNotificationRepository.save(typeNotification));
 	}
