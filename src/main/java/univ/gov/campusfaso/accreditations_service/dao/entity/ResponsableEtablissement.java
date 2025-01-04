@@ -22,25 +22,25 @@ public class ResponsableEtablissement extends AbstractAuditingEntity {
 	@Column(name = "id_responsable_etablissement")
 	private Long idResponsableEtablissement;
 	
-	@Column(name = "nom")
+	@Column(name = "nom", nullable = false)
 	private String nom;
 	
-	@Column(name = "prenom")
+	@Column(name = "prenom", nullable = false)
 	private String prenom;
 	
 	@Column(name = "titre")
 	private String titre;
 	
-	@Column(name = "grade")
-	private String grade;
+	@Column(name = "grade_responsable")
+	private String gradeResponsable;
 	
-	@Column(name = "date_nomination")
+	@Column(name = "date_nomination", nullable = false)
 	private LocalDate dateNomination;
 	
 	@Column(name = "telephone")
 	private String telephone;
 	
-	@Column(name = "email")
+	@Column(name = "email", nullable = false, unique = true)
 	private String email;
 	
 	@ManyToOne(optional = false)

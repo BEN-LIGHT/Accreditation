@@ -14,7 +14,7 @@ public class PromoteurDTO {
 	private Long idPromoteur;
 	private String nomPromoteur;
 	private String prenomPromoteur;
-	private String descriptionPromoteur;
+	private String gradePromoteur;
 	private String telephone;
 	private String email;
 	private String adresse;

@@ -15,7 +15,7 @@ public class ResponsableEtablissementDTO {
 	private String nom;
 	private String prenom;
 	private String titre;
-	private String grade;
+	private String gradeResponsable;
 	private LocalDate dateNomination;
 	private String dateNominationString;
 	private String telephone;
