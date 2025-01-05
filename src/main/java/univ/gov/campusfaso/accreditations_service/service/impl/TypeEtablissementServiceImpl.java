@@ -10,6 +10,7 @@ import univ.gov.campusfaso.accreditations_service.dao.repository.TypeEtablisseme
 import univ.gov.campusfaso.accreditations_service.dto.TypeEtablissementDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.TypeEtablissementService;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
 public class TypeEtablissementServiceImpl implements TypeEtablissementService {
 	
 	private final TypeEtablissementRepository typeEtablissementRepository;
+	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -39,6 +41,7 @@ public class TypeEtablissementServiceImpl implements TypeEtablissementService {
 	
 	@Override
 	public TypeEtablissementDTO create(TypeEtablissementDTO typeEtablissementDTO) {
+		dtoNullException.dtoNull(typeEtablissementDTO);
 		if (typeEtablissementDTO.getIdTypeEtablissement() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}

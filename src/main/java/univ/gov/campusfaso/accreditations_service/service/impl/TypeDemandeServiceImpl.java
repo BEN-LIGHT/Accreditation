@@ -10,6 +10,7 @@ import univ.gov.campusfaso.accreditations_service.dao.repository.TypeDemandeRepo
 import univ.gov.campusfaso.accreditations_service.dto.TypeDemandeDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.TypeDemandeService;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -19,6 +20,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class TypeDemandeServiceImpl implements TypeDemandeService {
 	private final TypeDemandeRepository typeDemandeRepository;
+	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -38,6 +40,7 @@ public class TypeDemandeServiceImpl implements TypeDemandeService {
 	
 	@Override
 	public TypeDemandeDTO create(TypeDemandeDTO createTypeDemandeDTO) {
+		dtoNullException.dtoNull(createTypeDemandeDTO);
 		if (createTypeDemandeDTO != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}

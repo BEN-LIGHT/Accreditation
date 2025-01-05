@@ -10,6 +10,7 @@ import univ.gov.campusfaso.accreditations_service.dao.repository.PromoteurReposi
 import univ.gov.campusfaso.accreditations_service.dto.PromoteurDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.PromoteurService;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -19,6 +20,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class PromoteurServiceImpl implements PromoteurService {
 	private final PromoteurRepository promoteurRepository;
+	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -39,6 +41,7 @@ public class PromoteurServiceImpl implements PromoteurService {
 	
 	@Override
 	public PromoteurDTO create(PromoteurDTO createPromoteurDTO) {
+		dtoNullException.dtoNull(createPromoteurDTO);
 		if (createPromoteurDTO.getIdPromoteur() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}

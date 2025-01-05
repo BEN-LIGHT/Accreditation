@@ -12,6 +12,7 @@ import univ.gov.campusfaso.accreditations_service.dao.repository.EtablissementRe
 import univ.gov.campusfaso.accreditations_service.dto.DossierSuiviDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.DossierSuiviService;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -23,6 +24,7 @@ public class DossierSuiviServiceImpl implements DossierSuiviService {
 	private final DossierSuiviRepository dossierSuiviRepository;
 	private final EtablissementRepository etablissementRepository;
 	private final AnneeRepository anneeRepository;
+	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -43,6 +45,7 @@ public class DossierSuiviServiceImpl implements DossierSuiviService {
 	
 	@Override
 	public DossierSuiviDTO create(DossierSuiviDTO createDossierSuiviDTO) {
+		dtoNullException.dtoNull(createDossierSuiviDTO);
 		if (createDossierSuiviDTO.getIdDossierSuivi() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}

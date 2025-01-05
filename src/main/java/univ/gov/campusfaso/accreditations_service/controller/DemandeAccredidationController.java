@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import univ.gov.campusfaso.accreditations_service.config.EndpointConfig;
+import univ.gov.campusfaso.accreditations_service.dto.CreateDemandeDTO;
 import univ.gov.campusfaso.accreditations_service.dto.DemandeAccreditationDTO;
 import univ.gov.campusfaso.accreditations_service.service.DemandeAccreditationService;
 
@@ -31,9 +32,15 @@ public class DemandeAccredidationController {
 		return ResponseEntity.ok(demandeAccreditationDTO);
 	}
 	
-	@PostMapping()
-	public ResponseEntity<DemandeAccreditationDTO> createDemandeAccreditation(@RequestBody DemandeAccreditationDTO createDemandeAccreditationDTO) {
-		DemandeAccreditationDTO demandeAccreditationDTO = demandeAccreditationService.create(createDemandeAccreditationDTO);
+	@PostMapping("")
+	public ResponseEntity<String> createDemandeAccreditation(@RequestBody CreateDemandeDTO createDemandeAccreditationDTO) {
+		String creationOk = demandeAccreditationService.createDemandeAccreditation(createDemandeAccreditationDTO);
+		return new ResponseEntity<>(creationOk, HttpStatus.CREATED);
+	}
+	
+	@PostMapping("/simpleCreation")
+	public ResponseEntity<DemandeAccreditationDTO> createDemandeAccreditationSimple(@RequestBody DemandeAccreditationDTO createDemandeAccreditationDTO) {
+		DemandeAccreditationDTO demandeAccreditationDTO = demandeAccreditationService.createSimple(createDemandeAccreditationDTO);
 		return new ResponseEntity<>(demandeAccreditationDTO, HttpStatus.CREATED);
 	}
 	

@@ -6,6 +6,7 @@ import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatutEtabli
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatutJuridique;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -35,10 +36,9 @@ public class CreateDemandeDTO {
 	 * */
 	private String libelleDemande;
 	private EStatutDemande statutDemande;
-	private SessionAccreditationDTO sessionAccreditation;
 	
 	//les champs pour etablissement
-	private String nomEtablissemnt;
+	private String nomEtablissement;
 	private String sigle;
 	private EStatutJuridique statutJuridique;
 	private String region;
@@ -52,4 +52,6 @@ public class CreateDemandeDTO {
 	private LocalDate dateCreation;
 	private String lienArreteCreation;
 	private EStatutEtablissement statutEtablissement;
+	
+	private List<DocumentDTO> documentDTOS;
 }

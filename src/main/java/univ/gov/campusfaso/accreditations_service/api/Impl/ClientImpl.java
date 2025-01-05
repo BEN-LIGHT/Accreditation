@@ -15,7 +15,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @Slf4j
 public class ClientImpl implements IClient {
-	private final PromoteurService promoteurService;
+	/*private final PromoteurService promoteurService;
 	private final EtablissementService etablissementService;
 	private final DemandeAccreditationService demandeAccreditationService;
 	private final DocumentService documentService;
@@ -23,63 +23,14 @@ public class ClientImpl implements IClient {
 	private final TypeDemandeService typeDemandeService;
 	private final TypeDocumentService typeDocumentService;
 	private final TypeEtablissementService typeEtablissementService;
+	private final SessionAccreditationService sessionAccreditationService;
 	private final Mapper mapper;
 	
-	/**
-	 * @param createDemandeDTO
-	 */
+	
 	@Override
 	public void createDemandeAccreditation(CreateDemandeDTO createDemandeDTO) {
-		
-		List<DocumentDTO> documentDTOs = new ArrayList<>();
-		
-		//Renseignement champs promoteurs
-		PromoteurDTO promoteurDTO = mapper.map(createDemandeDTO, PromoteurDTO.class);
-		/*promoteurDTO.setNomPromoteur(createDemandeDTO.getNomPromoteur());
-		promoteurDTO.setPrenomPromoteur(createDemandeDTO.getPrenomPromoteur());
-		promoteurDTO.setGradePromoteur(createDemandeDTO.getGradePromoteur());
-		promoteurDTO.setTelephone(createDemandeDTO.getTelephone());
-		promoteurDTO.setEmail(createDemandeDTO.getEmail());
-		promoteurDTO.setAdresse(createDemandeDTO.getAdresse());
-		promoteurDTO.setTypePromoteur(createDemandeDTO.getTypePromoteur());
-		*/
-		//creation de promoteur
-		promoteurDTO = promoteurService.create(promoteurDTO);
-		
-		//Renseignement champs etablissement
-		EtablissementDTO etablissementDTO = mapper.map(createDemandeDTO, EtablissementDTO.class);
-		TypeEtablissementDTO typeEtablissementDTO = typeEtablissementService.findById(createDemandeDTO.getIdTypeEtablissement());
-		TypeRechercheDTO typeRechercheDTO = typeRechercheService.findById(createDemandeDTO.getIdTypeRecherche());
-		/*etablissementDTO.setNomEtablissement(createDemandeDTO.getNomEtablissemnt());
-		etablissementDTO.setSigle(createDemandeDTO.getSigle());
-		etablissementDTO.setStatutJuridique(createDemandeDTO.getStatutJuridique());
-		etablissementDTO.setRegion(createDemandeDTO.getRegion());
-		etablissementDTO.setProvince(createDemandeDTO.getProvince());
-		etablissementDTO.setCommune(createDemandeDTO.getCommune());
-		etablissementDTO.setAdresse(createDemandeDTO.getAdresseEtablissement());
-		etablissementDTO.setTelephone(createDemandeDTO.getTelephoneEtablissement());
-		etablissementDTO.setFax(createDemandeDTO.getFax());
-		etablissementDTO.setSiteWeb(createDemandeDTO.getSiteWeb());
-		etablissementDTO.setEmail(createDemandeDTO.getEmailEtablissement());
-		etablissementDTO.setDateCreation(createDemandeDTO.getDateCreation());
-		etablissementDTO.setLienArreteCreation(createDemandeDTO.getLienArreteCreation());
-		etablissementDTO.setStatutEtablissement(createDemandeDTO.getStatutEtablissement());
-		*/
-		etablissementDTO.setTypeEtablissement(typeEtablissementDTO);
-		etablissementDTO.setTypeRecherche(typeRechercheDTO);
-		etablissementDTO.setPromoteur(promoteurDTO);
-		etablissementDTO = etablissementService.create(etablissementDTO);
-		
-		//renseignement pour la demande
-		DemandeAccreditationDTO demandeAccreditationDTO = new DemandeAccreditationDTO();
-		TypeDemandeDTO typeDemandeDTO = typeDemandeService.findById(createDemandeDTO.getIdTypeDemandeAccreditation());
-		demandeAccreditationDTO.setLibelleDemande(createDemandeDTO.getLibelleDemande());
-		demandeAccreditationDTO.setStatutDemande(createDemandeDTO.getStatutDemande());
-		demandeAccreditationDTO.setTypeDemande(typeDemandeDTO);
-		demandeAccreditationDTO.setPromoteur(promoteurDTO);
-		demandeAccreditationDTO.setEtablissement(etablissementDTO);
-		
-		
+	
 	}
 	
+	*/
 }

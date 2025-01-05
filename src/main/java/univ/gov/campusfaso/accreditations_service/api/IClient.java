@@ -14,6 +14,5 @@ public interface IClient {
 	 * Les services comme TypeDemande, Promoteur, Etablissements
 	 * interviennent
 	 * */
-	void createDemandeAccreditation(CreateDemandeDTO createDemande);
 	
 }

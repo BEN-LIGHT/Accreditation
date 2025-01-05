@@ -43,7 +43,7 @@ public class Etablissement extends AbstractAuditingEntity {
 	@Column(name = "commune", nullable = false)
 	private String commune;
 	
-	@Column(name = "adresse_eteblissement")
+	@Column(name = "adresse_etablissement")
 	private String adresseEtablissement;
 	
 	@Column(name = "telephone_etablissement", nullable = false)

@@ -10,6 +10,7 @@ import univ.gov.campusfaso.accreditations_service.dao.repository.TypeDocumentRep
 import univ.gov.campusfaso.accreditations_service.dto.TypeDocumentDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.TypeDocumentService;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
 public class TypeDocumentServiceImpl implements TypeDocumentService {
 	
 	private final TypeDocumentRepository typeDocumentRepository;
+	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -39,6 +41,7 @@ public class TypeDocumentServiceImpl implements TypeDocumentService {
 	
 	@Override
 	public TypeDocumentDTO create(TypeDocumentDTO typeDocumentDTO) {
+		dtoNullException.dtoNull(typeDocumentDTO);
 		if (typeDocumentDTO.getIdTypeDocument() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
@@ -54,6 +57,15 @@ public class TypeDocumentServiceImpl implements TypeDocumentService {
 		}
 		TypeDocument typeDocument = mapper.map(updateTypeDocumentDTO, TypeDocument.class);
 		typeDocument = typeDocumentRepository.save(typeDocument);
+		return mapToDTO(typeDocument);
+	}
+	
+	/**
+	 * @return
+	 */
+	@Override
+	public TypeDocumentDTO findTypeDocumentByLibelleTypeDocument() {
+		TypeDocument typeDocument = typeDocumentRepository.findTypeDocumentByLibelleTypeDocument();
 		return mapToDTO(typeDocument);
 	}
 	

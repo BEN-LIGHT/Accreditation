@@ -13,6 +13,7 @@ import univ.gov.campusfaso.accreditations_service.dto.SessionAccreditationDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.SessionAccreditationService;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -25,6 +26,7 @@ public class SessionAccreditationServiceImpl implements SessionAccreditationServ
 	private final SessionAccreditationRepository sessionAccreditationRepository;
 	private final AnneeRepository anneeRepository;
 	private final Mapper mapper;
+	private final DtoNullException dtoNullException;
 	private final DateFormatter dateFormatter;
 	
 	@Override
@@ -44,6 +46,7 @@ public class SessionAccreditationServiceImpl implements SessionAccreditationServ
 	
 	@Override
 	public SessionAccreditationDTO create(SessionAccreditationDTO createSessionDTO) {
+		dtoNullException.dtoNull(createSessionDTO);
 		if (createSessionDTO.getIdSession() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
@@ -79,6 +82,11 @@ public class SessionAccreditationServiceImpl implements SessionAccreditationServ
 		sessionAccreditation.setStatut(new Statut(EStatut.INACTIF));
 		sessionAccreditation.setLastModifiedDate(Instant.now());
 		sessionAccreditationRepository.save(sessionAccreditation);
+	}
+	
+	public SessionAccreditationDTO getLatestSession() {
+		SessionAccreditation sessionAccreditation = sessionAccreditationRepository.findLatestSession("ACTIF");
+		return mapToDTO(sessionAccreditation);
 	}
 	
 	private SessionAccreditationDTO mapToDTO(SessionAccreditation sessionAccreditation) {

@@ -41,10 +41,6 @@ public class Promoteur extends AbstractAuditingEntity {
 	@Column(name = "adresse")
 	private String adresse;
 	
-	@OneToOne
-	@Column(name = "id_user")
-	private User user;
-	
 	@OneToMany(mappedBy = "promoteur", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	@JsonIgnore
 	private List<DemandeAccreditation> demandeAccreditations;

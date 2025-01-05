@@ -15,7 +15,7 @@ import java.util.List;
 public class EtablissementDTO {
 	
 	private Long idEtablissement;
-	private String nomEtablissemnt;
+	private String nomEtablissement;
 	private String sigle;
 	private EStatutJuridique statutJuridique;
 	private String region;
@@ -27,6 +27,7 @@ public class EtablissementDTO {
 	private String siteWeb;
 	private String emailEtablissement;
 	private LocalDate dateCreation;
+	private String dateCreationString;
 	private String lienArreteCreation;
 	private EStatutEtablissement statutEtablissement;
 	private PromoteurDTO promoteur;
