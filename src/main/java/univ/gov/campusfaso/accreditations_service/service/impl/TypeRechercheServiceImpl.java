@@ -10,6 +10,7 @@ import univ.gov.campusfaso.accreditations_service.dao.repository.TypeRechercheRe
 import univ.gov.campusfaso.accreditations_service.dto.TypeRechercheDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.TypeRechercheService;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
 public class TypeRechercheServiceImpl implements TypeRechercheService {
 	
 	private final TypeRechercheRepository typeRechercheRepository;
+	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -39,6 +41,7 @@ public class TypeRechercheServiceImpl implements TypeRechercheService {
 	
 	@Override
 	public TypeRechercheDTO create(TypeRechercheDTO typeRechercheDTO) {
+		dtoNullException.dtoNull(typeRechercheDTO);
 		if (typeRechercheDTO.getIdTypeRecherche() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}

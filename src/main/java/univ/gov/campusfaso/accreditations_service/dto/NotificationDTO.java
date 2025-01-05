@@ -19,6 +19,7 @@ public class NotificationDTO {
 	private Instant dateEnvoi;
 	private String dateEnvoiString;
 	private TypeNotificationDTO typeNotification;
+	private DemandeAccreditationDTO demandeAccreditation;
 	private List<DocumentDTO> documentDTOS;
 	
 }

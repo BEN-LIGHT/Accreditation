@@ -10,6 +10,7 @@ import univ.gov.campusfaso.accreditations_service.dto.*;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.DocumentService;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -26,6 +27,7 @@ public class DocumentServiceImpl implements DocumentService {
 	private final DemandeAccreditationRepository demandeAccreditationRepository;
 	private final TypeDocumentRepository typeDocumentRepository;
 	private final DateFormatter dateFormatter;
+	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -45,8 +47,11 @@ public class DocumentServiceImpl implements DocumentService {
 	
 	@Override
 	public DocumentDTO create(DocumentDTO createDocumentDTO) {
+		dtoNullException.dtoNull(createDocumentDTO);
+		
 		Optional<Long> idDemande = Optional.ofNullable(createDocumentDTO.getDemandeAccreditation())
 										   .map(DemandeAccreditationDTO::getIdDemandeAccreditation);
+		System.out.println(idDemande);
 		
 		Optional<Long> idNotification = Optional.ofNullable(createDocumentDTO.getNotification())
 												.map(NotificationDTO::getIdNotification);
@@ -54,14 +59,14 @@ public class DocumentServiceImpl implements DocumentService {
 		Optional<Long> idDossierSuivi = Optional.ofNullable(createDocumentDTO.getDossierSuivi())
 												.map(DossierSuiviDTO::getIdDossierSuivi);
 		
-		Optional<Long> idTypeDocument = Optional.ofNullable(createDocumentDTO.getTypeDocument())
-												.map(TypeDocumentDTO::getIdTypeDocument);
-		
-		typeDocumentRepository.findById(idTypeDocument.get())
+		Long idTypeDocument = createDocumentDTO.getTypeDocument().getIdTypeDocument();
+		typeDocumentRepository.findById(idTypeDocument)
 				.orElseThrow(() -> new ResourceNotFoundException("Type document not found with id:" + idTypeDocument));
+		
 		if (!idDemande.isPresent() && !idNotification.isPresent()) {
 			dossierSuiviRepository.findById(idDossierSuivi.get())
 					.orElseThrow(() -> new ResourceNotFoundException("Dossier suivi not found with id: " + idDossierSuivi));
+			System.out.println(2);
 			
 		} else if (!idDemande.isPresent() && !idDossierSuivi.isPresent()) {
 			notificationRepository.findById(idNotification.get())
@@ -70,8 +75,8 @@ public class DocumentServiceImpl implements DocumentService {
 		} else {
 			demandeAccreditationRepository.findById(idDemande.get())
 					.orElseThrow(() -> new ResourceNotFoundException("Demande not found with id" + idDemande));
-			
 		}
+		
 		Document document = mapper.map(createDocumentDTO, Document.class);
 		document = documentRepository.save(document);
 		return mapper.map(document, DocumentDTO.class);

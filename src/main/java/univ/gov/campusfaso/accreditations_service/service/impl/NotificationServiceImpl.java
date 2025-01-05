@@ -12,6 +12,7 @@ import univ.gov.campusfaso.accreditations_service.dto.NotificationDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.NotificationService;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -24,6 +25,7 @@ public class NotificationServiceImpl implements NotificationService {
 	private final NotificationRepository notificationRepository;
 	private final DemandeAccreditationRepository demandeAccreditationRepository;
 	private final DateFormatter dateFormatter;
+	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -43,9 +45,14 @@ public class NotificationServiceImpl implements NotificationService {
 	
 	@Override
 	public NotificationDTO create(NotificationDTO createNotificationDTO) {
+		dtoNullException.dtoNull(createNotificationDTO);
 		if (createNotificationDTO.getIdNotification() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
+		Long idDemmande = createNotificationDTO.getDemandeAccreditation().getIdDemandeAccreditation();
+		demandeAccreditationRepository.findById(idDemmande)
+				.orElseThrow(() -> new ResourceNotFoundException("Demande not found with id: " + idDemmande));
+		
 		Notification notification = mapper.map(createNotificationDTO, Notification.class);
 		return mapToDTO(notificationRepository.save(notification));
 	}

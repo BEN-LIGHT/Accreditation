@@ -6,12 +6,14 @@ import org.springframework.stereotype.Service;
 import univ.gov.campusfaso.accreditations_service.dao.entity.*;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatut;
 import univ.gov.campusfaso.accreditations_service.dao.repository.*;
-import univ.gov.campusfaso.accreditations_service.dto.DemandeAccreditationDTO;
+import univ.gov.campusfaso.accreditations_service.dto.*;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
-import univ.gov.campusfaso.accreditations_service.service.DemandeAccreditationService;
+import univ.gov.campusfaso.accreditations_service.service.*;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -24,6 +26,16 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 	private final EtablissementRepository etablissementRepository;
 	private final Mapper mapper;
 	private final DateFormatter dateFormatter;
+	private final DtoNullException dtoNullException;
+	private final PromoteurService promoteurService;
+	private final EtablissementService etablissementService;
+	private final DocumentService documentService;
+	private final TypeRechercheService typeRechercheService;
+	private final TypeDemandeService typeDemandeService;
+	private final TypeDocumentService typeDocumentService;
+	private final TypeEtablissementService typeEtablissementService;
+	private final SessionAccreditationService sessionAccreditationService;
+	
 	
 	@Override
 	public List<DemandeAccreditationDTO> findAll() {
@@ -41,39 +53,82 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 	}
 	
 	@Override
-	public DemandeAccreditationDTO create(DemandeAccreditationDTO createDemandeAccreditationDTO) {
-		System.out.printf("1");
+	public DemandeAccreditationDTO createSimple(DemandeAccreditationDTO createDemandeAccreditationDTO) {
+		dtoNullException.dtoNull(createDemandeAccreditationDTO);
 		Long idTypeDemande = createDemandeAccreditationDTO.getTypeDemande().getIdTypeDemande();
 		Long idPromoteur = createDemandeAccreditationDTO.getPromoteur().getIdPromoteur();
 		Long idEtablissement = createDemandeAccreditationDTO.getEtablissement().getIdEtablissement();
 		
 		typeDemandeRepository.findById(idTypeDemande)
 				.orElseThrow(() -> new ResourceNotFoundException("TypeDemande not found with id: " + idTypeDemande));
-		System.out.printf("2");
 		
 		promoteurRepository.findById(idPromoteur)
 				.orElseThrow(() -> new ResourceNotFoundException("Promoteur not found with id" + idPromoteur));
-		System.out.println("3");
 		
 		etablissementRepository.findById(idEtablissement)
 				.orElseThrow(() -> new ResourceNotFoundException("Etablissement not found with id" + idEtablissement));
-		System.out.println("4");
 		DemandeAccreditation demandeAccreditation = mapper.map(createDemandeAccreditationDTO, DemandeAccreditation.class);
-		System.out.println("5");
 		return mapToDTO(demandeAccreditationRepository.save(demandeAccreditation));
 	}
 	
 	@Override
 	public DemandeAccreditationDTO update(Long id, DemandeAccreditationDTO updateDemandeAccreditationDTO) {
-		System.out.println(1);
+		
 		if (!demandeAccreditationRepository.existsById(id) || updateDemandeAccreditationDTO.getIdDemandeAccreditation() != id) {
 			throw new ResourceNotFoundException("session not found with id:" + id);
 		}
-		System.out.println(2);
 		DemandeAccreditation demandeAccreditation = mapper.map(updateDemandeAccreditationDTO, DemandeAccreditation.class);
-		System.out.println(3);
 		demandeAccreditation = demandeAccreditationRepository.save(demandeAccreditation);
 		return mapToDTO(demandeAccreditation);
+	}
+	
+	/**
+	 * @param createDemandeDTO
+	 */
+	@Override
+	public String createDemandeAccreditation(CreateDemandeDTO createDemandeDTO) {
+		dtoNullException.dtoNull(createDemandeDTO);
+		
+		TypeDemandeDTO typeDemandeDTO = typeDemandeService.findById(createDemandeDTO.getIdTypeDemandeAccreditation());
+		TypeEtablissementDTO typeEtablissementDTO = typeEtablissementService.findById(createDemandeDTO.getIdTypeEtablissement());
+		TypeRechercheDTO typeRechercheDTO = typeRechercheService.findById(createDemandeDTO.getIdTypeRecherche());
+		List<DocumentDTO> documentDTOs = createDemandeDTO.getDocumentDTOS();
+		
+		//Renseignement champs promoteurs
+		PromoteurDTO promoteurDTO = mapper.map(createDemandeDTO, PromoteurDTO.class);
+		
+		//creation de promoteur
+		promoteurDTO = promoteurService.create(promoteurDTO);
+		
+		//creation etablissement
+		EtablissementDTO etablissementDTO = mapper.map(createDemandeDTO, EtablissementDTO.class);
+		etablissementDTO.setTypeEtablissement(typeEtablissementDTO);
+		etablissementDTO.setTypeRecherche(typeRechercheDTO);
+		etablissementDTO.setPromoteur(promoteurDTO);
+		etablissementDTO = etablissementService.create(etablissementDTO);
+		
+		//creation pour la demande
+		DemandeAccreditationDTO demandeAccreditationDTO = new DemandeAccreditationDTO();
+		SessionAccreditationDTO sessionAccreditationDTO = sessionAccreditationService.getLatestSession();
+		demandeAccreditationDTO.setLibelleDemande(createDemandeDTO.getLibelleDemande());
+		demandeAccreditationDTO.setStatutDemande(createDemandeDTO.getStatutDemande());
+		demandeAccreditationDTO.setSessionAccreditation(sessionAccreditationDTO);
+		demandeAccreditationDTO.setTypeDemande(typeDemandeDTO);
+		demandeAccreditationDTO.setPromoteur(promoteurDTO);
+		demandeAccreditationDTO.setEtablissement(etablissementDTO);
+		demandeAccreditationDTO = createSimple(demandeAccreditationDTO);
+		
+		//set des documents de la demande
+		TypeDocumentDTO typeDocumentDTO = typeDocumentService.findTypeDocumentByLibelleTypeDocument();
+		System.out.println(typeDocumentDTO);
+		for (DocumentDTO documentDTO : documentDTOs) {
+			documentDTO.setTypeDocument(typeDocumentDTO);
+			documentDTO.setDemandeAccreditation(demandeAccreditationDTO);
+			documentService.create(documentDTO);
+			
+		}
+		
+		return "Creation Ok";
 	}
 	
 	@Override

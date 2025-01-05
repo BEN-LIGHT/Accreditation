@@ -33,6 +33,10 @@ public class Notification extends AbstractAuditingEntity {
 	@JoinColumn(name = "id_type_notification")
 	private TypeNotification typeNotification;
 	
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "id_demande_accréditation")
+	private DemandeAccreditation demandeAccreditation;
+	
 	@OneToMany(mappedBy = "notification", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	private List<Document> documents;
 }

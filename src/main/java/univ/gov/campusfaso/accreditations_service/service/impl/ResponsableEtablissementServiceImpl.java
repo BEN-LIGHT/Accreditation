@@ -3,6 +3,7 @@ package univ.gov.campusfaso.accreditations_service.service.impl;
 import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import univ.gov.campusfaso.accreditations_service.dao.entity.Etablissement;
 import univ.gov.campusfaso.accreditations_service.dao.entity.ResponsableEtablissement;
 import univ.gov.campusfaso.accreditations_service.dao.entity.Statut;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatut;
@@ -12,6 +13,7 @@ import univ.gov.campusfaso.accreditations_service.dto.ResponsableEtablissementDT
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.ResponsableEtablissementService;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -24,6 +26,7 @@ public class ResponsableEtablissementServiceImpl implements ResponsableEtablisse
 	private final ResponsableEtablissementRepository responsableEtablissementRepository;
 	private final EtablissementRepository etablissementRepository;
 	private final Mapper mapper;
+	private final DtoNullException dtoNullException;
 	private final DateFormatter dateFormatter;
 	
 	@Override
@@ -43,9 +46,14 @@ public class ResponsableEtablissementServiceImpl implements ResponsableEtablisse
 	
 	@Override
 	public ResponsableEtablissementDTO create(ResponsableEtablissementDTO responsableEtablissementDTO) {
+		dtoNullException.dtoNull(responsableEtablissementDTO);
 		if (responsableEtablissementDTO.getIdResponsableEtablissement() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
+		Long idEtablissement = responsableEtablissementDTO.getEtablissement().getIdEtablissement();
+		etablissementRepository.findById(idEtablissement).
+				orElseThrow(() -> new ResourceNotFoundException(" etablissement nont found with id:" + idEtablissement));
+		
 		ResponsableEtablissement responsableEtablissement = mapper.map(responsableEtablissementDTO, ResponsableEtablissement.class);
 		responsableEtablissement = responsableEtablissementRepository.save(responsableEtablissement);
 		return mapToDTO(responsableEtablissement);

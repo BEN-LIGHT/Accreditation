@@ -10,6 +10,7 @@ import univ.gov.campusfaso.accreditations_service.dao.repository.TypeNotificatio
 import univ.gov.campusfaso.accreditations_service.dto.TypeNotificationDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.TypeNotificationService;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
 public class TypeNotificationServiceImpl implements TypeNotificationService {
 	
 	private final TypeNotificationRepository typeNotificationRepository;
+	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -39,6 +41,7 @@ public class TypeNotificationServiceImpl implements TypeNotificationService {
 	
 	@Override
 	public TypeNotificationDTO create(TypeNotificationDTO typeNotificationDTO) {
+		dtoNullException.dtoNull(typeNotificationDTO);
 		if (typeNotificationDTO.getIdTypeNotification() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}

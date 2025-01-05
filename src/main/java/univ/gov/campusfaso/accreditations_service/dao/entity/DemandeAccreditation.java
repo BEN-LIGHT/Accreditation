@@ -22,7 +22,7 @@ public class DemandeAccreditation extends AbstractAuditingEntity {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "id_damande_accréditation")
+	@Column(name = "id_demande_accréditation")
 	private Long idDemandeAccreditation;
 	
 	@Column(name = "libelle_demande")
@@ -57,5 +57,8 @@ public class DemandeAccreditation extends AbstractAuditingEntity {
 	
 	@OneToMany(mappedBy = "demandeAccreditation", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	private List<Document> documents;
+	
+	@OneToMany(mappedBy = "demandeAccreditation", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	private List<Notification> notifications;
 	
 }

@@ -15,17 +15,17 @@ import java.util.List;
 public class EtablissementDTO {
 	
 	private Long idEtablissement;
-	private String nom;
+	private String nomEtablissement;
 	private String sigle;
 	private EStatutJuridique statutJuridique;
 	private String region;
 	private String province;
 	private String commune;
-	private String adresse;
-	private String telephone;
-	private String fixe;
+	private String adresseEtablissement;
+	private String telephoneEtablissement;
+	private String fax;
 	private String siteWeb;
-	private String email;
+	private String emailEtablissement;
 	private LocalDate dateCreation;
 	private String dateCreationString;
 	private String lienArreteCreation;

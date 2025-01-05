@@ -23,7 +23,7 @@ public class Promoteur extends AbstractAuditingEntity {
 	@Column(name = "id_promoteur")
 	private Long idPromoteur;
 	
-	@Column(name = "nom_promoteur")
+	@Column(name = "nom_promoteur", nullable = false)
 	private String nomPromoteur;
 	
 	@Column(name = "prenom_promoteur")
@@ -32,10 +32,10 @@ public class Promoteur extends AbstractAuditingEntity {
 	@Column(name = "telephone")
 	private String telephone;
 	
-	@Column(name = "description_promoteur")
-	private String descriptionPromoteur;
+	@Column(name = "grade_promoteur")
+	private String gragePromoteur;
 	
-	@Column(name = "email")
+	@Column(name = "email", nullable = false, unique = true)
 	private String email;
 	
 	@Column(name = "adresse")

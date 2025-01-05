@@ -24,41 +24,41 @@ public class Etablissement extends AbstractAuditingEntity {
 	@Column(name = "id_etablissement")
 	private Long idEtablissement;
 	
-	@Column(name = "nom")
-	private String nom;
+	@Column(name = "nom_etablissement", nullable = false)
+	private String nomEtablissement;
 	
 	@Column(name = "sigle")
 	private String sigle;
 	
 	@Enumerated(EnumType.STRING)
-	@Column(name = "statut_juridique")
+	@Column(name = "statut_juridique", nullable = false)
 	private EStatutJuridique statutJuridique;
 	
-	@Column(name = "region")
+	@Column(name = "region", nullable = false)
 	private String region;
 	
-	@Column(name = "province")
+	@Column(name = "province", nullable = false)
 	private String province;
 	
-	@Column(name = "commune")
+	@Column(name = "commune", nullable = false)
 	private String commune;
 	
-	@Column(name = "adresse")
-	private String adresse;
+	@Column(name = "adresse_etablissement")
+	private String adresseEtablissement;
 	
-	@Column(name = "telephone")
-	private String telephone;
+	@Column(name = "telephone_etablissement", nullable = false)
+	private String telephoneEtablissement;
 	
-	@Column(name = "fixe")
-	private String fixe;
+	@Column(name = "fax")
+	private String fax;
 	
 	@Column(name = "site_web")
 	private String siteWeb;
 	
-	@Column(name = "email")
-	private String email;
+	@Column(name = "email_etablissement", nullable = false, unique = true)
+	private String emailEtablissement;
 	
-	@Column(name = "date_creation")
+	@Column(name = "date_creation", nullable = false)
 	private LocalDate dateCreation;
 	
 	@Column(name = "lien_arrete_creation")

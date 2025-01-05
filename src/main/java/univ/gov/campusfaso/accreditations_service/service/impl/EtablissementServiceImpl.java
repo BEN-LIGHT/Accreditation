@@ -16,6 +16,7 @@ import univ.gov.campusfaso.accreditations_service.dto.EtablissementDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.EtablissementService;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -30,6 +31,7 @@ public class EtablissementServiceImpl implements EtablissementService {
 	private final TypeRechercheRepository typeRechercheRepository;
 	private final TypeEtablissementRepository typeEtablissementRepository;
 	private final DateFormatter dateFormatter;
+	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -51,6 +53,7 @@ public class EtablissementServiceImpl implements EtablissementService {
 	
 	@Override
 	public EtablissementDTO create(EtablissementDTO createEtablissementDTO) {
+		dtoNullException.dtoNull(createEtablissementDTO);
 		if (createEtablissementDTO.getIdEtablissement() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
@@ -64,10 +67,8 @@ public class EtablissementServiceImpl implements EtablissementService {
 				.orElseThrow(() -> new ResourceNotFoundException("typeRecherche not found with id:" + idTypeRecherche));
 		promoteurRepository.findById(idPromoteur)
 				.orElseThrow(() -> new ResourceNotFoundException("Promoteur not found with id:" + idPromoteur));
-		System.out.println("6");
 		
 		Etablissement etablissement = mapper.map(createEtablissementDTO, Etablissement.class);
-		System.out.println("7");
 		etablissement = etablissementRepository.save(etablissement);
 		return mapToDTO(etablissement);
 		

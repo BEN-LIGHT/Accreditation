@@ -11,6 +11,7 @@ import univ.gov.campusfaso.accreditations_service.dao.repository.AnneeRepository
 import univ.gov.campusfaso.accreditations_service.dto.AnneeDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.AnneeService;
+import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
@@ -23,6 +24,7 @@ import java.util.stream.Collectors;
 public class AnneeServiceImpl implements AnneeService {
 	
 	private final AnneeRepository anneeRepository;
+	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -42,6 +44,7 @@ public class AnneeServiceImpl implements AnneeService {
 	
 	@Override
 	public AnneeDTO create(AnneeDTO createAnneeDTO) {
+		dtoNullException.dtoNull(createAnneeDTO);
 		if (createAnneeDTO.getIdAnnee() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
