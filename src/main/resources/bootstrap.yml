@@ -1,0 +1,13 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: campusfaso-config-common,campusfaso-dgri-accreditations
+  profiles:
+    active: dev
+  cloud:
+    config:
+      uri: http://localhost:8888
+      username: root
+      password: s3cr3t
+

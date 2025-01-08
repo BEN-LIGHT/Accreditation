@@ -37,12 +37,15 @@ public class User extends AbstractAuditingEntity {
      * nom utilisateur.
      */
     @Column(name = "username", unique = true)
-    private String userName;
+    private String username;
     /**
      * Mot de passe.
      */
     @Column(name = "password")
     private String password;
+
+    @Column(name = "role")
+    private String role;
     /**
      * Status
      */
@@ -54,9 +57,7 @@ public class User extends AbstractAuditingEntity {
     @Column(name = "email", unique = true)
     private String email;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "role")
-    private ERole role;
+
     /**
      * Candidat lié a l'utilisateur?
      */
