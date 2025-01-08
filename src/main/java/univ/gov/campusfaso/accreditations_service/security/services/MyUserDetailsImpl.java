@@ -31,7 +31,7 @@ public class MyUserDetailsImpl implements UserDetails {
         this.id = user.getId();
         this.nom = user.getNom();
         this.prenom = user.getPrenom();
-        this.userName = user.getUserName();
+        this.userName = user.getUsername();
         this.password = user.getPassword();
         this.active = user.isActive();
         //this.idCandidat = user.getCandidat() == null ? 0 : user.getCandidat().getIdCandidat();

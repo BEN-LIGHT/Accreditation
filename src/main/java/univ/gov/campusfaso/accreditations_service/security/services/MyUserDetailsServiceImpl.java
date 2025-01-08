@@ -25,7 +25,7 @@ public class MyUserDetailsServiceImpl implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String userName) throws UsernameNotFoundException {
-        Optional<User> user = userRepository.findByUserName(userName);
+        Optional<User> user = userRepository.findByUsername(userName);
         user.orElseThrow(() -> new UsernameNotFoundException("User not found"));
         MyUserDetailsImpl myUserDetails = user.map(MyUserDetailsImpl::new).get();
         return myUserDetails;
