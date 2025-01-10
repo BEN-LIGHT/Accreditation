@@ -3,6 +3,9 @@ package univ.gov.campusfaso.accreditations_service.service.impl;
 import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+import org.springframework.web.multipart.MultipartFile;
+import univ.gov.campusfaso.accreditations_service.config.EndpointConfig;
 import univ.gov.campusfaso.accreditations_service.dao.entity.*;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatut;
 import univ.gov.campusfaso.accreditations_service.dao.repository.*;
@@ -12,8 +15,13 @@ import univ.gov.campusfaso.accreditations_service.service.DocumentService;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
 import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.*;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -92,6 +100,72 @@ public class DocumentServiceImpl implements DocumentService {
 		document = documentRepository.save(document);
 		return mapToDTO(document);
 	}
+	
+	/**
+	 * @param files
+	 * @param metadata
+	 * @param uploadDirname
+	 * @return
+	 * @throws IOException
+	 */
+	@Override
+	public List<DocumentDTO> saveDocument(MultipartFile[] files,
+										  Map<String, String> metadata,
+										  String uploadDirname, Object object) throws IOException {
+		
+		List<DocumentDTO> responses = new ArrayList<>();
+		
+		for (MultipartFile file : files) {
+			String originalFilename = StringUtils.cleanPath(file.getOriginalFilename());
+			System.out.println(originalFilename);
+			if (!metadata.containsKey(originalFilename)) {
+				throw new IOException("Missing metadata for file: " + originalFilename);
+			}
+			
+			String type = metadata.get(originalFilename);
+			System.out.println(type);
+			// Save the file
+			Path filePath = Paths.get(uploadDirname, originalFilename);
+			System.out.println(filePath);
+			try {
+				Files.createDirectories(filePath.getParent()); // Crée les répertoires parents si nécessaire
+				// Copie le fichier avec gestion automatique des ressources
+				try (InputStream inputStream = file.getInputStream()) {
+					Files.copy(inputStream, filePath, StandardCopyOption.REPLACE_EXISTING);
+				}
+				
+				// Build DTO response
+				DocumentDTO documentDTO = new DocumentDTO();
+				
+				//on définira le document appartient à quel élément(demande, notif, dossierSuivi)
+				if (object.getClass() == DemandeAccreditationDTO.class) {
+					DemandeAccreditationDTO demandeAccreditationDTO = mapper.map(object, DemandeAccreditationDTO.class);
+					documentDTO.setDemandeAccreditation(demandeAccreditationDTO);
+				} else if (object.getClass() == DossierSuiviDTO.class) {
+					DossierSuiviDTO dossierSuiviDTO = mapper.map(object, DossierSuiviDTO.class);
+					documentDTO.setDossierSuivi(dossierSuiviDTO);
+				} else {
+					NotificationDTO notificationDTO = mapper.map(object, NotificationDTO.class);
+					documentDTO.setNotification(notificationDTO);
+				}
+				documentDTO.setNomDocument(originalFilename);
+				TypeDocument typeDocument = typeDocumentRepository.findTypeDocumentByLibelleTypeDocument(type);
+				TypeDocumentDTO typeDocumentDTO = mapper.map(typeDocument, TypeDocumentDTO.class);
+				documentDTO.setTypeDocument(typeDocumentDTO);
+				documentDTO.setLienDocument(EndpointConfig.DOCUMENT + "/download/" + originalFilename);
+				
+				//on appelle la fonction create
+				documentDTO = create(documentDTO);
+				responses.add(documentDTO);
+			} catch (IOException e) {
+				// Gérer l'exception ici (par exemple logger l'erreur)
+				throw new IOException("Error saving file: " + originalFilename, e);
+			}
+		}
+		
+		return responses;
+	}
+	
 	
 	@Override
 	public void delete(Long id) {

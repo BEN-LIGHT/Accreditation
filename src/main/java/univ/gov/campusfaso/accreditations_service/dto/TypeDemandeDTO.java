@@ -8,7 +8,8 @@ import lombok.*;
 @Getter
 @Setter
 public class TypeDemandeDTO {
-    private Long idTypeDemande;
-    private String libelleTypeDemande;
-
+	private Long idTypeDemande;
+	private int nombreDocument;
+	private String libelleTypeDemande;
+	
 }

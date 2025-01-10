@@ -35,11 +35,17 @@ public class Promoteur extends AbstractAuditingEntity {
 	@Column(name = "grade_promoteur")
 	private String gragePromoteur;
 	
+	@Column(name = "national")
+	private boolean national;
+	
 	@Column(name = "email", nullable = false, unique = true)
 	private String email;
 	
 	@Column(name = "adresse")
 	private String adresse;
+	
+	@OneToOne(mappedBy = "promoteur")
+	private User user;
 	
 	@OneToMany(mappedBy = "promoteur", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	@JsonIgnore

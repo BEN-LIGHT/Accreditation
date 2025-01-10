@@ -64,8 +64,8 @@ public class TypeDocumentServiceImpl implements TypeDocumentService {
 	 * @return
 	 */
 	@Override
-	public TypeDocumentDTO findTypeDocumentByLibelleTypeDocument() {
-		TypeDocument typeDocument = typeDocumentRepository.findTypeDocumentByLibelleTypeDocument();
+	public TypeDocumentDTO findByLibelle(String libelle) {
+		TypeDocument typeDocument = typeDocumentRepository.findTypeDocumentByLibelleTypeDocument(libelle);
 		return mapToDTO(typeDocument);
 	}
 	

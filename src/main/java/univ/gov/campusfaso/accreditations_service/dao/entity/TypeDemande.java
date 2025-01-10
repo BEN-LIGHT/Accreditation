@@ -24,6 +24,9 @@ public class TypeDemande extends AbstractAuditingEntity {
 	@Column(name = "libelle_type_demande")
 	private String libelleTypeDemande;
 	
+	@Column(name = "nb_documents")
+	private int nombreDocument;
+	
 	@OneToMany(mappedBy = "typeDemande", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	private List<DemandeAccreditation> demandeAccreditations = new ArrayList<>();
 	

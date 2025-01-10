@@ -2,19 +2,22 @@ package univ.gov.campusfaso.accreditations_service.service.impl;
 
 import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 import univ.gov.campusfaso.accreditations_service.dao.entity.*;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatut;
 import univ.gov.campusfaso.accreditations_service.dao.repository.*;
 import univ.gov.campusfaso.accreditations_service.dto.*;
+import univ.gov.campusfaso.accreditations_service.exception.DocumentIncompletException;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.*;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
 import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -35,6 +38,8 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 	private final TypeDocumentService typeDocumentService;
 	private final TypeEtablissementService typeEtablissementService;
 	private final SessionAccreditationService sessionAccreditationService;
+	@Value("${storage.location.document:/demandes/uploads}")
+	private String uploadDir;
 	
 	
 	@Override
@@ -83,10 +88,10 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 	}
 	
 	/**
-	 * @param createDemandeDTO
+	 * @param createDemandeDTO, documentJoints, metadata
 	 */
 	@Override
-	public String createDemandeAccreditation(CreateDemandeDTO createDemandeDTO) {
+	public String createDemandeAccreditation(CreateDemandeDTO createDemandeDTO, MultipartFile[] documentJoints, Map<String, String> metadata) {
 		dtoNullException.dtoNull(createDemandeDTO);
 		
 		TypeDemandeDTO typeDemandeDTO = typeDemandeService.findById(createDemandeDTO.getIdTypeDemandeAccreditation());
@@ -94,6 +99,13 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 		TypeRechercheDTO typeRechercheDTO = typeRechercheService.findById(createDemandeDTO.getIdTypeRecherche());
 		List<DocumentDTO> documentDTOs = createDemandeDTO.getDocumentDTOS();
 		
+		/*
+		Vérifie si le nombre de documents joints correspondant à celui du type de la demande(
+		céation, ouverture, etc...)
+		* */
+		if (documentJoints.length != typeDemandeDTO.getNombreDocument()) {
+			throw new DocumentIncompletException("Les documents sont incomplets");
+		}
 		//Renseignement champs promoteurs
 		PromoteurDTO promoteurDTO = mapper.map(createDemandeDTO, PromoteurDTO.class);
 		
@@ -119,13 +131,10 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 		demandeAccreditationDTO = createSimple(demandeAccreditationDTO);
 		
 		//set des documents de la demande
-		TypeDocumentDTO typeDocumentDTO = typeDocumentService.findTypeDocumentByLibelleTypeDocument();
-		System.out.println(typeDocumentDTO);
+		
 		for (DocumentDTO documentDTO : documentDTOs) {
-			documentDTO.setTypeDocument(typeDocumentDTO);
 			documentDTO.setDemandeAccreditation(demandeAccreditationDTO);
 			documentService.create(documentDTO);
-			
 		}
 		
 		return "Creation Ok";

@@ -4,6 +4,7 @@
 microservice:
   swagger:
     version: 0.0.1
+
 # ===============================
 # APP PROPERTIES JWT
 # ===============================
@@ -12,10 +13,12 @@ campusfaso:
     jwtSecret: campusfasoSecretKey
     jwtExpirationMs: 86400000
 ##    jwtExpirationMs: 86400000300000
+
 # ===============================
 # TOMCAT CONFIG
 # ===============================
 server:
+  # SSL Configuration (optional, uncomment to use)
   #  ssl:
   #    key-alias: api.campusfaso.bf
   #    key-store: file://${user.home}/campus-backend/campusfaso-config-repo/cf.pkcs12
@@ -28,6 +31,7 @@ server:
   servlet:
     context-path: /service/api/campus-faso
     session.cookie.http: only=true
+
 spring:
   datasource:
     driver-class-name: org.postgresql.Driver
@@ -47,3 +51,14 @@ spring:
   jackson:
     serialization:
       fail-on-empty-beans: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+# ===============================
+# FILE UPLOAD CONFIG
+# ===============================
+storage:
+  location:
+    document: C:/Users/W. Abdourahim NANA/Documents/uploads
