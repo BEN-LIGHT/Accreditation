@@ -16,7 +16,7 @@ public interface DocumentService {
 	
 	DocumentDTO update(Long id, DocumentDTO documentDTO);
 	
-	List<DocumentDTO> saveDocument(MultipartFile[] files, Map<String, String> metadata, String uplaodDirname, Object object) throws IOException;
+	List<DocumentDTO> saveDocument(Object object, MultipartFile[] files, Map<String, String> metadata, String uplaodDirname) throws IOException;
 	
 	void delete(Long id);
 }

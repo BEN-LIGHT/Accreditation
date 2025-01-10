@@ -5,6 +5,7 @@ import org.springframework.web.multipart.MultipartFile;
 import univ.gov.campusfaso.accreditations_service.dto.CreateDemandeDTO;
 import univ.gov.campusfaso.accreditations_service.dto.DemandeAccreditationDTO;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
@@ -17,7 +18,7 @@ public interface DemandeAccreditationService {
 	
 	DemandeAccreditationDTO update(Long id, DemandeAccreditationDTO updateDemandeAccreditationDTO);
 	
-	String createDemandeAccreditation(CreateDemandeDTO createDemandeDTO, MultipartFile[] documentJoints, Map<String, String> metadata);
+	String createDemandeAccreditation(CreateDemandeDTO createDemandeDTO, MultipartFile[] documentJoints, Map<String, String> metadata) throws IOException;
 	
 	void delete(Long id);
 }

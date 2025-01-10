@@ -109,9 +109,9 @@ public class DocumentServiceImpl implements DocumentService {
 	 * @throws IOException
 	 */
 	@Override
-	public List<DocumentDTO> saveDocument(MultipartFile[] files,
+	public List<DocumentDTO> saveDocument(Object object, MultipartFile[] files,
 										  Map<String, String> metadata,
-										  String uploadDirname, Object object) throws IOException {
+										  String uploadDirname) throws IOException {
 		
 		List<DocumentDTO> responses = new ArrayList<>();
 		
@@ -152,7 +152,9 @@ public class DocumentServiceImpl implements DocumentService {
 				TypeDocument typeDocument = typeDocumentRepository.findTypeDocumentByLibelleTypeDocument(type);
 				TypeDocumentDTO typeDocumentDTO = mapper.map(typeDocument, TypeDocumentDTO.class);
 				documentDTO.setTypeDocument(typeDocumentDTO);
-				documentDTO.setLienDocument(EndpointConfig.DOCUMENT + "/download/" + originalFilename);
+				
+				//lien à modifier
+				documentDTO.setLienDocument(/*EndpointConfig.DOCUMENT + "/download/" +*/ originalFilename);
 				
 				//on appelle la fonction create
 				documentDTO = create(documentDTO);

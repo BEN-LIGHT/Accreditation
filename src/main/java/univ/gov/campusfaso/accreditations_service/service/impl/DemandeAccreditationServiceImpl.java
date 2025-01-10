@@ -15,6 +15,7 @@ import univ.gov.campusfaso.accreditations_service.service.*;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
 import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
 
+import java.io.IOException;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -91,7 +92,7 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 	 * @param createDemandeDTO, documentJoints, metadata
 	 */
 	@Override
-	public String createDemandeAccreditation(CreateDemandeDTO createDemandeDTO, MultipartFile[] documentJoints, Map<String, String> metadata) {
+	public String createDemandeAccreditation(CreateDemandeDTO createDemandeDTO, MultipartFile[] documentJoints, Map<String, String> metadata) throws IOException {
 		dtoNullException.dtoNull(createDemandeDTO);
 		
 		TypeDemandeDTO typeDemandeDTO = typeDemandeService.findById(createDemandeDTO.getIdTypeDemandeAccreditation());
@@ -132,11 +133,7 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 		
 		//set des documents de la demande
 		
-		for (DocumentDTO documentDTO : documentDTOs) {
-			documentDTO.setDemandeAccreditation(demandeAccreditationDTO);
-			documentService.create(documentDTO);
-		}
-		
+		documentService.saveDocument(demandeAccreditationDTO, documentJoints, metadata, uploadDir);
 		return "Creation Ok";
 	}
 	
