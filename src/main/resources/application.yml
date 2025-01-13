@@ -61,4 +61,4 @@ spring:
 # ===============================
 storage:
   location:
-    document: C:/Users/W. Abdourahim NANA/Documents/uploads
+    document: C:/Users/W. Abdourahim NANA/documents/uploads/demandes

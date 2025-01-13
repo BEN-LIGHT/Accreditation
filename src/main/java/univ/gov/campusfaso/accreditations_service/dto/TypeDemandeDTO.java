@@ -9,7 +9,6 @@ import lombok.*;
 @Setter
 public class TypeDemandeDTO {
 	private Long idTypeDemande;
-	private int nombreDocument;
 	private String libelleTypeDemande;
 	
 }

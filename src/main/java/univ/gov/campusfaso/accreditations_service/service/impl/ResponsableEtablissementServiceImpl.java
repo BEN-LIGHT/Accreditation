@@ -3,7 +3,6 @@ package univ.gov.campusfaso.accreditations_service.service.impl;
 import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import univ.gov.campusfaso.accreditations_service.dao.entity.Etablissement;
 import univ.gov.campusfaso.accreditations_service.dao.entity.ResponsableEtablissement;
 import univ.gov.campusfaso.accreditations_service.dao.entity.Statut;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatut;
@@ -13,7 +12,7 @@ import univ.gov.campusfaso.accreditations_service.dto.ResponsableEtablissementDT
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.ResponsableEtablissementService;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
-import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;

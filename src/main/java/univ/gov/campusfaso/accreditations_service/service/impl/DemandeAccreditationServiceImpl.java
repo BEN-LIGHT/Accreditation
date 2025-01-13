@@ -9,13 +9,13 @@ import univ.gov.campusfaso.accreditations_service.dao.entity.*;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatut;
 import univ.gov.campusfaso.accreditations_service.dao.repository.*;
 import univ.gov.campusfaso.accreditations_service.dto.*;
-import univ.gov.campusfaso.accreditations_service.exception.DocumentIncompletException;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.*;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
-import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
 
 import java.io.IOException;
+import java.nio.file.Paths;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -39,7 +39,8 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 	private final TypeDocumentService typeDocumentService;
 	private final TypeEtablissementService typeEtablissementService;
 	private final SessionAccreditationService sessionAccreditationService;
-	@Value("${storage.location.document:/demandes/uploads}")
+	
+	@Value("${storage.location.document:/uploads/demandes}")
 	private String uploadDir;
 	
 	
@@ -94,7 +95,7 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 	@Override
 	public String createDemandeAccreditation(CreateDemandeDTO createDemandeDTO, MultipartFile[] documentJoints, Map<String, String> metadata) throws IOException {
 		dtoNullException.dtoNull(createDemandeDTO);
-		
+		System.out.println(1);
 		TypeDemandeDTO typeDemandeDTO = typeDemandeService.findById(createDemandeDTO.getIdTypeDemandeAccreditation());
 		TypeEtablissementDTO typeEtablissementDTO = typeEtablissementService.findById(createDemandeDTO.getIdTypeEtablissement());
 		TypeRechercheDTO typeRechercheDTO = typeRechercheService.findById(createDemandeDTO.getIdTypeRecherche());
@@ -104,22 +105,22 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 		Vérifie si le nombre de documents joints correspondant à celui du type de la demande(
 		céation, ouverture, etc...)
 		* */
-		if (documentJoints.length != typeDemandeDTO.getNombreDocument()) {
-			throw new DocumentIncompletException("Les documents sont incomplets");
-		}
+		System.out.println(2);
+		
+		System.out.println(3);
 		//Renseignement champs promoteurs
 		PromoteurDTO promoteurDTO = mapper.map(createDemandeDTO, PromoteurDTO.class);
 		
 		//creation de promoteur
 		promoteurDTO = promoteurService.create(promoteurDTO);
-		
+		System.out.println("promoteur ok");
 		//creation etablissement
 		EtablissementDTO etablissementDTO = mapper.map(createDemandeDTO, EtablissementDTO.class);
 		etablissementDTO.setTypeEtablissement(typeEtablissementDTO);
 		etablissementDTO.setTypeRecherche(typeRechercheDTO);
 		etablissementDTO.setPromoteur(promoteurDTO);
 		etablissementDTO = etablissementService.create(etablissementDTO);
-		
+		System.out.println("etablissement Ok");
 		//creation pour la demande
 		DemandeAccreditationDTO demandeAccreditationDTO = new DemandeAccreditationDTO();
 		SessionAccreditationDTO sessionAccreditationDTO = sessionAccreditationService.getLatestSession();
@@ -130,10 +131,12 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 		demandeAccreditationDTO.setPromoteur(promoteurDTO);
 		demandeAccreditationDTO.setEtablissement(etablissementDTO);
 		demandeAccreditationDTO = createSimple(demandeAccreditationDTO);
-		
+		System.out.println("createDemandeAccreditation");
 		//set des documents de la demande
-		
-		documentService.saveDocument(demandeAccreditationDTO, documentJoints, metadata, uploadDir);
+		String folderPath = String.valueOf(Paths.get(uploadDir,
+				String.valueOf(demandeAccreditationDTO.getIdDemandeAccreditation())));
+		System.out.println(folderPath);
+		documentService.saveDocument(demandeAccreditationDTO, documentJoints, metadata, folderPath);
 		return "Creation Ok";
 	}
 	

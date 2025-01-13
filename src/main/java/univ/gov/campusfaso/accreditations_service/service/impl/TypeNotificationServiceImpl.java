@@ -10,7 +10,7 @@ import univ.gov.campusfaso.accreditations_service.dao.repository.TypeNotificatio
 import univ.gov.campusfaso.accreditations_service.dto.TypeNotificationDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.TypeNotificationService;
-import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;

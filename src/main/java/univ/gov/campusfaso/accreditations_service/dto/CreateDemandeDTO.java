@@ -19,7 +19,6 @@ public class CreateDemandeDTO {
 	private Long idTypeDemandeAccreditation;
 	private Long idTypeRecherche;
 	private Long idTypeEtablissement;
-	private Long idTypeDocument;
 	
 	//les champs DTO pour le promoteur
 	private String nomPromoteur;

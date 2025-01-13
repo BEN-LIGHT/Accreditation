@@ -11,11 +11,10 @@ import univ.gov.campusfaso.accreditations_service.dao.repository.AnneeRepository
 import univ.gov.campusfaso.accreditations_service.dto.AnneeDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.AnneeService;
-import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service

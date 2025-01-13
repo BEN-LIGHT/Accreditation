@@ -4,9 +4,7 @@ import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import univ.gov.campusfaso.accreditations_service.dao.entity.Etablissement;
-import univ.gov.campusfaso.accreditations_service.dao.entity.Promoteur;
 import univ.gov.campusfaso.accreditations_service.dao.entity.Statut;
-import univ.gov.campusfaso.accreditations_service.dao.entity.TypeEtablissement;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatut;
 import univ.gov.campusfaso.accreditations_service.dao.repository.EtablissementRepository;
 import univ.gov.campusfaso.accreditations_service.dao.repository.PromoteurRepository;
@@ -16,7 +14,7 @@ import univ.gov.campusfaso.accreditations_service.dto.EtablissementDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.EtablissementService;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
-import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
 
 import java.time.Instant;
 import java.util.List;

@@ -9,6 +9,7 @@ import org.springframework.web.multipart.MultipartFile;
 import univ.gov.campusfaso.accreditations_service.config.EndpointConfig;
 import univ.gov.campusfaso.accreditations_service.dto.CreateDemandeDTO;
 import univ.gov.campusfaso.accreditations_service.dto.DemandeAccreditationDTO;
+import univ.gov.campusfaso.accreditations_service.exception.DocumentIncompletException;
 import univ.gov.campusfaso.accreditations_service.service.DemandeAccreditationService;
 
 import javax.servlet.http.HttpServletRequest;
@@ -41,7 +42,7 @@ public class DemandeAccredidationController {
 			@RequestPart("createDemandeAccreditationDTO") CreateDemandeDTO createDemandeAccreditationDTO,
 			@RequestPart("documentsJoints") MultipartFile[] documentsJoints,
 			@RequestPart("metadata") Map<String, String> metadata,
-			HttpServletRequest request) throws IOException {
+			HttpServletRequest request) throws IOException, DocumentIncompletException {
 		if (createDemandeAccreditationDTO == null) {
 			return ResponseEntity.badRequest().body("Il y a des informations manquantes.");
 		}
@@ -56,12 +57,14 @@ public class DemandeAccredidationController {
 		
 		for (MultipartFile file : documentsJoints) {
 			String typeDocument = metadata.get(file.getOriginalFilename());
+			System.out.println(typeDocument);
 			if (typeDocument == null) {
 				return ResponseEntity.badRequest().body(
 						"Aucune métadonnée trouvée pour le fichier : " + file.getOriginalFilename()
 				);
 			}
 		}
+		System.out.println("controller");
 		String creationOk = demandeAccreditationService.createDemandeAccreditation(createDemandeAccreditationDTO, documentsJoints, metadata);
 		return new ResponseEntity<>(creationOk, HttpStatus.CREATED);
 	}
