@@ -131,7 +131,7 @@ public class DemandeAccreditationServiceImpl implements DemandeAccreditationServ
 		demandeAccreditationDTO = createSimple(demandeAccreditationDTO);
 		//set des documents de la demande
 		String folderPath = String.valueOf(Paths.get(uploadDir,
-				String.valueOf(demandeAccreditationDTO.getIdDemandeAccreditation())));
+				String.valueOf(demandeAccreditationDTO.getEtablissement().getNomEtablissement())));
 		documentService.saveDocument(demandeAccreditationDTO, documentJoints, metadata, folderPath);
 		return "Creation Ok";
 	}

@@ -149,15 +149,15 @@ public class DocumentServiceImpl implements DocumentService {
 			if (object instanceof DemandeAccreditationDTO) {
 				DemandeAccreditationDTO demandeAccreditationDTO = mapper.map(object, DemandeAccreditationDTO.class);
 				documentDTO.setDemandeAccreditation(demandeAccreditationDTO);
-				partieDeChemin = "demandes/" + demandeAccreditationDTO.getIdDemandeAccreditation();
+				partieDeChemin = "demandes/" + demandeAccreditationDTO.getEtablissement().getNomEtablissement();
 			} else if (object instanceof DossierSuiviDTO) {
 				DossierSuiviDTO dossierSuiviDTO = mapper.map(object, DossierSuiviDTO.class);
 				documentDTO.setDossierSuivi(dossierSuiviDTO);
-				partieDeChemin = "demandes/" + dossierSuiviDTO.getIdDossierSuivi();
+				partieDeChemin = "dossierSuivis/" + dossierSuiviDTO.getEtablissement().getNomEtablissement();
 			} else {
 				NotificationDTO notificationDTO = mapper.map(object, NotificationDTO.class);
 				documentDTO.setNotification(notificationDTO);
-				partieDeChemin = "demandes/" + notificationDTO.getIdNotification();
+				partieDeChemin = "notifications/" + notificationDTO.getDemandeAccreditation().getEtablissement().getNomEtablissement();
 			}
 			
 			// Configuration du document DTO

@@ -8,6 +8,7 @@ import lombok.Setter;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.ETypePromoteur;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotBlank;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,7 +27,8 @@ public class Promoteur extends AbstractAuditingEntity {
 	@Column(name = "nom_promoteur", nullable = false)
 	private String nomPromoteur;
 	
-	@Column(name = "prenom_promoteur")
+	@Column(name = "prenom_promoteur", nullable = false)
+	@NotBlank(message = "Le nom du promoteur ne peut pas être vide.")
 	private String prenomPromoteur;
 	
 	@Column(name = "telephone")
