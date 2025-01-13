@@ -7,6 +7,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import univ.gov.campusfaso.accreditations_service.config.EndpointConfig;
 import univ.gov.campusfaso.accreditations_service.dto.EtablissementDTO;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.EtablissementService;
 
 import java.util.List;
@@ -27,25 +29,25 @@ public class EtablissementController {
 	}
 	
 	@GetMapping("/{id}")
-	public ResponseEntity<EtablissementDTO> getEtablissementById(@PathVariable Long id) {
+	public ResponseEntity<EtablissementDTO> getEtablissementById(@PathVariable Long id) throws ResourceNotFoundException, DtoNullException {
 		EtablissementDTO etablissement = etablissementService.findById(id);
 		return ResponseEntity.ok(etablissement);
 	}
 	
 	@PostMapping()
-	public ResponseEntity<EtablissementDTO> createEtablissement(@RequestBody EtablissementDTO createEtablissementDTO) {
+	public ResponseEntity<EtablissementDTO> createEtablissement(@RequestBody EtablissementDTO createEtablissementDTO) throws ResourceNotFoundException, DtoNullException {
 		EtablissementDTO etablissementDTO = etablissementService.create(createEtablissementDTO);
 		return new ResponseEntity<>(etablissementDTO, HttpStatus.CREATED);
 	}
 	
 	@PutMapping("/{id}")
-	public ResponseEntity<EtablissementDTO> updateEtablissement(@PathVariable Long id, @RequestBody EtablissementDTO updateEtablissementDTO) {
+	public ResponseEntity<EtablissementDTO> updateEtablissement(@PathVariable Long id, @RequestBody EtablissementDTO updateEtablissementDTO) throws ResourceNotFoundException, DtoNullException {
 		EtablissementDTO etablissementDTO = etablissementService.update(id, updateEtablissementDTO);
 		return ResponseEntity.ok(etablissementDTO);
 	}
 	
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deleteEtablissement(@PathVariable Long id) {
+	public ResponseEntity<Void> deleteEtablissement(@PathVariable Long id) throws ResourceNotFoundException {
 		etablissementService.delete(id);
 		return ResponseEntity.noContent().build();
 	}

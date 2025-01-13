@@ -11,6 +11,7 @@ import univ.gov.campusfaso.accreditations_service.dto.PromoteurDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.PromoteurService;
 import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.utils.ErrorMessages;
 
 import java.time.Instant;
 import java.util.List;
@@ -20,7 +21,6 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class PromoteurServiceImpl implements PromoteurService {
 	private final PromoteurRepository promoteurRepository;
-	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -35,13 +35,15 @@ public class PromoteurServiceImpl implements PromoteurService {
 	@Override
 	public PromoteurDTO findById(Long id) {
 		Promoteur promoteur = promoteurRepository.findById(id)
-									  .orElseThrow(() -> new ResourceNotFoundException("Promoteur not found with id:" + id));
+									  .orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Promoteur", id)));
 		return mapToDTO(promoteur);
 	}
 	
 	@Override
 	public PromoteurDTO create(PromoteurDTO createPromoteurDTO) {
-		dtoNullException.dtoNull(createPromoteurDTO);
+		if (createPromoteurDTO == null) {
+			throw new DtoNullException(ErrorMessages.getDtoNullMessage());
+		}
 		if (createPromoteurDTO.getIdPromoteur() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
@@ -54,7 +56,7 @@ public class PromoteurServiceImpl implements PromoteurService {
 	@Override
 	public PromoteurDTO update(Long id, PromoteurDTO updatePromoteurDTO) {
 		if (!promoteurRepository.existsById(id) || updatePromoteurDTO.getIdPromoteur() != id) {
-			throw new ResourceNotFoundException("Promoteur not found with id:" + id);
+			throw new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Promoteur", id));
 		}
 		Promoteur promoteur = mapper.map(updatePromoteurDTO, Promoteur.class);
 		promoteur.setLastModifiedDate(Instant.now());
@@ -65,7 +67,7 @@ public class PromoteurServiceImpl implements PromoteurService {
 	@Override
 	public void delete(Long id) {
 		Promoteur promoteur = promoteurRepository.findById(id)
-									  .orElseThrow(() -> new ResourceNotFoundException("Promoteur not found with id: " + id));
+									  .orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Promoteur", id)));
 		promoteur.setStatut(new Statut(EStatut.INACTIF));
 		promoteur.setLastModifiedDate(Instant.now());
 		promoteurRepository.save(promoteur);

@@ -7,6 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import univ.gov.campusfaso.accreditations_service.config.EndpointConfig;
 import univ.gov.campusfaso.accreditations_service.dto.ResponsableEtablissementDTO;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.FileNotSupportedException;
+import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.ResponsableEtablissementService;
 
 import java.util.List;
@@ -27,25 +30,25 @@ public class ResponsableEtablissementController {
 	}
 	
 	@GetMapping("/{id}")
-	public ResponseEntity<ResponsableEtablissementDTO> getResponsableEtablissementById(@PathVariable Long id) {
+	public ResponseEntity<ResponsableEtablissementDTO> getResponsableEtablissementById(@PathVariable Long id) throws ResourceNotFoundException {
 		ResponsableEtablissementDTO responsableEtablissementDTO = responsableEtablissementService.findById(id);
 		return ResponseEntity.ok(responsableEtablissementDTO);
 	}
 	
 	@PostMapping()
-	public ResponseEntity<ResponsableEtablissementDTO> createResponsableEtablissement(@RequestBody ResponsableEtablissementDTO createTesponsableEtablissementDTO) {
+	public ResponseEntity<ResponsableEtablissementDTO> createResponsableEtablissement(@RequestBody ResponsableEtablissementDTO createTesponsableEtablissementDTO) throws ResourceNotFoundException, DtoNullException, FileNotSupportedException {
 		ResponsableEtablissementDTO responsableEtablissementDTO = responsableEtablissementService.create(createTesponsableEtablissementDTO);
 		return new ResponseEntity<>(responsableEtablissementDTO, HttpStatus.CREATED);
 	}
 	
 	@PutMapping("/{id}")
-	public ResponseEntity<ResponsableEtablissementDTO> updateResponsableEtablissement(@PathVariable Long id, @RequestBody ResponsableEtablissementDTO updateResponsableEtablissementDTO) {
+	public ResponseEntity<ResponsableEtablissementDTO> updateResponsableEtablissement(@PathVariable Long id, @RequestBody ResponsableEtablissementDTO updateResponsableEtablissementDTO) throws ResourceNotFoundException, DtoNullException, FileNotSupportedException {
 		ResponsableEtablissementDTO responsableEtablissementDTO = responsableEtablissementService.update(id, updateResponsableEtablissementDTO);
 		return ResponseEntity.ok(responsableEtablissementDTO);
 	}
 	
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deleteResponsableEtablissement(@PathVariable Long id) {
+	public ResponseEntity<Void> deleteResponsableEtablissement(@PathVariable Long id) throws ResourceNotFoundException {
 		responsableEtablissementService.delete(id);
 		return ResponseEntity.noContent().build();
 	}

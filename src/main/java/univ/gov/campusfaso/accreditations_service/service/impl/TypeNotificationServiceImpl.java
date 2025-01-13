@@ -11,6 +11,7 @@ import univ.gov.campusfaso.accreditations_service.dto.TypeNotificationDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.TypeNotificationService;
 import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.utils.ErrorMessages;
 
 import java.time.Instant;
 import java.util.List;
@@ -21,7 +22,6 @@ import java.util.stream.Collectors;
 public class TypeNotificationServiceImpl implements TypeNotificationService {
 	
 	private final TypeNotificationRepository typeNotificationRepository;
-	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -35,13 +35,15 @@ public class TypeNotificationServiceImpl implements TypeNotificationService {
 	@Override
 	public TypeNotificationDTO findById(Long id) {
 		TypeNotification typeNotification = typeNotificationRepository.findById(id)
-													.orElseThrow(() -> new ResourceNotFoundException("Type notification not found with id: " + id));
+													.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("type notification", id)));
 		return mapToDTO(typeNotification);
 	}
 	
 	@Override
 	public TypeNotificationDTO create(TypeNotificationDTO typeNotificationDTO) {
-		dtoNullException.dtoNull(typeNotificationDTO);
+		if (typeNotificationDTO == null) {
+			throw new DtoNullException(ErrorMessages.getDtoNullMessage());
+		}
 		if (typeNotificationDTO.getIdTypeNotification() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
@@ -52,7 +54,7 @@ public class TypeNotificationServiceImpl implements TypeNotificationService {
 	@Override
 	public TypeNotificationDTO update(Long id, TypeNotificationDTO updateTypeNotificationDTO) {
 		if (!typeNotificationRepository.existsById(id) || updateTypeNotificationDTO.getIdTypeNotification() != id) {
-			throw new ResourceNotFoundException("type notification not found with id: " + id);
+			throw new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("type notification", id));
 		}
 		TypeNotification typeNotification = mapper.map(updateTypeNotificationDTO, TypeNotification.class);
 		return mapToDTO(typeNotification);
@@ -61,7 +63,7 @@ public class TypeNotificationServiceImpl implements TypeNotificationService {
 	@Override
 	public void delete(Long id) {
 		TypeNotification typeNotification = typeNotificationRepository.findById(id)
-													.orElseThrow(() -> new ResourceNotFoundException("type notification not found with id: " + id));
+													.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("type notification", id)));
 		typeNotification.setStatut(new Statut(EStatut.INACTIF));
 		typeNotification.setLastModifiedDate(Instant.now());
 		typeNotificationRepository.save(typeNotification);
