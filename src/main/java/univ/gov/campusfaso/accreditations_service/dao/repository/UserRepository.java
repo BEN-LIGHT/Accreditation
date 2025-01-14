@@ -17,14 +17,14 @@ public interface UserRepository extends JpaRepository<User, Long> {
      * @param userName le nom utilisateur, pouvant aussi etre l'INE.
      * @return Optional de User.
      */
-    Optional<User> findByUserName(String userName);
+    Optional<User> findByUsername(String userName);
 
     /**
      * verifie l'existance d'un utilisateur.
      * @param username le nom utilisateur, pouvant etre aussi l'INE.
      * @return UN BOOLEAN {true} si il existe, {false} sinon.
      */
-    Boolean existsByUserName(String username);
+    Boolean existsByUsername(String username);
 
     /**
      * Recuperer une liste des utilisateurs en fonction de critères.
@@ -34,7 +34,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
      * @return une liste d'utilisateur
      */
     @Query(value = "SELECT u from User u "
-            + " where (:username is null or u.userName like %:username%) "
+            + " where (:username is null or u.username like %:username%) "
             + " and (:nom is null or u.nom like %:nom%) "
             + " and (:prenom is null or u.prenom like %:prenom%) and u.statut = 1 "
             + " order by u.nom, u.prenom")

@@ -20,5 +20,6 @@ public class EndpointConfig {
 	public static final String TYPE_NOTIFICATION = "/type-notifications";
 	public static final String TYPE_PIECE_JOINT = "/type-piece-jointes";
 	public static final String TYPE_RECHERCHE = "/type-recherches";
-	
+
+    public static final String BACKEND_URL = "http://localhost:8083/service/api/dgri";
 }
