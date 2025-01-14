@@ -3,7 +3,6 @@ package univ.gov.campusfaso.accreditations_service.service.impl;
 import com.github.dozermapper.core.Mapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import univ.gov.campusfaso.accreditations_service.dao.entity.Etablissement;
 import univ.gov.campusfaso.accreditations_service.dao.entity.ResponsableEtablissement;
 import univ.gov.campusfaso.accreditations_service.dao.entity.Statut;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatut;
@@ -13,7 +12,8 @@ import univ.gov.campusfaso.accreditations_service.dto.ResponsableEtablissementDT
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.ResponsableEtablissementService;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
-import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.utils.ErrorMessages;
 
 import java.time.Instant;
 import java.util.List;
@@ -26,7 +26,6 @@ public class ResponsableEtablissementServiceImpl implements ResponsableEtablisse
 	private final ResponsableEtablissementRepository responsableEtablissementRepository;
 	private final EtablissementRepository etablissementRepository;
 	private final Mapper mapper;
-	private final DtoNullException dtoNullException;
 	private final DateFormatter dateFormatter;
 	
 	@Override
@@ -40,19 +39,21 @@ public class ResponsableEtablissementServiceImpl implements ResponsableEtablisse
 	@Override
 	public ResponsableEtablissementDTO findById(Long id) {
 		ResponsableEtablissement responsableEtablissement = responsableEtablissementRepository.findById(id)
-																	.orElseThrow(() -> new ResourceNotFoundException("Responsable etablissement nont found with id:" + id));
+																	.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Responsable etablissement", id)));
 		return mapToDTO(responsableEtablissement);
 	}
 	
 	@Override
 	public ResponsableEtablissementDTO create(ResponsableEtablissementDTO responsableEtablissementDTO) {
-		dtoNullException.dtoNull(responsableEtablissementDTO);
+		if (responsableEtablissementDTO == null) {
+			throw new DtoNullException(ErrorMessages.getDtoNullMessage());
+		}
 		if (responsableEtablissementDTO.getIdResponsableEtablissement() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
 		Long idEtablissement = responsableEtablissementDTO.getEtablissement().getIdEtablissement();
 		etablissementRepository.findById(idEtablissement).
-				orElseThrow(() -> new ResourceNotFoundException(" etablissement nont found with id:" + idEtablissement));
+				orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Etablissement", idEtablissement)));
 		
 		ResponsableEtablissement responsableEtablissement = mapper.map(responsableEtablissementDTO, ResponsableEtablissement.class);
 		responsableEtablissement = responsableEtablissementRepository.save(responsableEtablissement);
@@ -63,7 +64,7 @@ public class ResponsableEtablissementServiceImpl implements ResponsableEtablisse
 	@Override
 	public ResponsableEtablissementDTO update(Long id, ResponsableEtablissementDTO resp) {
 		if (!responsableEtablissementRepository.existsById(id) || resp.getIdResponsableEtablissement() != id) {
-			throw new ResourceNotFoundException("Responsable etablissement nont found with id:" + id);
+			throw new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Responsable etablissement", id));
 		}
 		ResponsableEtablissement responsableEtablissement = mapper.map(resp, ResponsableEtablissement.class);
 		responsableEtablissement = responsableEtablissementRepository.save(responsableEtablissement);
@@ -74,7 +75,7 @@ public class ResponsableEtablissementServiceImpl implements ResponsableEtablisse
 	@Override
 	public void delete(Long id) {
 		ResponsableEtablissement resp = responsableEtablissementRepository.findById(id)
-												.orElseThrow(() -> new ResourceNotFoundException("Responsable etablissement not found with id: " + id));
+												.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Responsable etablissement", id)));
 		resp.setStatut(new Statut(EStatut.INACTIF));
 		resp.setLastModifiedDate(Instant.now());
 		responsableEtablissementRepository.save(resp);

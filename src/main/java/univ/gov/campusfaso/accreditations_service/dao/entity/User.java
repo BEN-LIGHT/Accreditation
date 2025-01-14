@@ -57,11 +57,8 @@ public class User extends AbstractAuditingEntity {
     @Column(name = "email", unique = true)
     private String email;
 
+    @OneToOne
+    @JoinColumn(name = "id_promoteur")
+    private Promoteur promoteur;
 
-    /**
-     * Candidat lié a l'utilisateur?
-     */
-    /*@JoinColumn(name = "candidat")
-    @ManyToOne
-    private Candidat candidat;*/
 }

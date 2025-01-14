@@ -1,0 +1,19 @@
+meta {
+  name: save_document
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8084/dgri/type-document
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "libelleTypeDocument": "CNIB",
+    "documentDTOS": null
+  }
+  
+}

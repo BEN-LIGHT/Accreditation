@@ -26,7 +26,6 @@ public class Document extends AbstractAuditingEntity {
 	
 	@Column(name = "date_depot")
 	private Instant dateDepot = Instant.now();
-	;
 	
 	@Column(name = "lien_document")
 	private String lienDocument;

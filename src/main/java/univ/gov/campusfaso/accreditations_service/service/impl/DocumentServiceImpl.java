@@ -1,20 +1,30 @@
 package univ.gov.campusfaso.accreditations_service.service.impl;
 
 import com.github.dozermapper.core.Mapper;
+import com.github.dozermapper.core.MappingException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
+import org.springframework.web.multipart.MultipartFile;
+import univ.gov.campusfaso.accreditations_service.config.EndpointConfig;
 import univ.gov.campusfaso.accreditations_service.dao.entity.*;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatut;
 import univ.gov.campusfaso.accreditations_service.dao.repository.*;
 import univ.gov.campusfaso.accreditations_service.dto.*;
+import univ.gov.campusfaso.accreditations_service.exception.FileNotSupportedException;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.DocumentService;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
-import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.utils.ErrorMessages;
+import univ.gov.campusfaso.accreditations_service.utils.FileExtension;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.*;
 import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -27,7 +37,7 @@ public class DocumentServiceImpl implements DocumentService {
 	private final DemandeAccreditationRepository demandeAccreditationRepository;
 	private final TypeDocumentRepository typeDocumentRepository;
 	private final DateFormatter dateFormatter;
-	private final DtoNullException dtoNullException;
+	private final FileExtension fileExtension;
 	private final Mapper mapper;
 	
 	@Override
@@ -41,13 +51,16 @@ public class DocumentServiceImpl implements DocumentService {
 	@Override
 	public DocumentDTO findById(Long id) {
 		Document document = documentRepository.findById(id)
-									.orElseThrow(() -> new ResourceNotFoundException("document not found with id: " + id));
+									.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Document ", id)));
 		return mapToDTO(document);
 	}
 	
 	@Override
+	@Transactional(rollbackFor = {FileNotSupportedException.class})
 	public DocumentDTO create(DocumentDTO createDocumentDTO) {
-		dtoNullException.dtoNull(createDocumentDTO);
+		if (createDocumentDTO == null) {
+			throw new DtoNullException(ErrorMessages.getDtoNullMessage());
+		}
 		
 		Optional<Long> idDemande = Optional.ofNullable(createDocumentDTO.getDemandeAccreditation())
 										   .map(DemandeAccreditationDTO::getIdDemandeAccreditation);
@@ -61,20 +74,20 @@ public class DocumentServiceImpl implements DocumentService {
 		
 		Long idTypeDocument = createDocumentDTO.getTypeDocument().getIdTypeDocument();
 		typeDocumentRepository.findById(idTypeDocument)
-				.orElseThrow(() -> new ResourceNotFoundException("Type document not found with id:" + idTypeDocument));
+				.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Type document ", idTypeDocument)));
 		
 		if (!idDemande.isPresent() && !idNotification.isPresent()) {
 			dossierSuiviRepository.findById(idDossierSuivi.get())
-					.orElseThrow(() -> new ResourceNotFoundException("Dossier suivi not found with id: " + idDossierSuivi));
+					.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Dossier suivi ", idDossierSuivi.get())));
 			System.out.println(2);
 			
 		} else if (!idDemande.isPresent() && !idDossierSuivi.isPresent()) {
 			notificationRepository.findById(idNotification.get())
-					.orElseThrow(() -> new ResourceNotFoundException("Notification not found with id" + idNotification));
+					.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Notification ", idNotification.get())));
 			
 		} else {
 			demandeAccreditationRepository.findById(idDemande.get())
-					.orElseThrow(() -> new ResourceNotFoundException("Demande not found with id" + idDemande));
+					.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Demande ", idDemande.get())));
 		}
 		
 		Document document = mapper.map(createDocumentDTO, Document.class);
@@ -86,17 +99,114 @@ public class DocumentServiceImpl implements DocumentService {
 	@Override
 	public DocumentDTO update(Long id, DocumentDTO documentDTO) {
 		if (!documentRepository.existsById(id) || documentDTO.getIdDocument() != id) {
-			throw new ResourceNotFoundException("document not found with id: " + id);
+			throw new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Document ", id));
 		}
 		Document document = mapper.map(documentDTO, Document.class);
 		document = documentRepository.save(document);
 		return mapToDTO(document);
 	}
 	
+	/**
+	 * @param files
+	 * @param metadata
+	 * @param uploadDirname
+	 * @return
+	 * @throws IOException
+	 */
+	
+	
+	@Override
+	public List<DocumentDTO> saveDocument(Object object, MultipartFile[] files,
+										  Map<String, String> metadata,
+										  String uploadDirname) throws IOException {
+		List<DocumentDTO> responses = new ArrayList<>();
+		List<DocumentDTO> validDocuments = new ArrayList<>();
+		
+		// Liste des extensions autorisées
+		Set<String> extensionAutorise = new HashSet<>(Arrays.asList(
+				"zip", "rar", "tar", "gz", "bz2", "xz", "7z", "cab", "lz", "z"
+		));
+		
+		for (int i = 0; i < files.length; i++) { // Utilisation de l'index dans la boucle
+			MultipartFile file = files[i];
+			String originalFilename = StringUtils.cleanPath(file.getOriginalFilename());
+			String extension = fileExtension.getFileExtension(originalFilename);
+			
+			// Vérification de l'extension
+			if (!extensionAutorise.contains(extension)) {
+				throw new FileNotSupportedException(ErrorMessages.getFileNotSupportedMessage(originalFilename, extension));
+			}
+			
+			// Vérification des métadonnées
+			if (!metadata.containsKey(originalFilename)) {
+				throw new IOException("Missing metadata for file: " + originalFilename);
+			}
+			
+			// Construction du DTO pour le document
+			DocumentDTO documentDTO = new DocumentDTO();
+			String partieDeChemin = "";
+			
+			if (object instanceof DemandeAccreditationDTO) {
+				DemandeAccreditationDTO demandeAccreditationDTO = mapper.map(object, DemandeAccreditationDTO.class);
+				documentDTO.setDemandeAccreditation(demandeAccreditationDTO);
+				partieDeChemin = "demandes/" + demandeAccreditationDTO.getEtablissement().getNomEtablissement();
+			} else if (object instanceof DossierSuiviDTO) {
+				DossierSuiviDTO dossierSuiviDTO = mapper.map(object, DossierSuiviDTO.class);
+				documentDTO.setDossierSuivi(dossierSuiviDTO);
+				partieDeChemin = "dossierSuivis/" + dossierSuiviDTO.getEtablissement().getNomEtablissement();
+			} else {
+				NotificationDTO notificationDTO = mapper.map(object, NotificationDTO.class);
+				documentDTO.setNotification(notificationDTO);
+				partieDeChemin = "notifications/" + notificationDTO.getDemandeAccreditation().getEtablissement().getNomEtablissement();
+			}
+			
+			// Configuration du document DTO
+			documentDTO.setNomDocument(originalFilename);
+			String type = metadata.get(originalFilename);
+			
+			try {
+				TypeDocument typeDocument = typeDocumentRepository.findTypeDocumentByLibelleTypeDocument(type);
+				TypeDocumentDTO typeDocumentDTO = mapper.map(typeDocument, TypeDocumentDTO.class);
+				documentDTO.setTypeDocument(typeDocumentDTO);
+				//lien à modifier
+				//documentDTO.setLienDocument(EndpointConfig.DOCUMENT + "/download/" + partieDeChemin + "/" + originalFilename);
+				documentDTO.setLienDocument(uploadDirname + "\\" + originalFilename);
+				
+				// Ajout à la liste des documents valides
+				validDocuments.add(documentDTO);
+			} catch (MappingException e) {
+				throw new MappingException("Erreur de type pour le fichier: " + originalFilename, e);
+			}
+		}
+		
+		// Enregistrement des documents uniquement si tous les fichiers sont valides
+		for (int i = 0; i < validDocuments.size(); i++) { // Utilisation de l'index pour accéder aux fichiers valides
+			DocumentDTO document = validDocuments.get(i); // Récupération du document valide
+			
+			try {
+				DocumentDTO createdDocument = create(document); // Appel à la méthode create pour enregistrer le document
+				responses.add(createdDocument);
+				
+				// Sauvegarde du fichier sur le système de fichiers
+				Path filePath = Paths.get(uploadDirname, document.getNomDocument());
+				Files.createDirectories(filePath.getParent()); // Crée les répertoires parents si nécessaire
+				
+				try (InputStream inputStream = files[i].getInputStream()) { // Utilisation de l'index correct
+					Files.copy(inputStream, filePath, StandardCopyOption.REPLACE_EXISTING);
+				}
+			} catch (IOException e) {
+				throw new IOException("Error saving file: " + document.getNomDocument(), e);
+			}
+		}
+		
+		return responses;
+	}
+	
+	
 	@Override
 	public void delete(Long id) {
 		Document document = documentRepository.findById(id)
-									.orElseThrow(() -> new ResourceNotFoundException("Document not found with id: " + id));
+									.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Document ", id)));
 		document.setStatut(new Statut(EStatut.INACTIF));
 		document.setLastModifiedDate(Instant.now());
 		documentRepository.save(document);

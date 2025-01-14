@@ -11,11 +11,11 @@ import univ.gov.campusfaso.accreditations_service.dao.repository.AnneeRepository
 import univ.gov.campusfaso.accreditations_service.dto.AnneeDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.AnneeService;
-import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.utils.ErrorMessages;
 
 import java.time.Instant;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -24,7 +24,6 @@ import java.util.stream.Collectors;
 public class AnneeServiceImpl implements AnneeService {
 	
 	private final AnneeRepository anneeRepository;
-	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -38,13 +37,15 @@ public class AnneeServiceImpl implements AnneeService {
 	@Override
 	public AnneeDTO findById(Long id) {
 		Annee annee = anneeRepository.findById(id)
-							  .orElseThrow(() -> new ResourceNotFoundException("Annee not found with id: " + id));
+							  .orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Année ", id)));
 		return mapToDTO(annee);
 	}
 	
 	@Override
 	public AnneeDTO create(AnneeDTO createAnneeDTO) {
-		dtoNullException.dtoNull(createAnneeDTO);
+		if (createAnneeDTO == null) {
+			throw new DtoNullException(ErrorMessages.getDtoNullMessage());
+		}
 		if (createAnneeDTO.getIdAnnee() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
@@ -55,7 +56,7 @@ public class AnneeServiceImpl implements AnneeService {
 	@Override
 	public AnneeDTO update(Long id, AnneeDTO updateAnneeDTO) {
 		if (!anneeRepository.existsById(id) || updateAnneeDTO.getIdAnnee() != id) {
-			throw new ResourceNotFoundException("session not found with id:" + id);
+			throw new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Année ", id));
 		}
 		Annee annee = mapper.map(updateAnneeDTO, Annee.class);
 		annee = anneeRepository.save(annee);
@@ -65,7 +66,7 @@ public class AnneeServiceImpl implements AnneeService {
 	@Override
 	public void delete(Long id) {
 		Annee annee = anneeRepository.findById(id)
-							  .orElseThrow(() -> new ResourceNotFoundException("Annee not found with id: " + id));
+							  .orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Année ", id)));
 		annee.setStatut(new Statut(EStatut.INACTIF));
 		annee.setLastModifiedDate(Instant.now());
 		anneeRepository.save(annee);

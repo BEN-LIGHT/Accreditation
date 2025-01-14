@@ -13,7 +13,8 @@ import univ.gov.campusfaso.accreditations_service.dto.SessionAccreditationDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.SessionAccreditationService;
 import univ.gov.campusfaso.accreditations_service.utils.DateFormatter;
-import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.utils.ErrorMessages;
 
 import java.time.Instant;
 import java.util.List;
@@ -26,7 +27,6 @@ public class SessionAccreditationServiceImpl implements SessionAccreditationServ
 	private final SessionAccreditationRepository sessionAccreditationRepository;
 	private final AnneeRepository anneeRepository;
 	private final Mapper mapper;
-	private final DtoNullException dtoNullException;
 	private final DateFormatter dateFormatter;
 	
 	@Override
@@ -40,20 +40,23 @@ public class SessionAccreditationServiceImpl implements SessionAccreditationServ
 	@Override
 	public SessionAccreditationDTO findById(Long id) {
 		SessionAccreditation sessionAccreditation = sessionAccreditationRepository.findById(id)
-															.orElseThrow(() -> new ResourceNotFoundException("Session non trouvée with id:" + id));
+															.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Session", id)));
 		return mapToDTO(sessionAccreditation);
 	}
 	
 	@Override
 	public SessionAccreditationDTO create(SessionAccreditationDTO createSessionDTO) {
-		dtoNullException.dtoNull(createSessionDTO);
+		if (createSessionDTO == null) {
+			throw new DtoNullException(ErrorMessages.getDtoNullMessage());
+		}
+		
 		if (createSessionDTO.getIdSession() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
 		Long idAnnee = createSessionDTO.getAnnee().getIdAnnee();
 		
 		anneeRepository.findById(idAnnee)
-				.orElseThrow(() -> new ResourceNotFoundException("Année non trouvée with id:" + idAnnee));
+				.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Année", idAnnee)));
 		SessionAccreditation sessionAccreditation = mapper.map(createSessionDTO, SessionAccreditation.class);
 		sessionAccreditation = sessionAccreditationRepository.save(sessionAccreditation);
 		
@@ -64,11 +67,11 @@ public class SessionAccreditationServiceImpl implements SessionAccreditationServ
 	public SessionAccreditationDTO update(Long id, SessionAccreditationDTO updateSessionDTO) {
 		
 		if (!sessionAccreditationRepository.existsById(id) || updateSessionDTO.getIdSession() != id) {
-			throw new ResourceNotFoundException("session not found with id:" + id);
+			throw new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Session", id));
 		}
 		Long idAnnee = updateSessionDTO.getAnnee().getIdAnnee();
 		anneeRepository.findById(idAnnee)
-				.orElseThrow(() -> new ResourceNotFoundException("Annee non trouvée with id:" + idAnnee));
+				.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Année", id)));
 		
 		SessionAccreditation sessionAccreditation = mapper.map(updateSessionDTO, SessionAccreditation.class);
 		sessionAccreditation = sessionAccreditationRepository.save(sessionAccreditation);
@@ -78,7 +81,7 @@ public class SessionAccreditationServiceImpl implements SessionAccreditationServ
 	@Override
 	public void delete(Long id) {
 		SessionAccreditation sessionAccreditation = sessionAccreditationRepository.findById(id)
-															.orElseThrow(() -> new ResourceNotFoundException("Session non trouvée with id:" + id));
+															.orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("Session", id)));
 		sessionAccreditation.setStatut(new Statut(EStatut.INACTIF));
 		sessionAccreditation.setLastModifiedDate(Instant.now());
 		sessionAccreditationRepository.save(sessionAccreditation);

@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.*;
 import univ.gov.campusfaso.accreditations_service.config.EndpointConfig;
 import univ.gov.campusfaso.accreditations_service.dto.TypeNotificationDTO;
 import univ.gov.campusfaso.accreditations_service.dto.TypeRechercheDTO;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.TypeNotificationService;
 import univ.gov.campusfaso.accreditations_service.service.TypeRechercheService;
 
@@ -29,25 +31,25 @@ public class TypeRechercheController {
 	}
 	
 	@GetMapping("/{id}")
-	public ResponseEntity<TypeRechercheDTO> getTypeRechercheById(@PathVariable Long id) {
+	public ResponseEntity<TypeRechercheDTO> getTypeRechercheById(@PathVariable Long id) throws ResourceNotFoundException {
 		TypeRechercheDTO typeRecherche = typeRechercheService.findById(id);
 		return ResponseEntity.ok(typeRecherche);
 	}
 	
 	@PostMapping()
-	public ResponseEntity<TypeRechercheDTO> createTypeRecherche(@RequestBody TypeRechercheDTO createTypeRecherche) {
+	public ResponseEntity<TypeRechercheDTO> createTypeRecherche(@RequestBody TypeRechercheDTO createTypeRecherche) throws ResourceNotFoundException, DtoNullException {
 		TypeRechercheDTO typeRechercheDTO = typeRechercheService.create(createTypeRecherche);
 		return new ResponseEntity<>(typeRechercheDTO, HttpStatus.CREATED);
 	}
 	
 	@PutMapping("/{id}")
-	public ResponseEntity<TypeRechercheDTO> updateTypeRecherche(@PathVariable Long id, @RequestBody TypeRechercheDTO updateTypeRechercheDTO) {
+	public ResponseEntity<TypeRechercheDTO> updateTypeRecherche(@PathVariable Long id, @RequestBody TypeRechercheDTO updateTypeRechercheDTO) throws ResourceNotFoundException, DtoNullException {
 		TypeRechercheDTO typeRechercheDTO = typeRechercheService.update(id, updateTypeRechercheDTO);
 		return ResponseEntity.ok(typeRechercheDTO);
 	}
 	
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> deleteTypeRecherche(@PathVariable Long id) {
+	public ResponseEntity<Void> deleteTypeRecherche(@PathVariable Long id) throws ResourceNotFoundException {
 		typeRechercheService.delete(id);
 		return ResponseEntity.noContent().build();
 	}

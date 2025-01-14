@@ -13,7 +13,7 @@ public interface TypeDocumentService {
 	
 	TypeDocumentDTO update(Long id, TypeDocumentDTO typeDocumentDTO);
 	
-	TypeDocumentDTO findTypeDocumentByLibelleTypeDocument();
+	TypeDocumentDTO findByLibelle(String libelle);
 	
 	void delete(Long id);
 }

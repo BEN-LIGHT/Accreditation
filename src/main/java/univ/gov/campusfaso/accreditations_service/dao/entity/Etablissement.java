@@ -9,6 +9,8 @@ import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatutEtabli
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.EStatutJuridique;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -25,6 +27,7 @@ public class Etablissement extends AbstractAuditingEntity {
 	private Long idEtablissement;
 	
 	@Column(name = "nom_etablissement", nullable = false)
+	@NotBlank(message = "Le nom de l'établissement ne peut pas être vide.")
 	private String nomEtablissement;
 	
 	@Column(name = "sigle")

@@ -10,7 +10,8 @@ import univ.gov.campusfaso.accreditations_service.dao.repository.TypeRechercheRe
 import univ.gov.campusfaso.accreditations_service.dto.TypeRechercheDTO;
 import univ.gov.campusfaso.accreditations_service.exception.ResourceNotFoundException;
 import univ.gov.campusfaso.accreditations_service.service.TypeRechercheService;
-import univ.gov.campusfaso.accreditations_service.utils.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.exception.DtoNullException;
+import univ.gov.campusfaso.accreditations_service.utils.ErrorMessages;
 
 import java.time.Instant;
 import java.util.List;
@@ -21,7 +22,6 @@ import java.util.stream.Collectors;
 public class TypeRechercheServiceImpl implements TypeRechercheService {
 	
 	private final TypeRechercheRepository typeRechercheRepository;
-	private final DtoNullException dtoNullException;
 	private final Mapper mapper;
 	
 	@Override
@@ -35,13 +35,15 @@ public class TypeRechercheServiceImpl implements TypeRechercheService {
 	@Override
 	public TypeRechercheDTO findById(Long id) {
 		TypeRecherche ty = typeRechercheRepository.findById(id)
-								   .orElseThrow(() -> new ResourceNotFoundException("Type recherche not found with id: " + id));
+								   .orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("type recherche", id)));
 		return mapToDTO(ty);
 	}
 	
 	@Override
 	public TypeRechercheDTO create(TypeRechercheDTO typeRechercheDTO) {
-		dtoNullException.dtoNull(typeRechercheDTO);
+		if (typeRechercheDTO == null) {
+			throw new DtoNullException(ErrorMessages.getDtoNullMessage());
+		}
 		if (typeRechercheDTO.getIdTypeRecherche() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
@@ -52,7 +54,7 @@ public class TypeRechercheServiceImpl implements TypeRechercheService {
 	@Override
 	public TypeRechercheDTO update(Long id, TypeRechercheDTO typeRechercheDTO) {
 		if (!typeRechercheRepository.existsById(id) || typeRechercheDTO.getIdTypeRecherche() != id) {
-			throw new ResourceNotFoundException("type recherche not found with id: " + id);
+			throw new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("type recherche", id));
 		}
 		TypeRecherche typeRecherche = mapper.map(typeRechercheDTO, TypeRecherche.class);
 		typeRecherche = typeRechercheRepository.save(typeRecherche);
@@ -62,7 +64,7 @@ public class TypeRechercheServiceImpl implements TypeRechercheService {
 	@Override
 	public void delete(Long id) {
 		TypeRecherche typeRecherche = typeRechercheRepository.findById(id)
-											  .orElseThrow(() -> new ResourceNotFoundException("type recherche not found with id: " + id));
+											  .orElseThrow(() -> new ResourceNotFoundException(ErrorMessages.getResourceNotFoundMessage("type recherche", id)));
 		typeRecherche.setStatut(new Statut(EStatut.INACTIF));
 		typeRecherche.setLastModifiedDate(Instant.now());
 		typeRechercheRepository.save(typeRecherche);

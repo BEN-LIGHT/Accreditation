@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotBlank;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +24,7 @@ public class ResponsableEtablissement extends AbstractAuditingEntity {
 	private Long idResponsableEtablissement;
 	
 	@Column(name = "nom", nullable = false)
+	@NotBlank(message = "Le nom du responsable ne peut pas être vide.")
 	private String nom;
 	
 	@Column(name = "prenom", nullable = false)
