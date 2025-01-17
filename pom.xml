@@ -90,24 +90,17 @@
             <artifactId>jjwt</artifactId>
             <version>0.9.1</version>
         </dependency>
-<<<<<<< HEAD
          <dependency>
-=======
         <dependency>
->>>>>>> a734a3dcdcc0e20499d258db1a797d07f4764eb8
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
-        <dependency>
+        <!--<dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
             <scope>test</scope>
-        </dependency>
-<<<<<<< HEAD
-=======
-
->>>>>>> a734a3dcdcc0e20499d258db1a797d07f4764eb8
+        </dependency>-->
         <dependency>
             <groupId>org.springframework.security</groupId>
             <artifactId>spring-security-core</artifactId>
