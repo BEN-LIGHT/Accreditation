@@ -31,13 +31,14 @@ public class AuthJwtFilter extends OncePerRequestFilter {
     private final AccreditationsUserDetailsService userDetailsService;
 
     private final UserRepository userRepository;
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
 
 
         String authorizationHeader = request.getHeader("Authorization");
-        if(authorizationHeader==null){
+        if (authorizationHeader == null) {
             filterChain.doFilter(request, response);
             return;
         }
@@ -63,24 +64,24 @@ public class AuthJwtFilter extends OncePerRequestFilter {
                 // Vérification de l'existence de l'utilisateur
                 boolean userExists = userRepository.existsByUsername(username);
 
-                if (userExists){
+                if (userExists) {
                     UserDetails userDetails = userDetailsService.loadUserByUsername(username);
                     SecurityContextHolder.getContext().setAuthentication(
                             new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities()));
-                }else if(isCreatingDemande(request)){
-                    if (username==null || email==null){
+                } else if (isCreatingDemande(request)) {
+                    if (username == null || email == null) {
                         response.setStatus(HttpServletResponse.SC_FORBIDDEN);
                         response.getWriter().write("User not found");
                         return;
-                    }else{
+                    } else {
                         // set user info into request
                         // Log or use the extracted information
                         logger.info("Username: {}", username);
                         logger.info("email: {}", email);
-                        setUserInfoIntoRequest(request, username, email, nom, prenom);
+                        setUserInfoIntoRequest(request, username, email, nom, prenom, nomComplet);
                     }
 
-                }else{
+                } else {
                     response.setStatus(HttpServletResponse.SC_FORBIDDEN);
                     response.getWriter().write("User not found");
                     return;
@@ -100,13 +101,14 @@ public class AuthJwtFilter extends OncePerRequestFilter {
     }
 
     private boolean isCreatingDemande(HttpServletRequest request) {
-        return "POST".equalsIgnoreCase(request.getMethod()) && request.getRequestURI().contains(EndpointConfig.DEMANDE_ACCREDITATION);
+        return "POST".equalsIgnoreCase(request.getMethod()) && request.getRequestURI().contains(EndpointConfig.DEMANDE_ACCREDITATION + "/depot");
     }
 
-    private void setUserInfoIntoRequest(HttpServletRequest request, String username, String email, String nom, String prenom) {
+    private void setUserInfoIntoRequest(HttpServletRequest request, String username, String email, String nom, String prenom, String nomComplet) {
         request.setAttribute("username", username);
         request.setAttribute("email", email);
         request.setAttribute("nom", nom);
+        request.setAttribute("nom complet", nomComplet);
         request.setAttribute("prenom", prenom);
     }
 }
