@@ -14,6 +14,7 @@ import java.util.Optional;
  * Implementation de userDetailService permettant de charger un utilisateur
  * à travers son username et de retourner un UserDetails, pour
  * l'authentification et la validation.
+ *
  * @author yigalpen
  */
 
@@ -30,4 +31,5 @@ public class MyUserDetailsServiceImpl implements UserDetailsService {
         MyUserDetailsImpl myUserDetails = user.map(MyUserDetailsImpl::new).get();
         return myUserDetails;
     }
+
 }

@@ -24,7 +24,7 @@ public class DozerConfig {
         protected void configure() {
             mapping(TechTablesDto.class, TechTables.class, TypeMappingOptions.mapNull(false));
 
-            /*mapping(UserDto.class, User.class, TypeMappingOptions.mapNull(false))
+            /*mapping(UserDTO.class, User.class, TypeMappingOptions.mapNull(false))
                     .fields("idCandidat", "candidat.idCandidat");*/
         }
     };

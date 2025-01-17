@@ -1,6 +1,7 @@
 package univ.gov.campusfaso.accreditations_service.dto;
 
 import lombok.*;
+import univ.gov.campusfaso.accreditations_service.dao.entity.Promoteur;
 import univ.gov.campusfaso.accreditations_service.dao.entity.enums.ERole;
 
 import javax.persistence.EnumType;
@@ -11,7 +12,7 @@ import javax.persistence.Enumerated;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = false, onlyExplicitlyIncluded = true)
-public class UserDto {
+public class UserDTO {
     /**
      * identifiant.
      */
@@ -44,7 +45,7 @@ public class UserDto {
     @Enumerated(EnumType.STRING)
     private ERole role;
     /**
-     * identifiant du candidat.
+     * abject du promoteur
      */
-    private Integer idCandidat;
+    private PromoteurDTO promoteur;
 }
