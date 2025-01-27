@@ -29,4 +29,4 @@ spring:
 
 file:
   upload:
-    base-dir: candidatures/uploads
+    base-dir: demandes/uploads
