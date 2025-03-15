@@ -43,7 +43,7 @@ public class TypeDemandeServiceImpl implements TypeDemandeService {
 		if (createTypeDemandeDTO == null) {
 			throw new DtoNullException(ErrorMessages.getDtoNullMessage());
 		}
-		if (createTypeDemandeDTO != null) {
+		if (createTypeDemandeDTO.getIdTypeDemande() != null) {
 			throw new IllegalArgumentException("Pas de id requis");
 		}
 		TypeDemande typeDemande = mapper.map(createTypeDemandeDTO, TypeDemande.class);
